@@ -1,0 +1,155 @@
+.shopierCheckoutDialog {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(760px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(92dvh, 900px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: #f6ecd9;
+  background: radial-gradient(ellipse at 100% 0, #76532d45, transparent 47%), #21170f;
+  border: 1px solid #bd9655;
+  border-radius: 25px;
+  box-shadow: 0 30px 100px #080503a8, inset 0 0 0 5px #f3dfb40c;
+}
+
+.shopierCheckoutDialog[open] {
+  animation: shopierCheckoutEnter 360ms cubic-bezier(.2, .78, .22, 1) both;
+}
+
+.shopierCheckoutDialog::backdrop {
+  background: #100a07c9;
+  backdrop-filter: blur(8px);
+  animation: shopierCheckoutBackdrop 260ms ease-out both;
+}
+
+@keyframes shopierCheckoutEnter {
+  from { opacity: 0; transform: translateY(16px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shopierCheckoutBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.shopierCheckoutHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 19px 22px;
+  border-bottom: 1px solid #c6a4684f;
+  background: linear-gradient(110deg, #3b291a, #241910 70%);
+}
+
+.shopierCheckoutHeader p {
+  margin: 0 0 7px;
+  color: #e4bd70;
+  font: 700 10px/1.4 Arial, sans-serif;
+  letter-spacing: .15em;
+}
+
+.shopierCheckoutHeader h2 {
+  margin: 0;
+  color: #f7ead3;
+  font: 400 clamp(23px, 4vw, 31px)/1.12 Georgia, serif;
+}
+
+.shopierCheckoutHeader button {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #d2ad687a;
+  border-radius: 50%;
+  color: #f7e8cc;
+  background: #4a3522;
+  font: 300 27px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.shopierCheckoutSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 20px;
+  color: #4a3420;
+  background: linear-gradient(110deg, #f7ebd1, #e9d2a3);
+  font: 500 15px/1.4 Arial, sans-serif;
+}
+
+.shopierCheckoutSummary strong {
+  flex: 0 0 auto;
+  color: #322114;
+  font: 600 18px/1.2 Georgia, serif;
+}
+
+.shopierCheckoutFrameWrap {
+  flex: 1 1 auto;
+  height: min(66dvh, 650px);
+  min-height: 340px;
+  min-width: 0;
+  padding: 11px;
+  background: #f8f2e9;
+}
+
+.shopierCheckoutFrameWrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.shopierCheckoutFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 0 0 auto;
+  padding: 13px 20px 17px;
+  border-top: 1px solid #c6a4684f;
+  background: #241910;
+}
+
+.shopierCheckoutFooter p {
+  margin: 0;
+  color: #d7c6aa;
+  font: 12px/1.55 Arial, sans-serif;
+}
+
+.shopierCheckoutFooter a {
+  flex: 0 0 auto;
+  max-width: 230px;
+  color: #f1d18e;
+  font: 700 12px/1.5 Arial, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .shopierCheckoutDialog {
+    width: calc(100vw - 18px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 21px;
+  }
+
+  .shopierCheckoutHeader { padding: 15px 16px; }
+  .shopierCheckoutHeader button { flex-basis: 38px; width: 38px; height: 38px; }
+  .shopierCheckoutSummary { padding: 11px 15px; font-size: 14px; }
+  .shopierCheckoutFrameWrap { height: 57dvh; min-height: 280px; padding: 8px; }
+  .shopierCheckoutFooter { display: grid; gap: 7px; padding: 11px 15px 14px; }
+  .shopierCheckoutFooter p { font-size: 12px; }
+  .shopierCheckoutFooter a { max-width: none; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shopierCheckoutDialog,
+  .shopierCheckoutDialog * { scroll-behavior: auto !important; }
+  .shopierCheckoutDialog[open],
+  .shopierCheckoutDialog::backdrop { animation: none; }
+}

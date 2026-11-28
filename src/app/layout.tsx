@@ -9,6 +9,7 @@ import PlatformFlowRoot from "../components/platform/PlatformFlowRoot";
 import "../styles/daily-practice.css";
 import PresenceTracker from "../components/presence/PresenceTracker";
 import RouteFade from "../components/RouteFade";
+import ShopierCheckoutDialog from "../components/ShopierCheckoutDialog";
 
 import "../styles/home.css";
 import "../styles/mobile-v2.css";
@@ -164,6 +165,7 @@ export default function RootLayout({
           <RouteFade>{children}</RouteFade>
           <GlobalContactDock />
           <MobileBottomBar />
+          <ShopierCheckoutDialog />
         </PlatformFlowRoot>
       </body>
     </html>
