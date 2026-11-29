@@ -267,34 +267,34 @@
   }
 
   .offer {
-    flex: 0 0 min(82%, 380px);
+    flex: 0 0 min(72%, 330px);
     scroll-snap-align: start;
     border-radius: 19px;
   }
 
   .art {
-    aspect-ratio: 1.74;
+    aspect-ratio: 1.9;
   }
 
   .copy {
-    padding: 21px 19px 19px;
+    padding: 18px 16px 16px;
   }
 
   .copy h2 {
-    font-size: 28px;
+    font-size: 25px;
   }
 
   .description {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .copy ul {
-    gap: 7px;
-    margin: 16px 0 19px;
+    gap: 6px;
+    margin: 14px 0 16px;
   }
 
   .copy li {
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 
