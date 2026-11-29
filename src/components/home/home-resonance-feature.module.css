@@ -128,3 +128,6 @@
 @keyframes envelopeDialogIn{0%{opacity:0;transform:translateY(22px) scale(.96) rotateX(7deg)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
 @media(max-width:600px){.cta{min-height:60px;padding:9px 14px;font-size:13px}.inviteSeal{width:32px;height:32px}.envelopeBackdrop{padding:12px;align-items:center}.envelopeDialog{padding:29px 16px 22px;border-radius:23px}.envelopeScene{padding:26px 0 21px}.envelopeCard{aspect-ratio:1.26}.envelopeLetter{top:8%;height:83%;padding:14px}.envelopeLetter h2{font-size:22px}.envelopeLetter p{font-size:11px;line-height:1.48}.envelopeFlap{height:58%}.envelopeSeal{top:45%;width:36px;height:36px}.envelopeEnter{min-height:50px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.cta,.cta:before,.cta:after,.envelopeCard,.envelopeFlap,.envelopeLetter,.envelopeSeal,.envelopeDialog{animation:none!important}.cta,.envelopeEnter{transition:none}}
+
+.cta>span:nth-child(2){font:600 14px/1.4 Arial,sans-serif;color:#302114}
+@media(max-width:600px){.cta>span:nth-child(2){font-size:13px}}
