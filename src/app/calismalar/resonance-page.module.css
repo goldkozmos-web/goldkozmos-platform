@@ -267,7 +267,7 @@
   }
 
   .offer {
-    flex: 0 0 min(88%, 410px);
+    flex: 0 0 min(82%, 380px);
     scroll-snap-align: start;
     border-radius: 19px;
   }
