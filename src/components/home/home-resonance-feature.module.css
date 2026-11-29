@@ -185,3 +185,8 @@
 .shopierFallback a{color:inherit;text-underline-offset:3px}
 @media(max-width:600px){.envelopeDialog{max-height:94dvh;padding:26px 14px 17px}.envelopeScene{padding-top:181px}.envelopeCard{height:207px}.envelopeLetter{min-height:370px;padding:17px 14px 14px}.envelopeLetter p{font-size:12px}.envelopeMetrics span{font-size:10px;padding:8px}.envelopePrice>strong{font-size:20px}.envelopePurchase{min-height:45px}.shopierBackdrop{padding:8px}.shopierDialog{width:100%;height:92dvh;border-radius:18px}.shopierHeader{padding:12px 14px}.shopierHeader h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.envelopeLetter,.shopierDialog{animation:none!important}.envelopePurchase{transition:none}}
+
+/* The opened flap flips out of sight so it never covers the emerging letter. */
+.envelopeFlap{backface-visibility:hidden}
+.section{width:min(76vw,430px)}
+@media(max-width:600px){.section{width:min(82vw,340px)}}
