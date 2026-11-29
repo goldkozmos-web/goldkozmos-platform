@@ -1,14 +1,14 @@
-.section{width:min(100% - 36px,960px);margin:32px auto 28px;scroll-margin-top:90px}
+.section{width:min(100% - 36px,800px);margin:28px auto 24px;scroll-margin-top:90px}
 .card{overflow:hidden;border:1px solid #b98e584d;border-radius:28px;background:linear-gradient(145deg,#fffdf8,#f4eadb);color:#39261d;box-shadow:0 18px 48px #2a1b1420}
-.art{position:relative;isolation:isolate;min-height:230px;aspect-ratio:16/7;overflow:hidden;background:#241a12}
+.art{position:relative;isolation:isolate;min-height:200px;aspect-ratio:16/6;overflow:hidden;background:#241a12}
 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#21181299,transparent 55%)}
 .art img{object-fit:cover;object-position:center 52%}
 .artLabel{position:absolute;z-index:1;left:24px;bottom:20px;color:#fff2dd;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.17em}
-.content{padding:26px clamp(22px,4vw,42px) 32px}
+.content{padding:21px clamp(20px,3.5vw,34px) 24px}
 .eyebrow{margin:0 0 10px;color:#986b44;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.17em}
 .content h2{margin:0;color:#38231e;font:400 clamp(32px,6vw,48px)/1.05 Georgia,serif;letter-spacing:-.035em}
 .subtitle{margin:10px 0 0;color:#a9772e;font:italic 20px/1.4 Georgia,serif}
-.intro{max-width:690px;margin:15px 0 22px;color:#695343;font:15px/1.75 Arial,sans-serif}
+.intro{max-width:690px;margin:12px 0 16px;color:#695343;font:15px/1.75 Arial,sans-serif}
 .experiences{padding:18px 20px 16px;border:1px solid #ddc6ae;border-radius:18px;background:#f6eee2}
 .experiences h3{margin:0 0 10px;color:#53352e;font:400 21px/1.25 Georgia,serif}
 .experiences ul{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;margin:0;padding:0;list-style:none}
@@ -31,7 +31,7 @@
 .readingCard small{color:#765f50;font:12px/1.65 Arial,sans-serif}
 .readingCard>b{color:#9b6e2e;font:20px/1 Arial,sans-serif}
 .readingCard:focus-visible{outline:3px solid #bd9653;outline-offset:4px}
-@media(max-width:600px){.section{width:calc(100% - 28px);margin:24px auto}.card{border-radius:22px}.art{min-height:195px;aspect-ratio:3/2}.artLabel{left:17px;bottom:16px;font-size:9px}.content{padding:21px 17px 22px}.content h2{font-size:36px}.subtitle{font-size:18px}.intro{font-size:14px;line-height:1.65}.experiences{padding:16px 15px}.experiences h3{font-size:19px}.experiences ul{grid-template-columns:1fr;gap:8px}.experiences li{font-size:13px}.cta{font-size:13px;padding:0 15px;min-height:52px}}
+@media(max-width:600px){.section{width:calc(100% - 34px);margin:18px auto}.card{border-radius:19px}.art{min-height:0;aspect-ratio:16/7}.artLabel{left:15px;bottom:13px;font-size:8px}.content{padding:17px 15px 16px}.eyebrow{margin-bottom:6px;font-size:9px}.content h2{font-size:30px}.subtitle{margin-top:6px;font-size:16px}.intro{margin:10px 0 13px;font-size:12px;line-height:1.55}.cta{font-size:12px;padding:0 12px;min-height:48px;margin-top:14px}}
 @media(max-width:600px){.loveReadings{margin-top:13px;padding:19px 16px;border-radius:19px}.loveReadings>header>span{font-size:12px}.readingCards{grid-template-columns:1fr;gap:9px;margin-top:14px}.readingCard{padding:14px 13px}.readingCard strong{font-size:19px}.readingCard small{font-size:12px}}
 @media(min-width:601px) and (max-width:900px){.readingCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.cta{transition:none}}
