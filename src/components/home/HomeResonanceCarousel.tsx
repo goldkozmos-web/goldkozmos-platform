@@ -112,7 +112,7 @@ export default function HomeResonanceCarousel() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActiveWork(null);
+      if (event.key === "Escape") { setActiveWork(null); setEnvelopeOpen(false); }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => {
