@@ -4,8 +4,7 @@ import Navbar from "../../../components/Navbar";
 import FooterSection from "../../../components/FooterSection";
 import "../../../styles/home.css";
 
-const whatsappUrl =
-  "https://wa.me/905054722153?text=Merhaba%2C%20A%C5%9Fk%20Sarka%C3%A7%20Uyumlamas%C4%B1%20i%C3%A7in%2030%20dakika%20ve%20800%20TL%20olan%20seans%20hakk%C4%B1nda%20bilgi%20ve%20randevu%20almak%20istiyorum.";
+const shopierUrl = "https://www.shopier.com/goldkozmos/50313534";
 
 export const metadata: Metadata = {
   title: { absolute: "Aşk Sarkaç Uyumlaması | Goldkozmos®" },
@@ -83,8 +82,8 @@ export default function LovePendulumPage() {
               <span>30 DAKİKA · KİŞİSEL SARKAÇ UYUMLAMASI</span>
               <strong>800 TL</strong>
             </div>
-            <a href={whatsappUrl} target="_blank" rel="noreferrer">
-              WhatsApp’tan randevu al <span aria-hidden="true">↗</span>
+            <a href={shopierUrl}>
+              Shopier’den sarkaç çalışmasını satın al <span aria-hidden="true">↗</span>
             </a>
           </article>
         </div>
