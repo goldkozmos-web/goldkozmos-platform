@@ -28,6 +28,7 @@ export default function ShopierCheckoutDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const [item, setItem] = useState<CheckoutItem | null>(null);
+  const [checkoutStarted, setCheckoutStarted] = useState(false);
 
   useEffect(() => {
     function openCheckout(href: string, opener: HTMLElement | null, details?: { title?: string; price?: string }) {
@@ -37,6 +38,7 @@ export default function ShopierCheckoutDialog() {
       if (!checkout || window.location.pathname.startsWith("/admin")) return;
 
       openerRef.current = opener;
+      setCheckoutStarted(false);
       setItem({
         ...checkout,
         title: details?.title?.trim() || checkout.title,
@@ -104,22 +106,39 @@ export default function ShopierCheckoutDialog() {
             {item.price ? <strong>{item.price}</strong> : null}
           </div>
 
-          <div className="shopierCheckoutFrameWrap">
-            <iframe
-              key={item.href}
-              src={item.href}
-              title={`${item.title} · Shopier ödeme ekranı`}
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="payment *; clipboard-write"
-            />
-          </div>
+          {checkoutStarted ? (
+            <>
+              <div className="shopierCheckoutFrameWrap">
+                <iframe
+                  key={item.href}
+                  src={item.href}
+                  title={`${item.title} · Shopier ödeme ekranı`}
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="payment *; clipboard-write"
+                />
+              </div>
 
-          <footer className="shopierCheckoutFooter">
-            <p>Ödeme Shopier ekranında tamamlanır. Sonrasındaki randevu ve çalışma ayrıntılarını Goldkozmos seninle manuel olarak netleştirir.</p>
-            <a href={item.href} target="_blank" rel="noopener noreferrer" data-shopier-external>
-              Ekran açılmazsa Shopier’i yeni sekmede aç
-            </a>
-          </footer>
+              <footer className="shopierCheckoutFooter">
+                <p>Ödeme Shopier ekranında tamamlanır. Sonrasındaki randevu ve çalışma ayrıntılarını WhatsApp üzerinden seninle manuel olarak netleştiririz.</p>
+                <a href={item.href} target="_blank" rel="noopener noreferrer" data-shopier-external>
+                  Ekran açılmazsa Shopier’i yeni sekmede aç
+                </a>
+              </footer>
+            </>
+          ) : (
+            <section className="shopierCheckoutNotice" aria-labelledby="shopier-checkout-notice-title">
+              <div className="shopierCheckoutNoticeMark" aria-hidden="true">✦</div>
+              <p className="shopierCheckoutNoticeEyebrow">ÖDEME ÖNCESİ KISA BİLGİ</p>
+              <h3 id="shopier-checkout-notice-title">Gün ve saati birlikte planlayalım.</h3>
+              <p className="shopierCheckoutNoticeCopy">
+                Satın alımın tamamlandıktan sonra uygun gün ve saati netleştirmek için WhatsApp üzerinden seninle iletişime geçeceğim. Takvimimin yoğun olduğu dönemlerde dönüşüm biraz gecikebilir; mesajının gözden kaçtığı anlamına gelmez. Anlayışın için teşekkür ederim.
+              </p>
+              <p className="shopierCheckoutNoticeFootnote">Ödeme sonrasında randevu zamanını WhatsApp üzerinden birlikte belirleyeceğiz.</p>
+              <button className="shopierCheckoutContinue" type="button" onClick={() => setCheckoutStarted(true)}>
+                Bilgilendim, Shopier ödemesine geç <span aria-hidden="true">↗</span>
+              </button>
+            </section>
+          )}
         </>
       ) : null}
     </dialog>
