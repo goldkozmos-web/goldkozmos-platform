@@ -1,0 +1,4 @@
+import Image from "next/image";
+import SocialIcon from "../SocialIcon";
+import s from "./compact-instagram-follow.module.css";
+export default function CompactInstagramFollow(){return <a className={s.card} href="https://www.instagram.com/goldkozmos/" target="_blank" rel="noopener noreferrer" aria-label="Beni Instagram’da takip et: @goldkozmos"><span className={s.glow} aria-hidden="true"/><div className={s.portrait}><Image src="/images/ozge-batigun-home-portrait.webp" alt="Özge Batıgün" width={60} height={60} sizes="60px" loading="eager"/><span><SocialIcon platform="instagram" filled/></span></div><div className={s.copy}><span className={s.eyebrow}>GÜNLÜK İLHAM · @GOLDKOZMOS</span><h2>Beni Instagram’da takip et</h2><p>Aşk ve ilişkiler üzerine.</p></div><span className={s.arrow} aria-hidden="true">↗</span></a>;}

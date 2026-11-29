@@ -23,8 +23,8 @@ export default function TarotConvert() {
       <div className="tarotCta">
         <div className="tarotCtaMedia">
           <img
-            src="/images/services/tarot-farkindalik.webp"
-            alt="GoldKozmos tarot bakımı"
+            src="/images/services/tarot-yazisiz-altin.webp"
+            alt="Koyu kahve zeminde ay, güneş ve yıldız sembollü altın tarot kartları"
           />
         </div>
         <div className="tarotCtaCopy">

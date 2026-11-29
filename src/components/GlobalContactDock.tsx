@@ -1,7 +1,10 @@
 "use client";
+import SocialIcon from "./SocialIcon";
+import "../styles/contact-sales.css";
+
 
 import { useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 import {
   BIREBIR_SERVICE_CARDS,
@@ -15,68 +18,36 @@ import {
 const socialLinks = [
   {
     name: "Instagram",
-    href: "https://www.instagram.com/goldkozmos?igsh=ODF4aWx1bndreDhq",
-    image: "/images/services/goldblog/social/instagram.webp",
+    href: "https://www.instagram.com/channel/ty946PWiqmkUZns-/",
+    platform: "instagram" as const,
   },
   {
     name: "WhatsApp Kanalı",
     href: "https://whatsapp.com/channel/0029Vb8BNoHHwXbBIssG2k1s",
-    image: "/images/services/goldblog/social/whatsapp.webp",
-  },
-  {
-    name: "TikTok",
-    href: "https://www.tiktok.com/@goldkozmos",
-    image: "/images/services/goldblog/social/tiktok.webp",
-  },
-  {
-    name: "X",
-    href: "https://x.com/GoldKozmos",
-    image: "/images/services/goldblog/social/x.webp",
+    platform: "whatsapp" as const,
   },
   {
     name: "Threads",
     href: "https://www.threads.com/@goldkozmos",
-    image: "/images/services/goldblog/social/threads.webp",
+    platform: "threads" as const,
   },
   {
     name: "YouTube",
     href: "https://youtube.com/@goldkozmos",
-    image: "/images/services/goldblog/social/youtube.webp",
-  },
-  {
-    name: "Spotify",
-    href: "https://open.spotify.com/show/0343du5jxaHZOJhqDJZKYQ",
-    image: "/images/services/goldblog/social/spotify.webp",
+    platform: "youtube" as const,
   },
 ];
 
 const whatsappActions = [
-  {
-    title: "Randevu Al",
-    kind: "booking-page" as const,
-  },
-  {
-    title: "Hangi Çalışma Bana Uygun?",
-    kind: "whatsapp" as const,
-    message:
-      "Merhaba, hangi Goldkozmos çalışmasının bana uygun olduğuna karar veremedim. Kısaca bilgi almak istiyorum.",
-  },
-  {
-    title: "Atölyeler Hakkında Bilgi",
-    kind: "whatsapp" as const,
-    message:
-      "Merhaba, Goldkozmos Rezonans Atölyeleri hakkında bilgi almak istiyorum.",
-  },
-  {
-    title: "Satın Alma / Erişim Desteği",
-    kind: "whatsapp" as const,
-    message:
-      "Merhaba, satın alma veya erişim konusunda desteğe ihtiyacım var.",
-  },
-  {
-    title: "Randevu Takvimine Göz At",
-    kind: "calendar" as const,
-  },
+  { title: "Aşk ve ilişki arketipin", description: "Ücretsiz testle ilişkideki arketipini keşfet.", href: "/arketip-testi", image: "/images/home-spotlight/arketip-testi-modern.webp", featured: true },
+  { title: "Çalışmaları ve fiyatları gör", description: "Aşk Rezonansı, Tarot ve Numeroloji seçeneklerini incele.", href: "/calismalar", image: "/images/calismalar-rezonans/v2/ask-gold.webp", featured: false },
+  { title: "Hızlıca çalışma seç", description: "Aşk Rezonansı, Tarot veya Numeroloji için WhatsApp’tan yaz.", href: "#hizli-calisma-sec", image: "/images/services/tarot-yazisiz-altin.webp", featured: false, quickSelect: true },
+];
+
+const quickWorkOptions = [
+  { title: "Aşk Rezonansı", description: "Birebir kozmik enerji çalışması", message: "Merhaba, Aşk Rezonansı birebir çalışması hakkında bilgi ve randevu almak istiyorum." },
+  { title: "Aşk Numerolojisi", description: "İlişkilere özel sayı haritası analizi", message: "Merhaba, Aşk Numerolojisi analizi hakkında bilgi almak istiyorum." },
+  { title: "Aşk Tarotu", description: "Aşk ve ilişkiler üzerine kişisel yorum", message: "Merhaba, Aşk Tarotu yorumu hakkında bilgi almak istiyorum." },
 ];
 
 const whatsappNumber = "905054722153";
@@ -639,9 +610,8 @@ const dockStyles = `
 export default function GlobalContactDock() {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
-  const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [step, setStep] = useState<"menu" | "calendar">("menu");
+  const [step, setStep] = useState<"menu" | "calendar" | "quick-select">("menu");
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedService, setSelectedService] = useState<string | null>(null);
   const [cursor, setCursor] = useState(() => {
@@ -751,7 +721,7 @@ export default function GlobalContactDock() {
       >
         <div className="goldkozmosGlobalContactTop">
           <div className="goldkozmosGlobalContactIntro">
-            <small>WHATSAPP</small>
+            <small>HIZLI ERİŞİM</small>
             <strong id="goldkozmosWhatsappHelpTitle">
               {step === "calendar"
                 ? selectedService
@@ -759,7 +729,9 @@ export default function GlobalContactDock() {
                   : selectedDate
                     ? "Çalışmayı seç"
                     : "Randevu günü seç"
-                : "Nasıl yardımcı olabilirim?"}
+                : step === "quick-select"
+                  ? "Çalışmanı seç, hemen yaz."
+                : "Kendin için ilk adımı seç."}
             </strong>
           </div>
           <button
@@ -774,57 +746,30 @@ export default function GlobalContactDock() {
 
         <div className="goldkozmosGlobalContactBody">
           {step === "menu" ? (
-            <div className="goldkozmosGlobalWhatsappActions">
-              {whatsappActions.map((action) => {
-                if (action.kind === "booking-page") {
-                  return (
-                    <button
-                      key={action.title}
-                      type="button"
-                      className="goldkozmosGlobalWhatsappAction isFeatured"
-                      onClick={() => {
-                        resetPanel();
-                        router.push("/randevu-al");
-                      }}
-                    >
-                      <span>{action.title}</span>
-                      <span aria-hidden="true">↗</span>
-                    </button>
-                  );
-                }
-
-                if (action.kind === "calendar") {
-                  return (
-                    <button
-                      key={action.title}
-                      type="button"
-                      className="goldkozmosGlobalWhatsappAction"
-                      onClick={() => {
-                        setSelectedDate(null);
-                        setSelectedService(null);
-                        setStep("calendar");
-                      }}
-                    >
-                      <span>{action.title}</span>
-                      <span aria-hidden="true">↗</span>
-                    </button>
-                  );
-                }
-
-                return (
-                  <a
-                    key={action.title}
-                    className="goldkozmosGlobalWhatsappAction"
-                    href={whatsappHref(action.message)}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={resetPanel}
-                  >
-                    <span>{action.title}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                );
-              })}
+            <div className="contactSalesMenu">
+              <p className="contactSalesLead">Çalışmanı keşfet, seçenekleri karşılaştır veya randevunu planla.</p>
+              <div className="goldkozmosGlobalWhatsappActions">
+                {whatsappActions.map((action) => action.quickSelect ? <button key={action.title} type="button" className={`goldkozmosGlobalWhatsappAction contactSalesAction ${action.featured ? "isFeatured" : ""}`} onClick={() => setStep("quick-select")}>
+                  <span className="contactSalesImage" style={{backgroundImage:`url(${action.image})`}} aria-hidden="true" />
+                  <span className="contactSalesCopy"><strong>{action.title}</strong><small>{action.description}</small></span>
+                  <span className="contactSalesArrow" aria-hidden="true">→</span>
+                </button> : <a key={action.title} className={`goldkozmosGlobalWhatsappAction contactSalesAction ${action.featured ? "isFeatured" : ""}`} href={action.href} onClick={resetPanel}>
+                  <span className="contactSalesImage" style={{backgroundImage:`url(${action.image})`}} aria-hidden="true" />
+                  <span className="contactSalesCopy"><strong>{action.title}</strong><small>{action.description}</small></span>
+                  <span className="contactSalesArrow" aria-hidden="true">→</span>
+                </a>)}
+              </div>
+              <div className="contactSalesSupport"><span>Bir sorunda destek al</span><a href={whatsappHref("Merhaba, bir çalışma seçmeden önce kısa bir sorum var.")} target="_blank" rel="noreferrer" onClick={resetPanel}>WhatsApp’tan sor <b aria-hidden="true">↗</b></a><a href={whatsappHref("Merhaba, Aşk Rezonansı için hızlı bir ön görüşme talep ediyorum. WhatsApp üzerinden sesli olarak görüşmek için beni arayabilirsiniz. Bana ulaşabileceğiniz numara bu WhatsApp hesabıdır.")} target="_blank" rel="noreferrer" onClick={resetPanel}>Hızlı ön görüşme talep et <b aria-hidden="true">↗</b></a></div>
+            </div>
+          ) : step === "quick-select" ? (
+            <div className="contactSalesQuickSelect" id="hizli-calisma-sec">
+              <button type="button" className="goldkozmosGlobalContactBack" onClick={() => setStep("menu")}>← Hızlı erişime dön</button>
+              <p className="contactSalesLead">İlgilendiğin çalışmayı seç; WhatsApp’ta sana özel hazır mesaj açılsın.</p>
+              <div className="contactSalesQuickOptions">
+                {quickWorkOptions.map((option) => <a key={option.title} href={whatsappHref(option.message)} target="_blank" rel="noreferrer" onClick={resetPanel}>
+                  <span><strong>{option.title}</strong><small>{option.description}</small></span><b aria-hidden="true">↗</b>
+                </a>)}
+              </div>
             </div>
           ) : (
             <div className="goldkozmosGlobalCalendar">
@@ -1008,7 +953,7 @@ export default function GlobalContactDock() {
             {socialLinks.map((social) => (
               <a
                 key={social.name}
-                className="goldkozmosGlobalChannelLink"
+                className={`goldkozmosGlobalChannelLink is-${social.platform}`}
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
@@ -1016,7 +961,7 @@ export default function GlobalContactDock() {
                 title={social.name}
                 onClick={resetPanel}
               >
-                <img src={social.image} alt="" aria-hidden="true" />
+                <SocialIcon platform={social.platform} filled />
               </a>
             ))}
           </div>

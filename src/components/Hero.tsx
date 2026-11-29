@@ -28,22 +28,21 @@ export default function Hero() {
           <h1 id="home-hero-title">Kendi kozmosunu bul.</h1>
 
           <p className="newHeroDescription">
-            Kendilik, ilişkiler ve bolluk alanında tekrar eden döngülerini
-            fark etmene yardımcı olan atölyeler, birebir çalışmalar ve
-            dijital içerikler.
+            Aşkın her hâlinde, kendine dönüş. Aşk Rezonansı’nı keşfet. Önce
+            kendinle bağ kur.
           </p>
 
           <div className="newHeroActions">
-            <Link className="newHeroPrimaryButton" href="/calismalar">
-              Çalışmaları İncele
+            <Link className="newHeroPrimaryButton" href="/calismalar#birebir-calismalar">
+              Aşk Rezonansı’nı İncele
               <span aria-hidden="true">→</span>
             </Link>
 
             <Link
               className="newHeroSecondaryButton"
-              href="/sana-uygun-calismayi-bul"
+              href="/calismalar#birebir-calismalar"
             >
-              Ücretsiz Testi Çöz
+              Tanışma Seansını İncele
               <span aria-hidden="true">↗</span>
             </Link>
           </div>

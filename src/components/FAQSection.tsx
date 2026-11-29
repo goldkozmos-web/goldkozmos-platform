@@ -12,9 +12,9 @@ const whatsappUrl =
 
 const faqItems: FAQItem[] = [
   {
-    question: "Rezonans çalışmaları nasıl gerçekleşir?",
+    question: "Aşk Rezonansı nasıl gerçekleşir?",
     answer:
-      "Goldkozmos® Rezonans Ekolü çalışmaları; seçilen çalışmanın yapısına ve kişinin ele almak istediği konuya göre ilerler. Birebir ve grup çalışmalarının akışı birbirinden farklı olabilir.",
+      "Önce seni dinler, ilişkinde seni zorlayan noktaları ve bugün neye ihtiyaç duyduğunu birlikte netleştiririz. Görüşmeyi bu niyete yönelik kozmik enerji çalışmasıyla birleştiririz.",
   },
   {
     question: "Online veya uzaktan çalışma yapılabilir mi?",
@@ -37,29 +37,14 @@ const faqItems: FAQItem[] = [
       "Hayır. Yaşam deneyimleri, ihtiyaçlar, düşünce kalıpları ve kişinin çalışmaya yaklaşımı farklı olduğu için süreç de kişiden kişiye değişebilir.",
   },
   {
-    question: "Hangi çalışmanın bana uygun olduğunu nasıl seçebilirim?",
+    question: "Aşk Rezonansı kimler için?",
     answer:
-      "Kendilik, ilişki, bolluk, birebir çalışmalar ve diğer içerikler farklı ihtiyaçlara hitap eder. Kararsızsan Sana Uygun Çalışmayı Bul testini kullanarak başlangıç alanını görebilirsin.",
+      "Ayrılık sonrası yas, ilişki içinde sınırlarını koruma, güven, tekrar eden ilişki döngüleri veya aşka yeniden yer açma üzerine birebir çalışmak isteyenler için.",
   },
   {
-    question: "Rezonans Atölyeleri kimler için uygun?",
+    question: "Aşk Rezonansı birebir mi gerçekleşir?",
     answer:
-      "Kendini, ilişkilerini, seçimlerini veya tekrar eden yaşam örüntülerini daha yakından incelemek isteyen kişiler için hazırlanmıştır.",
-  },
-  {
-    question: "Kendilik Rezonansı ile mi başlamalıyım?",
-    answer:
-      "Kendilik Rezonansı, özdeğer, sınırlar, seçimler ve kişinin kendisiyle kurduğu ilişkiyi ele aldığı için diğer alanlara geçmeden önce güçlü bir başlangıç noktası olabilir.",
-  },
-  {
-    question: "İlişki Rezonansı yalnızca ilişkisi olanlar için mi?",
-    answer:
-      "Hayır. Mevcut ilişki kadar partner seçimleri, geçmiş ilişkiler, tekrar eden ilişki örüntüleri ve kişinin ilişkiler içinde kendini nasıl konumlandırdığı da ele alınabilir.",
-  },
-  {
-    question: "Bolluk Rezonansı yalnızca para üzerine mi?",
-    answer:
-      "Hayır. Para algısının yanında değer, üretkenlik, alışkanlıklar, kazanma biçimleri ve bollukla kurulan kişisel ilişki de incelenebilir.",
+      "Evet. Tanışma seansı ve beş günlük yoğun çalışma online, birebir ilerler. Önce tanışma seansıyla başlayabilir, ihtiyacına uygunsa beş günlük paketi tercih edebilirsin.",
   },
   {
     question: "Birebir seans ile atölye arasındaki fark nedir?",
@@ -77,11 +62,6 @@ const faqItems: FAQItem[] = [
       "Hayır. Tarot ve numeroloji kesin gelecek garantisi sunmaz. Mevcut durumunu, eğilimlerini ve yaşamındaki bazı temaları farklı bir açıdan değerlendirmeye yardımcı olan farkındalık araçları olarak kullanılır.",
   },
   {
-    question: "Kayıtlı çalışmaları kendi zamanımda izleyebilir miyim?",
-    answer:
-      "Satışa kayıtlı içerik olarak sunulan çalışmalar kendi zamanında erişip izleyebileceğin veya dinleyebileceğin şekilde hazırlanır.",
-  },
-  {
     question: "GoldBook ve GoldCast içerikleri çalışmaların yerine geçer mi?",
     answer:
       "GoldBook ve GoldCast bağımsız farkındalık içerikleridir. Atölye veya birebir çalışma ile aynı yapıda değildir ancak ele alınan konuları farklı açılardan düşünmek için kullanılabilir.",
@@ -93,7 +73,8 @@ const faqItems: FAQItem[] = [
   },
 ];
 
-export default function FAQSection() {
+export default function FAQSection({ compact = false }: { compact?: boolean }) {
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [openIndex, setOpenIndex] =
     useState<number | null>(null);
 
@@ -130,6 +111,20 @@ export default function FAQSection() {
       }, 180);
     }
   }
+
+  if (compact) return (
+    <section className="finderFaqCompact" aria-labelledby="finder-faq-title">
+      <p className="sectionEyebrow">SIK SORULAN SORULAR</p>
+      <h2 id="finder-faq-title">Merak ettiklerin,<span> tek bir yerde.</span></h2>
+      <p>Çalışmalar ve görüşmeler hakkında kısa yanıtlar.</p>
+      <button type="button" onClick={() => dialogRef.current?.showModal()}>Tüm soruları gör <span aria-hidden="true">↗</span></button>
+      <dialog className="finderFaqDialog" ref={dialogRef} onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+        <header><div><p>GOLDKOZMOS · SIK SORULAN SORULAR</p><h3>Merak ettiklerin.</h3></div><button type="button" aria-label="Soruları kapat" onClick={() => dialogRef.current?.close()}>×</button></header>
+        <div className="finderFaqDialogList">{faqItems.map((item, index) => <details key={item.question}><summary><span>{String(index + 1).padStart(2, "0")}</span><strong>{item.question}</strong><i aria-hidden="true">+</i></summary><p>{item.answer}</p></details>)}</div>
+        <footer>Yanıtını bulamadın mı? <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp’tan sor ↗</a></footer>
+      </dialog>
+    </section>
+  );
 
   return (
     <section

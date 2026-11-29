@@ -8226,7 +8226,7 @@ font-size:32px;
   gap: 80px;
 }
 
-.contactHeading h2 {
+.contactHeading :is(h1, h2) {
   max-width: 860px;
   margin: 0;
   color: #171717;
@@ -8237,7 +8237,7 @@ font-size:32px;
   letter-spacing: -2.8px;
 }
 
-.contactHeading h2 span {
+.contactHeading :is(h1, h2) span {
   color: #a97d2d;
 }
 
@@ -8502,7 +8502,7 @@ font-size:32px;
     margin-bottom: 52px;
   }
 
-  .contactHeading h2 {
+  .contactHeading :is(h1, h2) {
     font-size: 44px;
     letter-spacing: -1.6px;
   }
@@ -8530,7 +8530,7 @@ font-size:32px;
 }
 
 @media (max-width: 520px) {
-  .contactHeading h2 {
+  .contactHeading :is(h1, h2) {
     font-size: 39px;
   }
 
@@ -17590,6 +17590,335 @@ font-size:32px;
   font-weight: 700;
 }
 
+.homeV3MobileMenu[aria-hidden="true"] {
+  display: none !important;
+}
+
+@media (min-width: 901px) {
+  .homeV3NavActions {
+    display: none;
+  }
+}
+
+/* =========================================================
+   GOLDKOZMOS · NAVBAR ARAMA
+========================================================= */
+
+.homeV3NavActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.homeV3SearchButton {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  border: 1px solid rgba(181, 138, 61, 0.32);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #c69a45;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.homeV3SearchButton:hover,
+.homeV3SearchButton:focus-visible,
+.homeV3SearchButton.isOpen {
+  border-color: rgba(226, 190, 113, 0.74);
+  background: rgba(198, 154, 69, 0.12);
+  outline: none;
+}
+
+.homeV3SearchButton > span,
+.homeV3SearchButton > span::after {
+  display: block;
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.homeV3SearchButton > span {
+  width: 14px;
+  height: 14px;
+  border: 1.6px solid #d3a859;
+  border-radius: 50%;
+  transform: translate(-1px, -1px);
+}
+
+.homeV3SearchButton > span::after {
+  width: 7px;
+  height: 1.6px;
+  right: -5px;
+  bottom: -3px;
+  border-radius: 999px;
+  background: #d3a859;
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+
+.homeV3SearchPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 22px;
+  z-index: 1004;
+  width: min(430px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid rgba(181, 138, 61, 0.26);
+  border-radius: 18px;
+  background: rgba(35, 24, 17, 0.98);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.26);
+}
+
+.homeV3SearchPanel label,
+.searchPageForm label {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(255, 250, 240, 0.72);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.homeV3SearchField,
+.searchPageForm > div {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.homeV3SearchField input,
+.searchPageForm input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid rgba(226, 190, 113, 0.4);
+  border-radius: 10px;
+  background: rgba(255, 250, 240, 0.96);
+  color: #2a1c13;
+  font: inherit;
+}
+
+.homeV3SearchField input:focus,
+.searchPageForm input:focus {
+  outline: 2px solid rgba(226, 190, 113, 0.55);
+  outline-offset: 2px;
+}
+
+.homeV3SearchField button,
+.searchPageForm button {
+  height: 44px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 10px;
+  background: #d8ae5d;
+  color: #2c1c11;
+  font: inherit;
+  cursor: pointer;
+}
+
+.searchPageInner {
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(86px, 12vw, 150px) 0 110px;
+}
+
+.searchPageInner h1 {
+  max-width: 760px;
+  margin: 12px 0 42px;
+  color: #2a1c13;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 7vw, 86px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.searchPageInner h1 em {
+  color: #a5792f;
+  font-style: normal;
+}
+
+.searchPageForm {
+  max-width: 760px;
+}
+
+.searchPageForm label {
+  color: #8e6b37;
+}
+
+.searchPageForm input {
+  height: 54px;
+  border-color: rgba(164, 123, 44, 0.32);
+}
+
+.searchPageForm button {
+  height: 54px;
+  min-width: 88px;
+}
+
+.searchPageStatus {
+  margin: 22px 0 0;
+  color: #796b60;
+  font-size: 14px;
+}
+
+.searchResults {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 42px;
+}
+
+.searchResults > a {
+  min-height: 190px;
+  padding: 22px;
+  border: 1px solid rgba(164, 123, 44, 0.22);
+  border-radius: 18px;
+  background: #fffdf8;
+  color: #2a1c13;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchResults > a:hover,
+.searchResults > a:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px rgba(68, 46, 21, 0.1);
+  outline: none;
+}
+
+.searchResults span {
+  color: #a5792f;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+.searchResults h2 {
+  margin: 12px 0 9px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.searchResults p {
+  margin: 0;
+  color: #75695f;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.searchResults b {
+  display: block;
+  margin-top: 20px;
+  color: #a5792f;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.searchEmpty {
+  max-width: 620px;
+  margin-top: 42px;
+  padding: 28px;
+  border-radius: 18px;
+  background: #fffaf0;
+}
+
+.searchEmpty h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.searchEmpty p {
+  margin: 0;
+  color: #75695f;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .homeV3Page .homeV3NavActions {
+    gap: 6px !important;
+  }
+
+  .homeV3Page .homeV3SearchButton,
+  .homeV3Page .homeV3MobileMenuButton {
+    width: 42px !important;
+    height: 42px !important;
+    flex-basis: 42px !important;
+  }
+
+  .homeV3Page .homeV3SearchPanel {
+    top: calc(100% + 1px) !important;
+    right: 14px !important;
+    left: 14px !important;
+    width: auto !important;
+    border-radius: 0 0 16px 16px !important;
+  }
+
+  .searchPageInner {
+    width: min(100% - 28px, 680px);
+    padding-top: 70px;
+  }
+
+  .searchPageInner h1 {
+    margin-bottom: 32px;
+    font-size: clamp(46px, 14vw, 72px);
+  }
+
+  .searchResults {
+    grid-template-columns: 1fr;
+    margin-top: 30px;
+  }
+}
+
+/* Keep the shared navigation usable between phone and desktop breakpoints. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .homeV3Page .homeV3MobileMenuButton {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid #8d6b39;
+    border-radius: 12px;
+    background: transparent;
+    justify-self: end;
+  }
+
+  .homeV3Page .homeV3MobileMenuButton span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    background: #c69a45;
+  }
+
+  .homeV3Page .homeV3MobileMenu.isOpen {
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: 16px;
+    padding: 20px;
+    border-radius: 0 0 16px 16px;
+    background: #211812;
+    z-index: 1002;
+  }
+
+  .homeV3Page .homeV3MobileMenu nav { display: grid; gap: 14px; }
+  .homeV3Page .homeV3MobileMenu a { color: #e6c98d; text-decoration: none; }
+  .homeV3Page .homeV3MobileMenuTest { display: inline-block; margin-top: 20px; }
+  .homeV3Page .homeV3MobileMenuBackdrop { position: fixed; inset: 0; z-index: 1001; background: #0006; border: 0; }
+}
+
 .homeV3Menu {
   display: flex;
 
@@ -23033,7 +23362,7 @@ font-size:32px;
   font-weight: 700;
 }
 
-.deepFinderHeading h2 {
+.deepFinderHeading :is(h1, h2) {
   margin: 0;
 
   color: #29221b;
@@ -23052,7 +23381,7 @@ font-size:32px;
   font-weight: 400;
 }
 
-.deepFinderHeading h2 span {
+.deepFinderHeading :is(h1, h2) span {
   color: #a77a2d;
 }
 
@@ -23701,7 +24030,7 @@ font-size:32px;
     text-align: left;
   }
 
-  .deepFinderHeading h2 {
+  .deepFinderHeading :is(h1, h2) {
     font-size:
       clamp(
         34px,
@@ -50033,4 +50362,122 @@ html:has(.goldFrekansPage) {
     grid-auto-columns: 74%;
     gap: 12px;
   }
+}
+
+/* Arama düğmesi, sonradan gelen navbar kurallarından etkilenmesin. */
+@media (max-width: 900px) {
+  .homeV3NavActions {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .homeV3Page .homeV3NavActions {
+    display: inline-flex !important;
+    align-items: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    position: relative !important;
+    z-index: 1005 !important;
+  }
+
+  .homeV3Page .homeV3SearchButton {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Desktop navigation uses the available screen width without a second row. */
+@media(min-width:901px){
+ .homeV3Page .homeV3Nav .homeV3NavInner{width:calc(100% - 64px)!important;max-width:1920px!important;min-height:86px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:clamp(12px,1.1vw,26px)!important;margin-inline:auto!important;padding-block:12px!important}
+ .homeV3Page .homeV3Nav .homeV3Brand{flex:0 0 auto!important;white-space:nowrap!important}
+ .homeV3Page .homeV3Nav .homeV3Brand strong{font-size:clamp(23px,1.5vw,29px)!important}
+ .homeV3Page .homeV3Nav .homeV3Brand>span{font-size:9px!important}
+ .homeV3Page .homeV3Nav .homeV3Menu{display:flex!important;flex:1 1 auto!important;justify-content:center!important;align-items:center!important;flex-wrap:nowrap!important;gap:clamp(8px,.9vw,22px)!important;min-width:0!important}
+ .homeV3Page .homeV3Nav .homeV3Menu a{font-size:clamp(12px,.8vw,16px)!important;line-height:1.4!important;white-space:nowrap!important}
+ .homeV3Page .homeV3Nav .homeV3NavTest{display:inline-flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;white-space:nowrap!important;font-size:13px!important;margin:0!important}
+ .homeV3Page .homeV3Nav .homeV3NavActions{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;gap:8px!important;margin:0!important}
+ .homeV3Page .homeV3Nav .homeV3MobileMenuButton{display:none!important}
+}
+@media(min-width:901px) and (max-width:1279px){
+ .homeV3Page .homeV3Nav .homeV3Menu{display:none!important}
+ .homeV3Page .homeV3Nav .homeV3NavTest{margin-left:auto!important}
+ .homeV3Page .homeV3Nav .homeV3MobileMenuButton{display:inline-flex!important}
+}
+
+/* Tarot Kozmos service page */
+.tarotReadPage{background:#f8f4ec;color:#38291c}
+.tarotReadHero{position:relative;isolation:isolate;overflow:hidden;min-height:420px;padding:72px 0 54px;background:#241a12;display:flex;align-items:center}
+.tarotReadHeroArt{position:absolute;inset:0 0 0 38%;z-index:-2;overflow:hidden}
+.tarotReadHeroArt img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%}
+.tarotReadHero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#241a12 8%,#241a12eb 37%,#241a1260 70%,#241a1210),linear-gradient(0deg,#241a12bb,transparent 42%)}
+.tarotReadHeroCopy,.tarotReadIntroInner,.tarotReadPricesInner{width:min(1080px,calc(100% - 48px));margin-inline:auto}
+.tarotReadHeroCopy>p,.tarotReadEyebrow{font:700 10px/1.5 Arial,sans-serif;letter-spacing:.2em;color:#d2ad69;margin:0 0 16px}
+.tarotReadHeroCopy h1{max-width:600px;margin:0;color:#fff4df;font:400 clamp(42px,5vw,66px)/1.02 Georgia,serif;letter-spacing:-.035em}
+.tarotReadHeroCopy h1 span{display:block;color:#e0bd78;font-style:italic}
+.tarotReadHeroCopy>div{max-width:490px;margin:20px 0 24px;color:#e1d0b4;font-size:15px;line-height:1.75}
+.tarotReadHeroCopy>a{display:inline-flex;align-items:center;gap:24px;padding:12px 17px;border:1px solid #c3a06766;border-radius:30px;background:#241a1266;color:#eed7ad;font-size:12px;text-decoration:none}
+.tarotReadHeroCopy>a span{font-size:16px}
+.tarotReadIntro{padding:68px 0 72px;background:#f8f4ec}
+.tarotReadIntroInner{max-width:900px}
+.tarotReadIntro h2,.tarotReadPrices h2{max-width:760px;margin:0;color:#2d2118;font:400 clamp(34px,4.2vw,50px)/1.08 Georgia,serif;letter-spacing:-.03em}
+.tarotReadIntro h2 span,.tarotReadPrices h2 span{color:#a67b38;font-style:italic}
+.tarotReadLead{max-width:860px;margin:22px 0 30px;color:#715f4b;font-size:16px;line-height:1.85}
+.tarotReadQuestion{padding:25px 28px;border:1px solid #d8bd88;border-radius:22px;background:linear-gradient(135deg,#fffaf0,#f0e4ce);box-shadow:0 18px 42px #3927140b}
+.tarotReadQuestion h3{margin:0 0 16px;color:#34251b;font:400 25px/1.2 Georgia,serif}
+.tarotReadQuestion ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:0;padding:0;list-style:none}
+.tarotReadQuestion li{position:relative;padding-left:19px;color:#6a5540;font-size:14px;line-height:1.65}
+.tarotReadQuestion li:before{content:"✦";position:absolute;left:0;top:0;color:#a77c3c}
+.tarotReadNote{margin:15px 0 0;color:#937d62;font-size:12px;line-height:1.6}
+.tarotReadPrices{padding:66px 0 82px;background:#241a12;color:#f7ead2}
+.tarotReadPricesInner>header{max-width:650px;margin-bottom:30px}
+.tarotReadPrices h2{color:#fff3dc}
+.tarotReadPricesInner>header>p:last-child{margin:15px 0 0;color:#d4c0a1;font-size:14px;line-height:1.7}
+.tarotPriceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tarotPriceCard{padding:24px;border:1px solid #c2a06b4d;border-radius:20px;background:linear-gradient(145deg,#38291c,#2c2017);box-shadow:0 12px 28px #110c0826}
+.tarotPriceCard h3{margin:0;color:#f6e7cb;font:400 24px/1.2 Georgia,serif}
+.tarotPriceCard>p{min-height:40px;margin:9px 0 15px;color:#cbb797;font-size:13px;line-height:1.55}
+.tarotPriceCard ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tarotPriceCard li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:9px 10px 9px 14px;border:1px solid #e1c89533;border-radius:12px;background:#f3e7d2;color:#493525}
+.tarotPriceCard li>span{display:flex;flex:1;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.tarotPriceCard li strong{font-weight:500}
+.tarotPriceCard li b{white-space:nowrap;color:#875c21;font-size:14px}
+.tarotPriceCard li a{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #b18a4a55;border-radius:50%;color:#785522;text-decoration:none;font-size:17px}
+.tarotPriceCard li a:focus-visible,.tarotPriceCard li a:hover{background:#dfbf7f;color:#2c2017}
+.numerologySinglePrice{display:flex;align-items:center;justify-content:space-between;gap:22px;max-width:720px;padding:23px 25px;border:1px solid #d3ae6a88;border-radius:18px;background:linear-gradient(125deg,#f5e7cc,#e6cea0);color:#382719;box-shadow:0 16px 35px #100b0733}
+.numerologySinglePrice>div{display:grid;gap:7px}
+.numerologySinglePrice>div span{color:#8d6630;font:700 9px/1.5 Arial,sans-serif;letter-spacing:.17em}
+.numerologySinglePrice>div strong{color:#392719;font:400 35px/1 Georgia,serif}
+.numerologySinglePrice>a{display:flex;align-items:center;justify-content:space-between;gap:24px;min-width:220px;padding:16px 19px;border:1px solid #d1ac68;border-radius:12px;background:#302116;color:#f5e5c4;font-size:14px;font-weight:700;text-decoration:none}
+.numerologySinglePrice>a span{font-size:18px}
+.numerologySinglePrice>a:hover{background:#4b3320}
+@media(max-width:700px){
+ .tarotReadHero{min-height:500px;padding:44px 0 34px;align-items:flex-end}
+ .tarotReadHeroArt{inset:0}
+ .tarotReadHeroArt img{object-position:center 38%}
+ .tarotReadHero:after{background:linear-gradient(90deg,#241a12cc,#241a1255 90%),linear-gradient(0deg,#241a12 3%,#241a12e8 25%,#241a1200 82%)}
+ .tarotReadHeroCopy,.tarotReadIntroInner,.tarotReadPricesInner{width:calc(100% - 40px)}
+ .tarotReadHeroCopy h1{font-size:40px;max-width:360px}
+ .tarotReadHeroCopy>div{font-size:14px;line-height:1.65}
+ .tarotReadIntro{padding:48px 0 52px}
+ .tarotReadLead{font-size:14px;line-height:1.8;margin:17px 0 22px}
+ .tarotReadQuestion{padding:21px 19px;border-radius:18px}
+ .tarotReadQuestion h3{font-size:22px}
+ .tarotReadQuestion ul{grid-template-columns:1fr;gap:10px}
+ .tarotReadQuestion li{font-size:13px}
+ .tarotReadPrices{padding:48px 0 60px}
+ .tarotPriceGrid{grid-template-columns:1fr;gap:12px}
+ .tarotPriceCard{padding:20px;border-radius:17px}
+ .tarotPriceCard h3{font-size:22px}
+ .tarotPriceCard>p{min-height:0;margin-bottom:13px}
+ .tarotPriceCard li>span{font-size:12px}
+ .numerologySinglePrice{align-items:stretch;flex-direction:column;gap:16px;padding:19px}
+ .numerologySinglePrice>div strong{font-size:31px}
+ .numerologySinglePrice>a{min-width:0}
 }

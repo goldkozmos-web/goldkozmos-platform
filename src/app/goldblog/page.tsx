@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 
 import Navbar from "../../components/Navbar";
-import GoldBlogSection from "../../components/GoldBlogSection";
+import GoldBlogEditorial from "../../components/GoldBlogEditorial";
 import FooterSection from "../../components/FooterSection";
 import ContinueGlance from "../../components/platform/ContinueGlance";
 import "../../styles/home.css";
+import "../../styles/blog-article.css";
+import "../../styles/goldblog-editorial.css";
+import "../../styles/goldblog-compact-guides.css";
 
 const pageUrl = "https://goldkozmos.com/goldblog";
 
 export const metadata: Metadata = {
-  title: "GoldBlog | Kişisel Gelişim, Stoa ve Öz Farkındalık",
+  title: "GoldBlog | Aşk ve İlişkiler Üzerine Goldkozmos®",
 
   description:
-    "GoldBlog'da kişisel gelişim, Stoa felsefesi, özdeğer, ilişkiler, insan davranışları, bolluk, sosyoloji ve spiritüel farkındalık üzerine içerikleri keşfet.",
+    "Aşk, ilişkilerde güven, yakınlık ve kendine alan açmak üzerine Goldkozmos® yazılarını GoldBlog’da oku.",
 
   alternates: {
     canonical: pageUrl,
@@ -25,20 +28,20 @@ export const metadata: Metadata = {
     siteName: "Goldkozmos",
 
     title:
-      "GoldBlog | Kişisel Gelişim, Stoa ve Öz Farkındalık",
+      "GoldBlog | Aşk ve İlişkiler Üzerine Goldkozmos®",
 
     description:
-      "Kişisel gelişim, Stoa, özdeğer, ilişkiler, sosyoloji, insan davranışları ve spiritüel farkındalık üzerine Goldkozmos® içerikleri.",
+      "Aşk, ilişkilerde yakınlık ve güven, tekrar eden bağ dinamikleri ve kendine dönüş üzerine Goldkozmos® yazıları.",
   },
 
   twitter: {
     card: "summary_large_image",
 
     title:
-      "GoldBlog | Kişisel Gelişim, Stoa ve Öz Farkındalık",
+      "GoldBlog | Aşk ve İlişkiler Üzerine Goldkozmos®",
 
     description:
-      "Kişisel gelişim, Stoa, ilişkiler, özdeğer ve insanı anlamaya yönelik Goldkozmos® içeriklerini keşfet.",
+      "Aşk ve ilişkilerde yaşadıklarını anlamana, kendine yeniden yaklaşmana eşlik eden Goldkozmos® yazılarını keşfet.",
   },
 };
 
@@ -49,7 +52,7 @@ const blogJsonLd = {
   url: pageUrl,
   name: "GoldBlog",
   description:
-    "Kişisel gelişim, Stoa, sosyoloji, özdeğer, ilişkiler, insan davranışları, bolluk ve spiritüel farkındalık üzerine Goldkozmos® içerikleri.",
+    "Aşk, ilişkilerde güven ve yakınlık, tekrarlayan duygusal örüntüler ve kendine dönüş üzerine Goldkozmos® yazıları.",
   inLanguage: "tr-TR",
 
   publisher: {
@@ -61,38 +64,10 @@ const blogJsonLd = {
   },
 
   about: [
-    {
-      "@type": "Thing",
-      name: "Kişisel Gelişim",
-    },
-    {
-      "@type": "Thing",
-      name: "Stoa Felsefesi",
-    },
-    {
-      "@type": "Thing",
-      name: "Öz Farkındalık",
-    },
-    {
-      "@type": "Thing",
-      name: "Özdeğer",
-    },
-    {
-      "@type": "Thing",
-      name: "İlişkiler",
-    },
-    {
-      "@type": "Thing",
-      name: "İnsan Davranışları",
-    },
-    {
-      "@type": "Thing",
-      name: "Sosyoloji",
-    },
-    {
-      "@type": "Thing",
-      name: "Spiritüel Farkındalık",
-    },
+    { "@type": "Thing", name: "Aşk" },
+    { "@type": "Thing", name: "İlişkiler" },
+    { "@type": "Thing", name: "İlişkilerde Güven ve Yakınlık" },
+    { "@type": "Thing", name: "Kendine Dönüş" },
   ],
 };
 
@@ -113,7 +88,7 @@ export default function GoldBlogPage() {
 
       <ContinueGlance platformId="goldblog" variant="page" />
 
-      <GoldBlogSection />
+      <GoldBlogEditorial />
 
       <FooterSection />
     </main>

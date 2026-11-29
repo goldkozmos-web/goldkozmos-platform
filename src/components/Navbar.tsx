@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import CircleBell from './community/CircleBell';
+import { APPOINTMENT_WHATSAPP_URL } from "../lib/appointments";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] =
@@ -35,6 +37,24 @@ export default function Navbar() {
   return (
     <>
       <style>{`
+        #goldkozmosGlobalNav .siteGlobalNavActions { display:flex; align-items:center; justify-content:flex-end; gap:8px; }
+        #goldkozmosGlobalNav .siteGlobalSearch { display:grid; place-items:center; flex-shrink:0; width:46px; height:46px; border:1px solid rgba(210,166,82,.32); border-radius:15px; color:#d4aa59; background:rgba(255,255,255,.02); }
+        #goldkozmosGlobalNav .siteGlobalSearch svg { width:24px; height:24px; }
+        #goldkozmosGlobalNav .siteGlobalSearch:focus-visible { outline:2px solid #d4aa59; outline-offset:3px; }
+        @media(min-width:901px) { #goldkozmosGlobalNav .siteGlobalNavInner { grid-template-columns:auto minmax(0,1fr) auto auto !important; gap:16px !important; } }
+        @media(max-width:600px) { #goldkozmosGlobalNav .siteGlobalNavActions { gap:6px; } #goldkozmosGlobalNav .siteGlobalSearch { width:42px; height:46px; } }
+        @media(max-width:900px) {
+          #goldkozmosGlobalNav.siteGlobalNav { position:relative; overflow:visible; }
+          #goldkozmosGlobalNav .siteGlobalMenu, #goldkozmosGlobalNav .siteGlobalTest { display:none !important; }
+          #goldkozmosGlobalNav .siteGlobalMobileMenu { position:absolute; top:100%; left:14px; right:14px; z-index:99999; display:none !important; margin:0; padding:12px 18px 18px; border:1px solid rgba(211,165,80,.24); border-radius:0 0 22px 22px; background:linear-gradient(180deg,#302117,#1f160f); box-shadow:0 22px 44px rgba(20,12,7,.32); }
+          #goldkozmosGlobalNav .siteGlobalMobileMenu.isOpen { display:block !important; }
+          #goldkozmosGlobalNav .siteGlobalMobileMenu nav { display:flex; flex-direction:column; gap:0; margin:0; padding:0; }
+          #goldkozmosGlobalNav .siteGlobalMobileMenu nav > a { display:flex; align-items:center; gap:14px; min-height:45px; padding:5px 4px; border-bottom:1px solid rgba(255,255,255,.08); color:#f7ead2; font:14px/1.35 Arial,sans-serif; text-decoration:none; }
+          #goldkozmosGlobalNav .siteGlobalMobileMenu nav > a > span { flex:0 0 25px; color:#d0a855; font-size:11px; }
+          #goldkozmosGlobalNav .siteGlobalMobileMenu nav > a > strong { color:inherit; font:inherit; }
+          #goldkozmosGlobalNav .siteGlobalMobileMenu nav > a.siteGlobalMobileTestLink { justify-content:space-between; margin-top:12px; padding:12px 14px; border:1px solid rgba(230,197,130,.4); border-radius:12px; background:linear-gradient(120deg,#a87930,#d0a64f); color:#241910; font-weight:700; }
+          #goldkozmosGlobalNav .siteGlobalMobileMenu nav > a.siteGlobalMobileTestLink > span { color:#241910; }
+        }
         /* =====================================================
            GOLDKOZMOS ORTAK NAVBAR
            ANA SAYFA MASAÜSTÜ ÖLÇÜLERİ
@@ -84,13 +104,14 @@ export default function Navbar() {
             display: grid !important;
 
             grid-template-columns:
-              1fr
               auto
-              1fr !important;
+              minmax(0,1fr)
+              auto
+              auto !important;
 
             align-items: center !important;
 
-            gap: 35px !important;
+            gap: 16px !important;
           }
 
           #goldkozmosGlobalNav .siteGlobalBrand {
@@ -274,15 +295,15 @@ export default function Navbar() {
           <nav className="siteGlobalMenu">
             <Link href="/">Ana Sayfa</Link>
 
-            <a href="/#rezonans">
-              Atölyeler
+            <a href="/kozmik-enerji">
+              Kozmik Enerji
             </a>
 
-            <Link href="/rezonans-egitimleri">
-              Eğitimler
+            <Link href="/calismalar#birebir-calismalar">
+              Aşk Rezonansı
             </Link>
 
-            <a href="/#diger">
+            <a href="/calismalar">
               Çalışmalar
             </a>
 
@@ -310,20 +331,25 @@ export default function Navbar() {
               Hakkımda
             </Link>
 
-            <a href="/#sss">
+            <Link href="/#sss">
               SSS
-            </a>
+            </Link>
           </nav>
 
           <Link
-            href="/sana-uygun-calismayi-bul"
+            href={APPOINTMENT_WHATSAPP_URL}
             className="siteGlobalTest"
             onClick={closeMenu}
           >
-            Ücretsiz Test
+            Randevu Al
             <span aria-hidden="true">→</span>
           </Link>
 
+          <div className="siteGlobalNavActions">
+          <CircleBell />
+          <Link href="/arama" prefetch={false} className="siteGlobalSearch" aria-label="Sitede ara" onClick={closeMenu}>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" stroke="currentColor" strokeWidth="1.2"/><path d="m16 16 5 5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>
+          </Link>
           <button
             type="button"
             className={`siteGlobalMobileMenuButton ${
@@ -342,6 +368,7 @@ export default function Navbar() {
             <span />
             <span />
           </button>
+          </div>
         </div>
 
         <div
@@ -352,29 +379,31 @@ export default function Navbar() {
           aria-hidden={!mobileMenuOpen}
         >
           <nav>
+            <Link href="/paylasim-cemberi" onClick={closeMenu}><span>＋</span><strong>Paylaşım Çemberi</strong></Link>
+            <Link href="/bildirimler" onClick={closeMenu}><span>＋</span><strong>Bildirimler</strong></Link>
             <Link href="/" onClick={closeMenu}>
               <span>01</span>
               <strong>Ana Sayfa</strong>
             </Link>
 
             <a
-              href="/#rezonans"
+              href="/kozmik-enerji"
               onClick={closeMenu}
             >
               <span>02</span>
-              <strong>Atölyeler</strong>
+              <strong>Kozmik Enerji</strong>
             </a>
 
             <Link
-              href="/rezonans-egitimleri"
+              href="/calismalar#birebir-calismalar"
               onClick={closeMenu}
             >
               <span>03</span>
-              <strong>Eğitimler</strong>
+              <strong>Aşk Rezonansı</strong>
             </Link>
 
             <a
-              href="/#diger"
+              href="/calismalar"
               onClick={closeMenu}
             >
               <span>04</span>
@@ -429,21 +458,21 @@ export default function Navbar() {
               <strong>Hakkımda</strong>
             </Link>
 
-            <a
+            <Link
               href="/#sss"
               onClick={closeMenu}
             >
               <span>11</span>
               <strong>SSS</strong>
-            </a>
+            </Link>
 
             <Link
-              href="/sana-uygun-calismayi-bul"
+              href={APPOINTMENT_WHATSAPP_URL}
               onClick={closeMenu}
               className="siteGlobalMobileTestLink"
             >
               <span>12</span>
-              <strong>Ücretsiz Test</strong>
+              <strong>Randevu Al</strong>
             </Link>
           </nav>
         </div>

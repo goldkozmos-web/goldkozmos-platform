@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 export default function MoneyAbundanceRedirectPage() {
-  redirect("/calismalar/para");
+  redirect("/calismalar#birebir-calismalar");
 
   return null;
 }

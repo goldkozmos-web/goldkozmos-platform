@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const archetypeClues = [
-  "İlişkilerde tekrar eden rolün",
-  "Karar verirken kullandığın temel eğilim",
-  "Güçlü yanların ve gölge tarafların",
-  "Sana en yakın çalışma alanı",
+  "Yakınlık kurarken öne çıkan eğilimin",
+  "İlişkide sınır ve güven yaklaşımın",
+  "Aşk hayatında güçlü yanların ve zorlandığın döngüler",
+  "Bağ kurarken ihtiyaç duyduğun alan",
 ];
 
 export default function ArchetypeTestSection() {
@@ -13,17 +13,17 @@ export default function ArchetypeTestSection() {
       <div className="archetypeTestContainer">
         <div className="archetypeTestCard">
           <div className="archetypeTestCopy">
-            <p className="sectionEyebrow">ÜCRETSİZ ARKETİP TESTİ</p>
+            <p className="sectionEyebrow">ÜCRETSİZ · AŞK VE İLİŞKİ ARKETİP TESTİ</p>
 
             <h2>
-              Nereden başlayacağını
-              <span> bilmiyor musun?</span>
+              Aşkta ve ilişkide
+              <span> nasıl bağ kuruyorsun?</span>
             </h2>
 
             <p className="archetypeTestLead">
-              Kendi Arketipini Bul testi; davranışlarında, ilişkilerinde ve
-              seçimlerinde öne çıkan eğilimleri fark etmene yardımcı olan
-              kısa bir öz farkındalık deneyimidir.
+              Yakınlık, iletişim, sınırlar ve ayrılık karşısındaki eğilimlerini
+              arketiplerin sembolik diliyle gör. Sonuç, ilişkilerde kendini
+              hangi rolde bulduğunu düşünmek için kısa bir başlangıç sunar.
             </p>
 
             <div className="archetypeTestClues">
@@ -44,7 +44,7 @@ export default function ArchetypeTestSection() {
                 <span aria-hidden="true">→</span>
               </Link>
 
-              <p>Ücretsiz · Kısa · Öz farkındalık odaklı</p>
+              <p>Ücretsiz · Kısa · İlişkisel farkındalık odaklı</p>
             </div>
           </div>
 

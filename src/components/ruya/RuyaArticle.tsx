@@ -28,6 +28,7 @@ export default function RuyaArticle({ dream }: { dream: DreamGuide }) {
 
   return (
     <article className="ruyaArticle">
+      <h2>Genel Spiritüel Yorum</h2>
       {paras(dream.intro).map((item) => (
         <p key={item.slice(0, 48)}>{item}</p>
       ))}
@@ -50,7 +51,9 @@ export default function RuyaArticle({ dream }: { dream: DreamGuide }) {
       <Block title="Aşk ve İlişkiler" text={dream.relationshipMeaning} />
       <Block title="Para, İş ve Yaşam Yolu" text={dream.careerMoneyMeaning} />
       <Block title="Renk, Mekân ve Kişiler" text={combinedContext(dream)} />
-      <Block title="Rüyanın Özeti" text={dream.summary} />
+
+
+      {dream.faqs.length ? <section className="dreamFaq"><h2>Sık sorulanlar</h2>{dream.faqs.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section> : null}
 
       {related.length > 0 ? (
         <>

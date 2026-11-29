@@ -42,7 +42,7 @@ export default function ArchetypeClient() {
     });
     await supabase.rpc("record_user_activity", {
       p_kind: "archetype",
-      p_title: "Arketip testi tamamlandı",
+      p_title: "Aşk ve ilişki arketip testi tamamlandı",
       p_href: "/arketip-testi",
       p_payload: {},
     });
@@ -53,13 +53,13 @@ export default function ArchetypeClient() {
     <main className="homeV3Page gkRouteIn" id="top">
       <HomeNavbar />
       <div className="homeSoftCard" style={{ marginTop: 28 }}>
-        <p className="dailyEyebrow">ÖZ-FARKINDALIK ARACI</p>
+        <p className="dailyEyebrow">AŞK VE İLİŞKİ · ÜCRETSİZ TEST</p>
         <h1 style={{ fontFamily: "Georgia, serif", fontWeight: 400 }}>
-          GoldKozmos Arketip Testi
+          Aşkta ve İlişkide Arketipin
         </h1>
         <p>
-          Bu klinik bir kişilik testi değil. Kendine hangi arketipten baktığını görmek için
-          24 soruluk bir öz-farkındalık aracı.
+          Yakınlık kurma, güven, sınır koyma ve ayrılık karşısındaki eğilimlerini düşünerek yanıtla.
+          24 sorunun sonunda ilişkilerinde öne çıkan üç arketipini göreceksin.
         </p>
       </div>
 
@@ -68,6 +68,7 @@ export default function ArchetypeClient() {
           <p className="dailyEyebrow">
             {index + 1} / {ARCHETYPE_QUESTIONS.length}
           </p>
+          <p>Yanıtlarını aşk ve ilişki deneyimlerini düşünerek seç.</p>
           <h2>{question.text}</h2>
           <div className="gkWorkGrid" style={{ marginTop: 14 }}>
             {question.options.map((option) => (
@@ -89,7 +90,7 @@ export default function ArchetypeClient() {
 
       {done ? (
         <div className="homeSoftCard">
-          <p className="dailyEyebrow">SONUCUN</p>
+          <p className="dailyEyebrow">İLİŞKİLERDE ÖNE ÇIKAN ARKETİPLERİN</p>
           {top.map((item, rank) => (
             <article key={item.id} className="gkWorkCard" style={{ marginTop: 12 }}>
               <span className="gkSoon">
@@ -100,7 +101,7 @@ export default function ArchetypeClient() {
               <p>Güçlü taraf: {item.strength}</p>
               <p>Gölge: {item.shadow}</p>
               <p>İhtiyaç: {item.needs}</p>
-              <p>İlişkiler: {item.relations}</p>
+              <p>İlişkilerde: {item.relations}</p>
               <p>Gelişim: {item.growth}</p>
             </article>
           ))}
