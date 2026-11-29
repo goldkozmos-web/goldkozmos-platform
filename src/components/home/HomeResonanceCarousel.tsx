@@ -192,7 +192,17 @@ export default function HomeResonanceCarousel() {
                   <span aria-hidden="true">✦</span>
                   <p className={s.envelopeLetterKicker}>AŞK REZONANSI · 5 GÜNLÜK YOĞUN ÇALIŞMA</p>
                   <h2 id="love-envelope-title">Aşkta kendine yeni bir alan aç.</h2>
-                  <p>Geçmişten taşınan yas ve kırgınlıklara, güvene, özdeğere ve ilişkide tekrar eden döngülere kendi hikâyen üzerinden bakalım. Beş gün boyunca her gün 80 dakikalık birebir çalışmayla ilerleyelim.</p>
+                  <p>İlişki hikâyeni ve bugün en çok ihtiyaç duyduğun alanı birlikte ele alıyoruz. Beş gün boyunca her gün 80 dakikalık birebir görüşmeyle adım adım ilerliyoruz.</p>
+                  <h3 className={s.envelopeTopicsTitle}>Beş günde ele aldıklarımız</h3>
+                  <ol className={s.envelopeTopics}>
+                    <li><b>01</b><span><strong>Ayrılık yası ve geçmiş bağlar</strong><small>Özlem, kırgınlık ve tamamlanmamışlık hissi.</small></span></li>
+                    <li><b>02</b><span><strong>Özdeğer, ihtiyaçlar ve sınırlar</strong><small>İlişkide kendine yer açmak ve ihtiyaçlarını ifade etmek.</small></span></li>
+                    <li><b>03</b><span><strong>Güven, yakınlık ve sevgi alışverişi</strong><small>İlişkide karşılıklılık ve güven ihtiyacı.</small></span></li>
+                    <li><b>04</b><span><strong>Dişil-eril denge ve kalp alanı</strong><small>Alma-verme, kabul ve duygusal açıklık.</small></span></li>
+                    <li><b>05</b><span><strong>Enerjisel arınma ve koruma</strong><small>Kalp alanını zorlayan yükleri ve niyetleri ele almak.</small></span></li>
+                    <li><b>06</b><span><strong>Aileden gelen ilişki örüntüleri</strong><small>Tekrarlayan bağ ve ilişki döngülerini fark etmek.</small></span></li>
+                    <li><b>07</b><span><strong>Aşk alanında yeni bir başlangıç</strong><small>Arınan alanda sevgiye ve yeni ihtimallere yer açmak.</small></span></li>
+                  </ol>
                   <div className={s.envelopeMetrics}>
                     <span>Program<strong>5 gün × 80 dakika</strong></span>
                     <span>Toplam süre<strong>400 dakika</strong></span>
@@ -204,6 +214,10 @@ export default function HomeResonanceCarousel() {
                   <button type="button" className={s.envelopePurchase} onClick={() => setShopierOpen(true)}>
                     Shopier’de satın al <span aria-hidden="true">↗</span>
                   </button>
+                  <a className={s.envelopeWhatsapp} href={bookingHref("Aşk Rezonansı 5 günlük yoğun çalışma")} target="_blank" rel="noopener noreferrer">
+                    WhatsApp’ta bilgi al <span aria-hidden="true">↗</span>
+                  </a>
+                  <p className={s.envelopeDisclaimer}>Spiritüel enerji çalışmasıdır; tıbbi veya psikolojik tedavinin yerine geçmez.</p>
                 </div>
                 <div className={s.envelopeFlap} aria-hidden="true" />
                 <div className={s.envelopeSeal} aria-hidden="true">♥</div>
