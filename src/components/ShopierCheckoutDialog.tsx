@@ -29,6 +29,7 @@ export default function ShopierCheckoutDialog() {
   const openerRef = useRef<HTMLElement | null>(null);
   const [item, setItem] = useState<CheckoutItem | null>(null);
   const [checkoutStarted, setCheckoutStarted] = useState(false);
+  const isDigitalBook = item ? /goldbook|kitap|pdf|manifestosu/i.test(item.title) : false;
 
   useEffect(() => {
     function openCheckout(href: string, opener: HTMLElement | null, details?: { title?: string; price?: string }) {
@@ -119,7 +120,7 @@ export default function ShopierCheckoutDialog() {
               </div>
 
               <footer className="shopierCheckoutFooter">
-                <p>Ödeme Shopier ekranında tamamlanır. Sonrasındaki randevu ve çalışma ayrıntılarını WhatsApp üzerinden seninle manuel olarak netleştiririz.</p>
+                <p>{isDigitalBook ? "Ödeme Shopier ekranında tamamlanır. Bu ürün dijital GoldBook PDF’idir; erişim ve teslimat bilgileri Shopier ekranında gösterilir." : "Ödeme Shopier ekranında tamamlanır. Sonrasındaki randevu ve çalışma ayrıntılarını WhatsApp üzerinden seninle manuel olarak netleştiririz."}</p>
                 <a href={item.href} target="_blank" rel="noopener noreferrer" data-shopier-external>
                   Ekran açılmazsa Shopier’i yeni sekmede aç
                 </a>
@@ -129,13 +130,13 @@ export default function ShopierCheckoutDialog() {
             <section className="shopierCheckoutNotice" aria-labelledby="shopier-checkout-notice-title">
               <div className="shopierCheckoutNoticeMark" aria-hidden="true">✦</div>
               <p className="shopierCheckoutNoticeEyebrow">ÖDEME ÖNCESİ KISA BİLGİ</p>
-              <h3 id="shopier-checkout-notice-title">Gün ve saati birlikte planlayalım.</h3>
+              <h3 id="shopier-checkout-notice-title">{isDigitalBook ? "Dijital kitabını Shopier’den al." : "Gün ve saati birlikte planlayalım."}</h3>
               <p className="shopierCheckoutNoticeCopy">
-                Satın alımın tamamlandıktan sonra uygun gün ve saati netleştirmek için WhatsApp üzerinden seninle iletişime geçeceğim. Takvimimin yoğun olduğu dönemlerde dönüşüm biraz gecikebilir; mesajının gözden kaçtığı anlamına gelmez. Anlayışın için teşekkür ederim.
+                {isDigitalBook ? "Bu ürün PDF formatında bir GoldBook’tur. Satın alımı tamamladığında kitap erişimi ve teslimat bilgileri Shopier’de paylaşılır." : "Satın alımın tamamlandıktan sonra uygun gün ve saati netleştirmek için WhatsApp üzerinden seninle iletişime geçeceğim. Takvimimin yoğun olduğu dönemlerde dönüşüm biraz gecikebilir; mesajının gözden kaçtığı anlamına gelmez. Anlayışın için teşekkür ederim."}
               </p>
-              <p className="shopierCheckoutNoticeFootnote">Ödeme sonrasında randevu zamanını WhatsApp üzerinden birlikte belirleyeceğiz.</p>
+              <p className="shopierCheckoutNoticeFootnote">{isDigitalBook ? "Kitap satın alımında randevu veya gün-saat planlaması gerekmez." : "Ödeme sonrasında randevu zamanını WhatsApp üzerinden birlikte belirleyeceğiz."}</p>
               <button className="shopierCheckoutContinue" type="button" onClick={() => setCheckoutStarted(true)}>
-                Bilgilendim, Shopier ödemesine geç <span aria-hidden="true">↗</span>
+                {isDigitalBook ? "Bilgilendim, PDF satın alımına geç" : "Bilgilendim, Shopier ödemesine geç"} <span aria-hidden="true">↗</span>
               </button>
             </section>
           )}
