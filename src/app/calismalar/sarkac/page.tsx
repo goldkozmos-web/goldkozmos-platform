@@ -80,7 +80,7 @@ export default function LovePendulumPage() {
           <article className="numerologySinglePrice">
             <div>
               <span>30 DAKİKA · KİŞİSEL SARKAÇ UYUMLAMASI</span>
-              <strong>800 TL</strong>
+              <strong>1.000 TL</strong>
             </div>
             <a href={shopierUrl}>
               Shopier’den sarkaç çalışmasını satın al <span aria-hidden="true">↗</span>

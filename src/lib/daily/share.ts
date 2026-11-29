@@ -16,20 +16,20 @@ async function canvasPng(body: string, day: string) {
   });
   ctx.drawImage(landscape, 0, 0, 1080, 1920);
   const shade = ctx.createLinearGradient(0, 0, 0, 1920);
-  shade.addColorStop(0, "rgba(15,24,20,.18)");
-  shade.addColorStop(.25, "rgba(15,24,20,.12)");
-  shade.addColorStop(.6, "rgba(15,24,20,.65)");
-  shade.addColorStop(1, "rgba(15,24,20,.85)");
+  shade.addColorStop(0, "rgba(255,246,226,.04)");
+  shade.addColorStop(.42, "rgba(255,246,226,.02)");
+  shade.addColorStop(1, "rgba(28,17,9,.5)");
   ctx.fillStyle = shade;
   ctx.fillRect(0, 0, 1080, 1920);
-  ctx.fillStyle = "#f7efdf";
+  ctx.fillStyle = "#704b22";
   ctx.textAlign = "center";
   ctx.font = "500 22px Arial, sans-serif";
   ctx.letterSpacing = "4px";
-  ctx.fillText("GÜNÜN MESAJI", 540, 145);
+  ctx.fillText("AŞK MESAJI", 540, 145);
   ctx.letterSpacing = "0px";
   const date = new Date(day + "T12:00:00Z");
   ctx.font = "400 22px Arial, sans-serif";
+  ctx.fillStyle = "#6e5131";
   ctx.fillText(date.toLocaleDateString("tr-TR", {timeZone:"Europe/Istanbul", day:"numeric", month:"long", year:"numeric"}), 540, 188);
   const words = body.split(/\s+/);
   let lines: string[] = [], size = 56;
@@ -45,9 +45,10 @@ async function canvasPng(body: string, day: string) {
     if(lines.length * size * 1.38 <= 550) break;
     size -= 2;
   } while(size > 34);
-  ctx.shadowColor = "rgba(0,0,0,.3)"; ctx.shadowBlur = 12;
+  ctx.fillStyle = "#422b17";
+  ctx.shadowColor = "rgba(255,249,237,.48)"; ctx.shadowBlur = 8;
   const lineHeight = size * 1.38;
-  const start = 1150 - (lines.length - 1) * lineHeight / 2;
+  const start = 520 - (lines.length - 1) * lineHeight / 2;
   lines.forEach((line, index) => ctx.fillText(line, 540, start + index * lineHeight));
   ctx.shadowBlur = 0;
   ctx.fillStyle = "#dfc792";
@@ -81,7 +82,7 @@ export async function shareDailyMessage(body: string, day = istanbulMessageDay()
   ) {
     try {
       await navigator.share({
-        title: "GoldKozmos · Günün Mesajı",
+        title: "GoldKozmos · Aşk Mesajı",
         text,
         files: [file],
       });
@@ -95,7 +96,7 @@ export async function shareDailyMessage(body: string, day = istanbulMessageDay()
 
   if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
     try {
-      await navigator.share({ title: "GoldKozmos · Günün Mesajı", text });
+      await navigator.share({ title: "GoldKozmos · Aşk Mesajı", text });
       return "shared-text";
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") {

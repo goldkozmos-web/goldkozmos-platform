@@ -94,7 +94,7 @@ const workDetails: Record<WorkId, WorkDetail> = {
       "Aşk alanında bırakmak istediğin konuya yönelik niyetini kendi sözlerinle ifade edersin",
       "Niyetinle birlikte sarkaç kendi ekseninde dönmeye başlar ve iptal çalışması tamamlanır",
     ] }],
-    prices: [{ name: "Kişisel sarkaç uyumlaması", price: "800 TL", note: "30 dakika · aşk ve ilişkiler odağında", message: "Aşk Sarkaç Uyumlaması, 30 dakika, 800 TL", href: "https://www.shopier.com/goldkozmos/50313534" }],
+    prices: [{ name: "Kişisel sarkaç uyumlaması", price: "1.000 TL", note: "30 dakika · aşk ve ilişkiler odağında", message: "Aşk Sarkaç Uyumlaması, 30 dakika, 1.000 TL", href: "https://www.shopier.com/goldkozmos/50313534" }],
     note: "Niyetine örnek: “İlişkimde biriken tüm blokajları iptal ediyorum. Sevgili sarkacım, ilişkimde biriken tüm negatifleri iptal et.”",
   },
 };

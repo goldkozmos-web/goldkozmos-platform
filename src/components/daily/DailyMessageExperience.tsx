@@ -25,15 +25,15 @@ export default function DailyMessageExperience() {
  },[open]);
  if(!message)return null;
  return <>
-  <section className="dailyHomeSection" aria-label="Günün mesajı">
+  <section className="dailyHomeSection" aria-label="Aşk mesajını al">
    <button ref={trigger} type="button" className="dailyHomePreview" onClick={()=>setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
     <span className="dailyHomeThumb" style={{backgroundImage:`url('${message.image}')`}} aria-hidden="true"/>
-    <span className="dailyHomeCopy"><span>BUGÜN · KENDİNE BİR AN AYIR</span><strong>Günün mesajı</strong><small>Bir an dur, kendine kulak ver.</small><span className="dailyHomeOpen">Mesajını keşfet</span></span>
+    <span className="dailyHomeCopy"><span>AŞK MESAJI · BUGÜNE ÖZEL</span><strong>Aşk mesajını al</strong><small>{message.body}</small><span className="dailyHomeOpen">Mesajını keşfet</span></span>
     <span className="dailyHomeArrow" aria-hidden="true">↗</span>
    </button>
   </section>
-  {open?createPortal(<dialog ref={dialog} className="dailyHomeDialog profilimPage" aria-label="Günün mesajı" onCancel={()=>setOpen(false)} onClose={()=>setOpen(false)} onClick={event=>{if(event.target===event.currentTarget)setOpen(false)}}>
-   <button type="button" className="dailyHomeClose" aria-label="Günün mesajını kapat" onClick={()=>setOpen(false)}>×</button>
+  {open?createPortal(<dialog ref={dialog} className="dailyHomeDialog profilimPage" aria-label="Aşk mesajı" onCancel={()=>setOpen(false)} onClose={()=>setOpen(false)} onClick={event=>{if(event.target===event.currentTarget)setOpen(false)}}>
+   <button type="button" className="dailyHomeClose" aria-label="Aşk mesajını kapat" onClick={()=>setOpen(false)}>×</button>
    <DailyMessageCard/>
   </dialog>,document.body):null}
  </>;

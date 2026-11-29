@@ -44,9 +44,9 @@ export default function DailyMessageCard() {
   const dateLabel = formatDay(message.assignedOn);
 
   return (
-    <article className="dailyMessageCard dailyLandscapeCard dailyPortraitCard" style={{ backgroundImage: `linear-gradient(180deg,rgba(15,24,20,.18),rgba(15,24,20,.12) 25%,rgba(15,24,20,.65) 60%,rgba(15,24,20,.85)),url('${message.image}')` }}>
+    <article className="dailyMessageCard dailyLandscapeCard dailyPortraitCard dailyLoveCard" style={{ backgroundImage: `linear-gradient(180deg,rgba(255,246,226,.04),rgba(255,246,226,.02) 42%,rgba(28,17,9,.5) 100%),url('${message.image}')` }}>
       <div className="dailyLandscapeHeading">
-      <p className="dailyEyebrow">GÜNÜN MESAJI</p>
+      <p className="dailyEyebrow">AŞK MESAJI · BUGÜNE ÖZEL</p>
       <time dateTime={message.assignedOn}>{dateLabel}</time>
       </div>
       <span className="dailyLandscapeQuote" aria-hidden="true">“</span>

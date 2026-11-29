@@ -232,7 +232,6 @@
 .loveReadings>header>p{color:#d8b66d}
 .loveReadings>header>h3{color:#f3e4c6}
 .loveReadings>header>span{color:#d3c1a6}
-:global(body[data-home-work-modal-open="true"] .goldkozmosMobileBottomBar){display:none!important}
 .envelopeTopics li strong{font-size:14px}
 .envelopeTopics li small{font-size:13px;line-height:1.55}
 .envelopeWhatsapp{min-height:54px;padding:13px 16px;font-size:15px}

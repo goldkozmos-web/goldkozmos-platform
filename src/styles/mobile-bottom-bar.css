@@ -385,3 +385,6 @@
     background: linear-gradient(90deg, #9e7224, #dfc078);
   }
 }
+body[data-home-work-modal-open="true"] .goldkozmosMobileBottomBar {
+  display: none !important;
+}

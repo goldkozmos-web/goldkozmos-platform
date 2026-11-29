@@ -20,3 +20,13 @@
 @media(hover:hover){.dailyHomePreview:hover{border-color:#d3b478;box-shadow:0 12px 28px #10090030}.dailyHomePreview:hover .dailyHomeArrow{background:#e6cf9f;color:#402b17}}
 @media(prefers-reduced-motion:reduce){.dailyHomeThumb{transition:none}.dailyHomePreview:hover .dailyHomeThumb{transform:none}}
 @media(max-width:400px){.dailyHomeSection{padding:18px 16px}.dailyHomePreview{min-height:163px;padding:23px 21px}.dailyHomeCopy strong{font-size:29px}.dailyHomeCopy>span{font-size:7px;letter-spacing:1.3px}.dailyHomeCopy small{font-size:10px}.dailyHomeArrow{width:33px;height:33px}}
+.dailyHomeCopy small{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.dailyHomeDialog .dailyLoveCard{position:relative;display:block;overflow:hidden;aspect-ratio:9/16;min-height:0;padding:0;background-position:center;background-size:cover}
+.dailyHomeDialog .dailyLoveCard .dailyLandscapeHeading{position:absolute;top:7%;left:8%;right:8%;align-items:flex-start;gap:5px;color:#4a321b}
+.dailyHomeDialog .dailyLoveCard .dailyEyebrow{color:#815b2b;text-shadow:0 1px 0 #fff8e8}
+.dailyHomeDialog .dailyLoveCard .dailyLandscapeHeading time{color:#725431;font-size:11px;text-shadow:0 1px 0 #fff8e8}
+.dailyHomeDialog .dailyLoveCard .dailyMessageBody{position:absolute;top:18%;left:8%;right:8%;margin:0;padding:0;text-align:left;color:#422b17;font:clamp(18px,5vw,24px)/1.42 Georgia,"Times New Roman",serif;text-shadow:0 1px 0 #fff9ed80;letter-spacing:-.15px}
+.dailyHomeDialog .dailyLoveCard .dailyMessageActions{position:absolute;bottom:6%;left:6%;right:6%;justify-content:center;gap:8px}
+.dailyHomeDialog .dailyLoveCard .dailyMessageActions button{min-height:40px;padding:0 14px;color:#f7ecd5;border-color:#fff6;background:#2d2017d9}
+.dailyHomeDialog .dailyLoveCard .dailyMessageActions button:first-child{color:#2d2017;background:#e4c17b;border-color:#e4c17b}
+.dailyHomeDialog .dailyLoveCard .dailyStatus{position:absolute;bottom:1%;left:0;right:0;text-align:center;color:#fff8e8}
