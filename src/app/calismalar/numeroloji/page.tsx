@@ -6,8 +6,7 @@ import "../../../styles/home.css";
 
 const pageUrl = "https://goldkozmos.com/calismalar/numeroloji";
 const price = "700 TL";
-const whatsappUrl =
-  "https://wa.me/905054722153?text=Merhaba%2C%20a%C5%9Fk%20ve%20ili%C5%9Fkiler%20oda%C4%9F%C4%B1nda%20Numeroloji%20Analizi%20i%C3%A7in%20bilgi%20ve%20randevu%20almak%20istiyorum.";
+const shopierUrl = "https://www.shopier.com/goldkozmos/49869585";
 
 export const metadata: Metadata = {
   title: { absolute: "Aşk Numerolojisi | Goldkozmos®" },
@@ -84,8 +83,8 @@ export default function NumerologyAnalysisPage() {
               <span>AŞK NUMEROLOJİSİ ANALİZİ</span>
               <strong>{price}</strong>
             </div>
-            <a href={whatsappUrl} target="_blank" rel="noreferrer">
-              WhatsApp’tan bilgi al <span aria-hidden="true">↗</span>
+            <a href={shopierUrl}>
+              Shopier’den numeroloji analizini satın al <span aria-hidden="true">↗</span>
             </a>
           </article>
         </div>
