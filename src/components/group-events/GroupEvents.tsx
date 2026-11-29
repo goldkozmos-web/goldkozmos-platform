@@ -193,7 +193,7 @@ export default function GroupEvents({ enabledSelections, bankEnabled, manualChec
       <Image className={s.salesArchiveArt} src="/images/group-events/collective-work-update-v1.webp" alt="Altın ışıkla aydınlanan, grup çalışması için hazırlanmış dairesel buluşma alanı" fill sizes="(max-width: 600px) 92vw, 560px" />
       <div className={s.salesArchiveShade} aria-hidden="true" />
       <div className={s.salesArchiveContent}>
-        <span className={s.salesArchiveEyebrow}>KASIM AYI · GRUP ÇALIŞMALARI</span>
+        <span className={s.salesArchiveEyebrow}>YENİ GRUP ÇALIŞMALARI</span>
         <h2 id="group-events-title">Aralık ayı çalışmaları güncelleniyor</h2>
         <p>Yeni grup çalışmaları ve buluşma tarihleri yakında burada.</p>
       </div>
