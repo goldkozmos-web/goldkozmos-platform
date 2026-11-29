@@ -105,6 +105,111 @@
   background: #fff;
 }
 
+.shopierCheckoutNotice {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 390px;
+  padding: clamp(24px, 6vw, 52px);
+  overflow: hidden;
+  color: #382719;
+  background:
+    radial-gradient(circle at 94% 7%, #d9b36c55, transparent 31%),
+    linear-gradient(145deg, #fff8e9, #f0dfbd 72%, #e8d1a5);
+  text-align: left;
+}
+
+.shopierCheckoutNotice::after {
+  position: absolute;
+  right: -92px;
+  bottom: -155px;
+  width: 290px;
+  height: 290px;
+  border: 1px solid #a67d3a38;
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px #a67d3a0b, 0 0 0 38px #a67d3a0a;
+  content: "";
+  pointer-events: none;
+}
+
+.shopierCheckoutNoticeMark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 21px;
+  place-items: center;
+  border: 1px solid #b38a4b80;
+  border-radius: 50%;
+  color: #a8792d;
+  background: #fff9edb8;
+  font-size: 19px;
+}
+
+.shopierCheckoutNoticeEyebrow {
+  margin: 0 0 10px;
+  color: #946226;
+  font: 700 11px/1.4 Arial, sans-serif;
+  letter-spacing: .16em;
+}
+
+.shopierCheckoutNotice h3 {
+  max-width: 580px;
+  margin: 0;
+  color: #382719;
+  font: 400 clamp(27px, 5vw, 39px)/1.12 Georgia, serif;
+}
+
+.shopierCheckoutNoticeCopy {
+  max-width: 590px;
+  margin: 17px 0 0;
+  color: #654d37;
+  font: 16px/1.7 Arial, sans-serif;
+}
+
+.shopierCheckoutNoticeFootnote {
+  max-width: 590px;
+  margin: 17px 0 25px;
+  padding-left: 13px;
+  border-left: 2px solid #bd9655;
+  color: #765c3e;
+  font: 13px/1.55 Arial, sans-serif;
+}
+
+.shopierCheckoutContinue {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 19px;
+  border: 1px solid #a67b36;
+  border-radius: 13px;
+  color: #281b11;
+  background: linear-gradient(115deg, #f1d491, #c99d4d);
+  box-shadow: 0 9px 22px #805a271c, inset 0 1px #fff8dd;
+  font: 700 15px/1.35 Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.shopierCheckoutContinue:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 26px #805a2730, inset 0 1px #fff8dd;
+  filter: saturate(1.08);
+}
+
+.shopierCheckoutContinue:focus-visible {
+  outline: 3px solid #65441e;
+  outline-offset: 3px;
+}
+
 .shopierCheckoutFooter {
   display: flex;
   align-items: center;
@@ -142,6 +247,9 @@
   .shopierCheckoutHeader button { flex-basis: 38px; width: 38px; height: 38px; }
   .shopierCheckoutSummary { padding: 11px 15px; font-size: 14px; }
   .shopierCheckoutFrameWrap { height: 57dvh; min-height: 280px; padding: 8px; }
+  .shopierCheckoutNotice { min-height: 0; padding: 27px 19px; }
+  .shopierCheckoutNoticeCopy { font-size: 15px; }
+  .shopierCheckoutNoticeFootnote { margin-bottom: 21px; }
   .shopierCheckoutFooter { display: grid; gap: 7px; padding: 11px 15px 14px; }
   .shopierCheckoutFooter p { font-size: 12px; }
   .shopierCheckoutFooter a { max-width: none; font-size: 12px; }
