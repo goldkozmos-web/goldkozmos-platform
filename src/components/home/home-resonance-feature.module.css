@@ -135,3 +135,12 @@
 /* Keep animated dialogs above the blurred page layer in all browser compositing modes. */
 .envelopeBackdrop>.envelopeDialog{position:relative;z-index:1;display:block;visibility:visible;opacity:1;transform:none}
 .modalBackdrop>.modal{position:relative;z-index:1;display:flex;visibility:visible;opacity:1}
+
+
+/* Narrower, portrait-like homepage resonance card, matching the one-to-one resonance tiles. */
+.section{width:min(86vw,520px);margin:26px auto 24px}
+.card{border-radius:25px}
+.art{min-height:0;aspect-ratio:4/3}
+.artLabel{left:20px;bottom:17px}
+.content{padding:20px clamp(18px,4vw,28px) 22px}
+@media(max-width:600px){.section{width:min(88vw,440px);margin:20px auto}.card{border-radius:22px}.art{aspect-ratio:4/3}.artLabel{left:16px;bottom:14px}.content{padding:17px 16px 18px}}
