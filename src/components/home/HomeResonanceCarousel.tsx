@@ -106,21 +106,26 @@ function bookingHref(message: string) {
 export default function HomeResonanceCarousel() {
   const [activeWork, setActiveWork] = useState<WorkId | null>(null);
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
+  const [shopierOpen, setShopierOpen] = useState(false);
   const love = resonances.find((item) => item.id === "ask");
 
   useEffect(() => {
-    if (!activeWork && !envelopeOpen) return;
+    if (!activeWork && !envelopeOpen && !shopierOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setActiveWork(null); setEnvelopeOpen(false); }
+      if (event.key === "Escape") {
+        if (shopierOpen) setShopierOpen(false);
+        else if (activeWork) setActiveWork(null);
+        else setEnvelopeOpen(false);
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
     };
-  }, [activeWork, envelopeOpen]);
+  }, [activeWork, envelopeOpen, shopierOpen]);
 
   if (!love) return null;
 
@@ -185,17 +190,25 @@ export default function HomeResonanceCarousel() {
               <div className={s.envelopeCard}>
                 <div className={s.envelopeLetter}>
                   <span aria-hidden="true">✦</span>
-                  <h2 id="love-envelope-title">Aşkın içinde kendine yer aç.</h2>
-                  <p>Geçmişten taşıdığın duygulara, ilişkinde tekrar eden döngülere ya da yeni bir aşka açılma ihtiyacına kendi hikâyen üzerinden bakalım. Beş gün boyunca, her gün 80 dakikalık birebir çalışmayla ilerleyelim.</p>
+                  <p className={s.envelopeLetterKicker}>AŞK REZONANSI · 5 GÜNLÜK YOĞUN ÇALIŞMA</p>
+                  <h2 id="love-envelope-title">Aşkta kendine yeni bir alan aç.</h2>
+                  <p>Geçmişten taşınan yas ve kırgınlıklara, güvene, özdeğere ve ilişkide tekrar eden döngülere kendi hikâyen üzerinden bakalım. Beş gün boyunca her gün 80 dakikalık birebir çalışmayla ilerleyelim.</p>
+                  <div className={s.envelopeMetrics}>
+                    <span>Program<strong>5 gün × 80 dakika</strong></span>
+                    <span>Toplam süre<strong>400 dakika</strong></span>
+                  </div>
+                  <div className={s.envelopePrice}>
+                    <span><s>10.000 TL</s><small>İNDİRİMLİ PROGRAM ÜCRETİ</small></span>
+                    <strong>7.000 TL</strong>
+                  </div>
+                  <button type="button" className={s.envelopePurchase} onClick={() => setShopierOpen(true)}>
+                    Shopier’de satın al <span aria-hidden="true">↗</span>
+                  </button>
                 </div>
                 <div className={s.envelopeFlap} aria-hidden="true" />
                 <div className={s.envelopeSeal} aria-hidden="true">♥</div>
               </div>
             </div>
-            <button type="button" className={s.envelopeEnter} onClick={() => { setEnvelopeOpen(false); setActiveWork("ask"); }}>
-              Çalışmaya gir <span aria-hidden="true">→</span>
-            </button>
-            <p className={s.envelopeFootnote}>İçeriği ve ücret seçeneklerini şimdi inceleyebilirsin.</p>
           </section>
         </div>
       ), document.body)}
@@ -243,6 +256,18 @@ export default function HomeResonanceCarousel() {
           </div>
         ), document.body);
       })()}
+      {shopierOpen && createPortal((
+        <div className={s.shopierBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setShopierOpen(false); }}>
+          <section className={s.shopierDialog} role="dialog" aria-modal="true" aria-labelledby="shopier-dialog-title">
+            <header className={s.shopierHeader}>
+              <div><p>GÜVENLİ ÖDEME · SHOPIER</p><h2 id="shopier-dialog-title">Aşk Rezonansı</h2></div>
+              <button type="button" className={s.modalClose} onClick={() => setShopierOpen(false)} aria-label="Shopier penceresini kapat">×</button>
+            </header>
+            <iframe className={s.shopierFrame} src="https://www.shopier.com/goldkozmos/51495859" title="Aşk Rezonansı için Shopier ödeme sayfası" loading="eager" referrerPolicy="strict-origin-when-cross-origin" allow="payment *" />
+            <p className={s.shopierFallback}>Shopier penceresi yüklenmezse <a href="https://www.shopier.com/goldkozmos/51495859" target="_blank" rel="noopener noreferrer">ödeme sayfasını yeni sekmede aç</a>.</p>
+          </section>
+        </div>
+      ), document.body)}
     </section>
   );
 }
