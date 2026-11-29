@@ -260,7 +260,7 @@ export default function HomeResonanceCarousel() {
                   </header>
                   <div className={s.priceOptions}>
                     {detail.prices.map((price) => (
-                      <a className={s.priceOption} href={price.href || bookingHref(price.message)} key={price.name} target="_blank" rel="noopener noreferrer" onClick={(event) => { if (price.href) { event.preventDefault(); setShopierProduct({ title: detail.title, href: price.href }); setShopierOpen(true); } }}>
+                      <a className={s.priceOption} href={price.href || bookingHref(price.message)} key={price.name} target="_blank" rel="noopener noreferrer">
                         <span><strong>{price.name}</strong>{price.note && <small>{price.note}</small>}</span>
                         <b>{price.regularPrice && <><s>{price.regularPrice}</s><small>İNDİRİMLİ FİYAT</small></>}<strong>{price.price}</strong><i aria-hidden="true">↗</i></b>
                       </a>
