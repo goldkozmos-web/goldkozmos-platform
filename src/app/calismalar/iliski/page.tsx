@@ -117,7 +117,7 @@ const relationshipJsonLd = {
 
     offers: {
       "@type": "Offer",
-      price: "1500",
+      price: "7000",
       priceCurrency: "TRY",
       url: SHOPIER_URL,
       availability:
@@ -510,20 +510,39 @@ export default function IliskiRezonansiPage() {
           <section className="kendilikShowcaseCta">
             <div className="kendilikShowcaseCtaCopy">
               <p>5 GÜNLÜK AŞK REZONANSI</p>
-              <h2>Aşk alanında <span>5 gün birlikte ilerleyelim.</span></h2>
-              <p>Beş gün üst üste, her gün 80 dakikalık birebir çalışma. Ayrılık sonrası yas, mevcut ilişkide yaşadığın tıkanmışlık, özdeğer, güven ve aşka yeniden yer açma ihtiyacını hikâyene göre ele alırız.</p>
+
+              <h2>
+                Aşk alanında
+                <span> 5 gün birlikte ilerleyelim.</span>
+              </h2>
+
+              <p>
+                Beş gün üst üste, her gün 80 dakikalık birebir çalışma.
+                Ayrılık sonrası yas, mevcut ilişkide yaşadığın tıkanmışlık,
+                özdeğer, güven ve aşka yeniden yer açma ihtiyacını hikâyene
+                göre ele alırız.
+              </p>
+
+              <p>5 gün × 80 dakika · Toplam 400 dakika</p>
+
               <div className="kendilikShowcasePrice">
-                <small>5 gün × 80 dakika · Toplam 400 dakika</small>
+                <small><del>10.000 TL</del> · İNDİRİMLİ FİYAT</small>
                 <strong>7.000 TL</strong>
               </div>
-              <p><del>10.000 TL</del> yerine <strong>7.000 TL indirimli fiyat</strong></p>
             </div>
+
             <div className="kendilikShowcaseActions">
-              <a className="kendilikShowcaseShopier" href="https://www.shopier.com/goldkozmos/51495859" aria-label="Aşk Rezonansı 5 günlük çalışma için Shopier ödeme penceresini aç">
-                Shopier’de öde · 7.000 TL
-                <span>↗</span>
+              <a
+                className="kendilikShowcaseShopier"
+                href={SHOPIER_URL}
+                aria-label="Aşk Rezonansı · 5 Günlük Yoğun Çalışma"
+              >
+                Shopier’de öde · 7.000 TL <span>↗</span>
               </a>
-              <p>Ödeme sonrası uygun gün ve saati birlikte planlamak için WhatsApp’tan iletişime geçeceğim.</p>
+              <p>
+                Ödeme sonrası uygun gün ve saati birlikte planlamak için
+                WhatsApp’tan iletişime geçeceğim.
+              </p>
             </div>
           </section>
 
