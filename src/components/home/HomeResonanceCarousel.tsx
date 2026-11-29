@@ -136,15 +136,9 @@ export default function HomeResonanceCarousel() {
           <h2 id="home-love-title">Aşk Rezonansı</h2>
           <p className={s.subtitle}>{goldlinkLoveStory.subtitle}</p>
           <p className={s.intro}>Aşkın içinde yaşadığın döngülere, ilişkinde taşıdığın duygulara ve yeniden kendine yaklaşma ihtiyacına birlikte alan açalım.</p>
-          <div className={s.experiences}>
-            <h3>Bunları yaşıyor musun?</h3>
-            <ul>
-              {goldlinkLoveStory.experiences.slice(0, 4).map((text) => <li key={text}>{text}</li>)}
-            </ul>
-          </div>
           <button className={s.cta} type="button" onClick={() => setEnvelopeOpen(true)} aria-haspopup="dialog">
             <span className={s.inviteSeal} aria-hidden="true">✦</span>
-            <span>Aşk Rezonansı’na gir</span>
+            <span>Aşk Rezonansı çalışmasını incele</span>
             <span className={s.inviteArrow} aria-hidden="true">↗</span>
           </button>
         </div>
