@@ -8,7 +8,7 @@ const pageUrl =
   "https://goldkozmos.com/calismalar/iliski";
 
 const SHOPIER_URL =
-  "https://www.shopier.com/goldkozmos/49716360";
+  "https://www.shopier.com/goldkozmos/51495859";
 
 const WHATSAPP_URL =
   "https://wa.me/905054722153?text=Merhaba%2C%20%C4%B0li%C5%9Fki%20Rezonans%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.";
@@ -509,57 +509,21 @@ export default function IliskiRezonansiPage() {
 
           <section className="kendilikShowcaseCta">
             <div className="kendilikShowcaseCtaCopy">
-              <p>
-                5 GÜNLÜK İLİŞKİ REZONANSI
-              </p>
-
-              <h2>
-                İlişkide önce
-                <span>
-                  {" "}
-                  kendi yerini gör.
-                </span>
-              </h2>
-
+              <p>5 GÜNLÜK AŞK REZONANSI</p>
+              <h2>Aşk alanında <span>5 gün birlikte ilerleyelim.</span></h2>
+              <p>Beş gün üst üste, her gün 80 dakikalık birebir çalışma. Ayrılık sonrası yas, mevcut ilişkide yaşadığın tıkanmışlık, özdeğer, güven ve aşka yeniden yer açma ihtiyacını hikâyene göre ele alırız.</p>
               <div className="kendilikShowcasePrice">
-                <small>
-                  ATÖLYE ÜCRETİ
-                </small>
-
-                <strong>
-                  1.500 TL
-                </strong>
+                <small>5 gün × 80 dakika · Toplam 400 dakika</small>
+                <strong>7.000 TL</strong>
               </div>
+              <p><del>10.000 TL</del> yerine <strong>7.000 TL indirimli fiyat</strong></p>
             </div>
-
             <div className="kendilikShowcaseActions">
-              <a
-                className="kendilikShowcaseShopier"
-                href={SHOPIER_URL}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Shopier’den Katıl
+              <a className="kendilikShowcaseShopier" href="https://www.shopier.com/goldkozmos/51495859" aria-label="Aşk Rezonansı 5 günlük çalışma için Shopier ödeme penceresini aç">
+                Shopier’de öde · 7.000 TL
                 <span>↗</span>
               </a>
-
-              <a
-                className="kendilikShowcaseWhatsapp"
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>
-                  <small>
-                    AKLINDA SORU MU VAR?
-                  </small>
-
-                  Merak Ettiklerini
-                  WhatsApp’tan Sor
-                </span>
-
-                <b>↗</b>
-              </a>
+              <p>Ödeme sonrası uygun gün ve saati birlikte planlamak için WhatsApp’tan iletişime geçeceğim.</p>
             </div>
           </section>
 
