@@ -250,3 +250,8 @@
   .envelopeTopics li small{font-size:12px}
   .envelopeWhatsapp{min-height:54px;font-size:15px}
 }
+
+/* Keep the WhatsApp action within the letter and give it its familiar green. */
+.envelopeWhatsapp{box-sizing:border-box;border-color:#168b50;background:linear-gradient(110deg,#25d366,#16a05a);color:#fff;box-shadow:0 5px 14px #0c63352b}
+.envelopeWhatsapp:hover{border-color:#0e7e46;background:linear-gradient(110deg,#20c760,#11884c)}
+.envelopeWhatsapp span{color:#fff}
