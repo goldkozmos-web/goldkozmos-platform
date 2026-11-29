@@ -104,10 +104,11 @@ function bookingHref(message: string) {
 
 export default function HomeResonanceCarousel() {
   const [activeWork, setActiveWork] = useState<WorkId | null>(null);
+  const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const love = resonances.find((item) => item.id === "ask");
 
   useEffect(() => {
-    if (!activeWork) return;
+    if (!activeWork && !envelopeOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -118,7 +119,7 @@ export default function HomeResonanceCarousel() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", closeOnEscape);
     };
-  }, [activeWork]);
+  }, [activeWork, envelopeOpen]);
 
   if (!love) return null;
 
@@ -140,8 +141,10 @@ export default function HomeResonanceCarousel() {
               {goldlinkLoveStory.experiences.slice(0, 4).map((text) => <li key={text}>{text}</li>)}
             </ul>
           </div>
-          <button className={s.cta} type="button" onClick={() => setActiveWork("ask")}>
-            Çalışma içeriğini ve seçeneklerini incele <span aria-hidden="true">↗</span>
+          <button className={s.cta} type="button" onClick={() => setEnvelopeOpen(true)} aria-haspopup="dialog">
+            <span className={s.inviteSeal} aria-hidden="true">✦</span>
+            <span>Aşk Rezonansı’na gir</span>
+            <span className={s.inviteArrow} aria-hidden="true">↗</span>
           </button>
         </div>
       </article>
@@ -178,6 +181,29 @@ export default function HomeResonanceCarousel() {
           </button>
         </div>
       </section>
+      {envelopeOpen && (
+        <div className={s.envelopeBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setEnvelopeOpen(false); }}>
+          <section className={s.envelopeDialog} role="dialog" aria-modal="true" aria-labelledby="love-envelope-title">
+            <button type="button" className={s.modalClose} onClick={() => setEnvelopeOpen(false)} aria-label="Daveti kapat">×</button>
+            <p className={s.envelopeEyebrow}>GOLDKOZMOS · AŞK REZONANSI</p>
+            <div className={s.envelopeScene}>
+              <div className={s.envelopeCard}>
+                <div className={s.envelopeLetter}>
+                  <span aria-hidden="true">✦</span>
+                  <h2 id="love-envelope-title">Aşkın içinde kendine yer aç.</h2>
+                  <p>Geçmişten taşıdığın duygulara, ilişkinde tekrar eden döngülere ya da yeni bir aşka açılma ihtiyacına kendi hikâyen üzerinden bakalım. Beş gün boyunca, her gün 80 dakikalık birebir çalışmayla ilerleyelim.</p>
+                </div>
+                <div className={s.envelopeFlap} aria-hidden="true" />
+                <div className={s.envelopeSeal} aria-hidden="true">♥</div>
+              </div>
+            </div>
+            <button type="button" className={s.envelopeEnter} onClick={() => { setEnvelopeOpen(false); setActiveWork("ask"); }}>
+              Çalışmaya gir <span aria-hidden="true">→</span>
+            </button>
+            <p className={s.envelopeFootnote}>İçeriği ve ücret seçeneklerini şimdi inceleyebilirsin.</p>
+          </section>
+        </div>
+      )}
       {activeWork && (() => {
         const detail = workDetails[activeWork];
         return (
