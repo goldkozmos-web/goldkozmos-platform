@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { resonances } from "../../app/calismalar/resonance-options";
 import { goldlinkLoveStory } from "../goldlink/goldlink-love-content";
 import s from "./home-resonance-feature.module.css";
@@ -181,7 +182,7 @@ export default function HomeResonanceCarousel() {
           </button>
         </div>
       </section>
-      {envelopeOpen && (
+      {envelopeOpen && createPortal((
         <div className={s.envelopeBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setEnvelopeOpen(false); }}>
           <section className={s.envelopeDialog} role="dialog" aria-modal="true" aria-labelledby="love-envelope-title">
             <button type="button" className={s.modalClose} onClick={() => setEnvelopeOpen(false)} aria-label="Daveti kapat">×</button>
@@ -203,10 +204,10 @@ export default function HomeResonanceCarousel() {
             <p className={s.envelopeFootnote}>İçeriği ve ücret seçeneklerini şimdi inceleyebilirsin.</p>
           </section>
         </div>
-      )}
+      ), document.body)}
       {activeWork && (() => {
         const detail = workDetails[activeWork];
-        return (
+        return createPortal((
           <div className={s.modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveWork(null); }}>
             <section className={s.modal} role="dialog" aria-modal="true" aria-labelledby="home-work-dialog-title">
               <button type="button" className={s.modalClose} onClick={() => setActiveWork(null)} aria-label="Pencereyi kapat">×</button>
@@ -246,7 +247,7 @@ export default function HomeResonanceCarousel() {
               </div>
             </section>
           </div>
-        );
+        ), document.body);
       })()}
     </section>
   );
