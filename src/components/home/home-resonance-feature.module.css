@@ -131,3 +131,7 @@
 
 .cta>span:nth-child(2){font:600 14px/1.4 Arial,sans-serif;color:#302114}
 @media(max-width:600px){.cta>span:nth-child(2){font-size:13px}}
+
+/* Keep animated dialogs above the blurred page layer in all browser compositing modes. */
+.envelopeBackdrop>.envelopeDialog{position:relative;z-index:1;display:block;visibility:visible;opacity:1;transform:none}
+.modalBackdrop>.modal{position:relative;z-index:1;display:flex;visibility:visible;opacity:1}
