@@ -79,7 +79,7 @@ const workDetails: Record<WorkId, WorkDetail> = {
       "Partnerinle arandaki sayısal uyum ve farklılıkları",
       "Tekrarlayan ilişki döngülerinin haritandaki karşılığını",
     ] }],
-    prices: [{ name: "Aşk Numerolojisi Analizi", price: "700 TL", note: "Tek kişisel analiz · isim ve doğum tarihiyle hazırlanır", message: "Aşk Numerolojisi Analizi, 700 TL" }],
+    prices: [{ name: "Aşk Numerolojisi Analizi", price: "700 TL", note: "Tek kişisel analiz · isim ve doğum tarihiyle hazırlanır", message: "Aşk Numerolojisi Analizi, 700 TL", href: "https://www.shopier.com/goldkozmos/49869585" }],
     note: "Bilgilerini paylaştıktan sonra aşk ve ilişki sayı haritan kişiye özel hazırlanır.",
   },
   sarkac: {
@@ -94,7 +94,7 @@ const workDetails: Record<WorkId, WorkDetail> = {
       "Aşk alanında bırakmak istediğin konuya yönelik niyetini kendi sözlerinle ifade edersin",
       "Niyetinle birlikte sarkaç kendi ekseninde dönmeye başlar ve iptal çalışması tamamlanır",
     ] }],
-    prices: [{ name: "Kişisel sarkaç uyumlaması", price: "800 TL", note: "30 dakika · aşk ve ilişkiler odağında", message: "Aşk Sarkaç Uyumlaması, 30 dakika, 800 TL" }],
+    prices: [{ name: "Kişisel sarkaç uyumlaması", price: "800 TL", note: "30 dakika · aşk ve ilişkiler odağında", message: "Aşk Sarkaç Uyumlaması, 30 dakika, 800 TL", href: "https://www.shopier.com/goldkozmos/50313534" }],
     note: "Niyetine örnek: “İlişkimde biriken tüm blokajları iptal ediyorum. Sevgili sarkacım, ilişkimde biriken tüm negatifleri iptal et.”",
   },
 };
@@ -107,11 +107,14 @@ export default function HomeResonanceCarousel() {
   const [activeWork, setActiveWork] = useState<WorkId | null>(null);
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [shopierOpen, setShopierOpen] = useState(false);
+  const [shopierProduct, setShopierProduct] = useState<{ title: string; href: string } | null>(null);
   const love = resonances.find((item) => item.id === "ask");
 
   useEffect(() => {
     if (!activeWork && !envelopeOpen && !shopierOpen) return;
     const previousOverflow = document.body.style.overflow;
+    const previousModalFlag = document.body.dataset.homeWorkModalOpen;
+    document.body.dataset.homeWorkModalOpen = "true";
     document.body.style.overflow = "hidden";
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -123,6 +126,8 @@ export default function HomeResonanceCarousel() {
     window.addEventListener("keydown", closeOnEscape);
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (previousModalFlag === undefined) delete document.body.dataset.homeWorkModalOpen;
+      else document.body.dataset.homeWorkModalOpen = previousModalFlag;
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [activeWork, envelopeOpen, shopierOpen]);
@@ -213,7 +218,7 @@ export default function HomeResonanceCarousel() {
                 <span><s>10.000 TL</s><small>İNDİRİMLİ PROGRAM ÜCRETİ</small></span>
                 <strong>7.000 TL</strong>
               </div>
-              <button type="button" className={s.envelopePurchase} onClick={() => setShopierOpen(true)}>
+              <button type="button" className={s.envelopePurchase} onClick={() => { setShopierProduct({ title: "Aşk Rezonansı", href: "https://www.shopier.com/goldkozmos/51495859" }); setShopierOpen(true); }}>
                 Shopier’de satın al <span aria-hidden="true">↗</span>
               </button>
               <a className={s.envelopeWhatsapp} href={bookingHref("Aşk Rezonansı 5 günlük yoğun çalışma")} target="_blank" rel="noopener noreferrer">
@@ -255,7 +260,7 @@ export default function HomeResonanceCarousel() {
                   </header>
                   <div className={s.priceOptions}>
                     {detail.prices.map((price) => (
-                      <a className={s.priceOption} href={price.href || bookingHref(price.message)} key={price.name} target="_blank" rel="noopener noreferrer">
+                      <a className={s.priceOption} href={price.href || bookingHref(price.message)} key={price.name} target="_blank" rel="noopener noreferrer" onClick={(event) => { if (price.href) { event.preventDefault(); setShopierProduct({ title: detail.title, href: price.href }); setShopierOpen(true); } }}>
                         <span><strong>{price.name}</strong>{price.note && <small>{price.note}</small>}</span>
                         <b>{price.regularPrice && <><s>{price.regularPrice}</s><small>İNDİRİMLİ FİYAT</small></>}<strong>{price.price}</strong><i aria-hidden="true">↗</i></b>
                       </a>
@@ -272,11 +277,11 @@ export default function HomeResonanceCarousel() {
         <div className={s.shopierBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setShopierOpen(false); }}>
           <section className={s.shopierDialog} role="dialog" aria-modal="true" aria-labelledby="shopier-dialog-title">
             <header className={s.shopierHeader}>
-              <div><p>GÜVENLİ ÖDEME · SHOPIER</p><h2 id="shopier-dialog-title">Aşk Rezonansı</h2></div>
+              <div><p>GÜVENLİ ÖDEME · SHOPIER</p><h2 id="shopier-dialog-title">{shopierProduct?.title ?? "Shopier"}</h2></div>
               <button type="button" className={s.modalClose} onClick={() => setShopierOpen(false)} aria-label="Shopier penceresini kapat">×</button>
             </header>
-            <iframe className={s.shopierFrame} src="https://www.shopier.com/goldkozmos/51495859" title="Aşk Rezonansı için Shopier ödeme sayfası" loading="eager" referrerPolicy="strict-origin-when-cross-origin" allow="payment *" />
-            <p className={s.shopierFallback}>Shopier penceresi yüklenmezse <a href="https://www.shopier.com/goldkozmos/51495859" target="_blank" rel="noopener noreferrer">ödeme sayfasını yeni sekmede aç</a>.</p>
+            <iframe className={s.shopierFrame} src={shopierProduct?.href ?? "https://www.shopier.com/goldkozmos/51495859"} title={`${shopierProduct?.title ?? "Shopier"} için ödeme sayfası`} loading="eager" referrerPolicy="strict-origin-when-cross-origin" allow="payment *" />
+            <p className={s.shopierFallback}>Shopier penceresi yüklenmezse <a href={shopierProduct?.href ?? "https://www.shopier.com/goldkozmos/51495859"} target="_blank" rel="noopener noreferrer">ödeme sayfasını yeni sekmede aç</a>.</p>
           </section>
         </div>
       ), document.body)}
