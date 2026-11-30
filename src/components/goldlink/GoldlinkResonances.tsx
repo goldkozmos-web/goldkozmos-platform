@@ -45,12 +45,12 @@ export default function GoldlinkResonances({ home = false, standalone = false }:
     <dialog ref={dialog} className={`${s.dialog} ${selected ? s[selected] : ""}`} aria-labelledby="personal-story-title" onClose={()=>opener.current?.focus({preventScroll:true})}>
       {item && story && pack && <><header className={s.dialogHead}><div><h2 id="personal-story-title">{item.name}</h2></div><button className={s.close} onClick={()=>dialog.current?.close()} aria-label="Çalışma detayını kapat" autoFocus>×</button></header>
       <div className={s.book}>
+        <p className={s.loveEyebrow}>AŞKTA REHBER ARIYORSAN, AŞK REZONANSI SENİN İÇİN</p>
+        <h3 className={s.loveTitle}>Bu çalışmada neleri ele alıyoruz?</h3>
         <p className={s.loveIntro}>{story.intro}</p>
-        <section className={s.experiences}><h3>Bunları yaşıyor musun?</h3><ul>{story.experiences?.map(text=><li key={text}>{text}</li>)}</ul></section>
-        <p className={s.suitability}>Bu anlattıklarımda kendini bulduysan, sana Aşk Rezonansı çalışmasını öneriyorum.</p>
-        <h3>Çalışmanın içeriği</h3><p>{story.body}</p>{story.focusAreas && <ul className={s.focusAreas}>{story.focusAreas.map(area=><li key={area.title}><strong>{area.title}</strong><span>{area.body}</span></li>)}</ul>}
-        <h3>Neden 5 gün?</h3><p>Tek bir görüşme, uzun süredir tekrar eden ilişki örüntülerini ve farklı ihtiyaçları ele almak için yeterli olmayabilir. Beş gün boyunca her gün 80 dakika ayırır; her görüşmede o gün öne çıkan ihtiyacı birlikte belirleyip adım adım ilerleriz.</p>
-        <p className={s.loveSlogan}>Aşkta rehber arıyorsan, Aşk Rezonansı senin için.</p>
+        {story.focusAreas && <ul className={s.focusAreas}>{story.focusAreas.map(area=><li key={area.title}><strong>{area.title}</strong><span>{area.body}</span></li>)}</ul>}
+        <h3>Neden 5 gün?</h3><p>Program 5 gün sürer; her gün 80 dakika görüşürüz. Daha uzun bir çalışmaya ihtiyaç olup olmadığını birlikte değerlendiririz.</p>
+        <p className={s.closingNote}>Çalışma partner, evlilik veya kalıcı ilişki garantisi vermez.</p>
         <p className={s.closingNote}>{story.closing}</p>
         <h3 className={s.feesTitle}>5 günlük program ve ücret</h3>
       <div className={s.offers}>

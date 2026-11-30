@@ -49,15 +49,18 @@ type TarotPriceCarouselProps = {
   whatsappNumber: string;
 };
 
-function whatsappHref(whatsappNumber: string, item: string) {
-  const message = `Merhaba, aşk ve ilişkiler odağında ${item} için bilgi ve randevu almak istiyorum.`;
+function whatsappHref(whatsappNumber: string, group: string, item: string, price: string) {
+  const message = `Merhaba, Aşk Tarotu için ${group} başlığındaki “${item}” seçeneğini seçiyorum (${price}). Bu açılım için randevu oluşturmak ve uygun gün/saat ile ödeme bilgilerini öğrenmek istiyorum.`;
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 export default function TarotPriceCarousel({ whatsappNumber }: TarotPriceCarouselProps) {
   const railRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
 
   const getNearestIndex = useCallback(() => {
     const rail = railRef.current;
@@ -82,6 +85,13 @@ export default function TarotPriceCarousel({ whatsappNumber }: TarotPriceCarouse
   useEffect(() => () => {
     if (resetTimer.current) clearTimeout(resetTimer.current);
   }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) dialog.showModal();
+    if (!isOpen && dialog.open) dialog.close();
+  }, [isOpen]);
 
   const handleScroll = () => {
     if (resetTimer.current) clearTimeout(resetTimer.current);
@@ -119,10 +129,10 @@ export default function TarotPriceCarousel({ whatsappNumber }: TarotPriceCarouse
           <li key={name}>
             <span><strong>{name}</strong><b>{price}</b></span>
             <a
-              href={whatsappHref(whatsappNumber, name)}
+              href={whatsappHref(whatsappNumber, group.title, name, price)}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${name}, ${price} için WhatsApp'tan bilgi al`}
+              aria-label={`${group.title}: ${name}, ${price} seçeneği için WhatsApp'tan çalışmaya katıl`}
               tabIndex={isClone ? -1 : undefined}
             >
               <span aria-hidden="true">↗</span>
@@ -131,7 +141,7 @@ export default function TarotPriceCarousel({ whatsappNumber }: TarotPriceCarouse
         ))}
       </ul>
       <div className={styles.cardFoot}>
-        <span>WhatsApp’tan bilgi ve randevu</span>
+        <span>WhatsApp’tan çalışmaya katıl</span>
         <span className={styles.footSpark} aria-hidden="true">✦</span>
       </div>
     </article>
@@ -139,33 +149,55 @@ export default function TarotPriceCarousel({ whatsappNumber }: TarotPriceCarouse
 
   return (
     <div className={styles.carousel}>
-      <div className={styles.controls}>
-        <p><span className={styles.liveDot} /> Seçenekleri keşfet</p>
-        <div className={styles.navigation}>
-          <span className={styles.counter} aria-live="polite">{activeIndex + 1} <i>/</i> {priceGroups.length}</span>
-          <button type="button" onClick={previous} aria-label="Önceki tarot seçeneği">←</button>
-          <button type="button" onClick={next} aria-label="Sonraki tarot seçeneği">→</button>
-        </div>
-      </div>
+      <button ref={openerRef} className={styles.openDialog} type="button" onClick={() => setIsOpen(true)}>
+        <span><small>AŞK TAROTU · KİŞİYE ÖZEL</small><strong>Tüm açılımları incele</strong><i>İhtiyacına uygun seçeneği bul, seçtiğin açılımla WhatsApp’tan devam et.</i></span>
+        <b aria-hidden="true">↗</b>
+      </button>
 
-      <div
-        className={styles.rail}
-        ref={railRef}
-        onScroll={handleScroll}
-        role="region"
-        aria-label="Tarot açılım ve ücret seçenekleri"
-        aria-roledescription="carousel"
-        tabIndex={0}
+      <dialog
+        ref={dialogRef}
+        className={styles.dialog}
+        aria-labelledby="tarot-options-dialog-title"
+        onCancel={(event) => { event.preventDefault(); setIsOpen(false); }}
+        onClose={() => { setIsOpen(false); openerRef.current?.focus({ preventScroll: true }); }}
+        onClick={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}
       >
-        {priceGroups.map((group, index) => renderCard(group, index))}
-        {renderCard(priceGroups[0], priceGroups.length, true)}
-      </div>
+        <div className={styles.dialogInner}>
+          <header className={styles.dialogHeader}>
+            <div><p>KİŞİYE ÖZEL TAROT</p><h2 id="tarot-options-dialog-title">Tüm açılımlar</h2><span>Seçtiğin seçeneğe dokun; WhatsApp mesajın hazır açılsın.</span></div>
+            <button type="button" onClick={() => setIsOpen(false)} aria-label="Açılımlar penceresini kapat">×</button>
+          </header>
+          <div className={styles.dialogCarousel}>
+            <div className={styles.controls}>
+              <p><span className={styles.liveDot} /> Ekran ekran keşfet</p>
+              <div className={styles.navigation}>
+                <span className={styles.counter} aria-live="polite">{activeIndex + 1} <i>/</i> {priceGroups.length}</span>
+                <button type="button" onClick={previous} aria-label="Önceki tarot seçeneği">←</button>
+                <button type="button" onClick={next} aria-label="Sonraki tarot seçeneği">→</button>
+              </div>
+            </div>
 
-      <div className={styles.progress} aria-hidden="true">
-        {priceGroups.map((group, index) => (
-          <span key={group.title} className={index === activeIndex ? styles.progressActive : undefined} />
-        ))}
-      </div>
+            <div
+              className={styles.rail}
+              ref={railRef}
+              onScroll={handleScroll}
+              role="region"
+              aria-label="Tarot açılım ve ücret seçenekleri"
+              aria-roledescription="carousel"
+              tabIndex={0}
+            >
+              {priceGroups.map((group, index) => renderCard(group, index))}
+              {renderCard(priceGroups[0], priceGroups.length, true)}
+            </div>
+
+            <div className={styles.progress} aria-hidden="true">
+              {priceGroups.map((group, index) => (
+                <span key={group.title} className={index === activeIndex ? styles.progressActive : undefined} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </dialog>
     </div>
   );
 }

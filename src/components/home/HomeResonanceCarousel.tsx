@@ -10,7 +10,7 @@ import s from "./home-resonance-feature.module.css";
 type WorkId = "ask" | "tarot" | "numeroloji" | "sarkac";
 type WorkSection = { title: string; body?: string; points?: string[] };
 type PriceOption = { name: string; price: string; regularPrice?: string; note?: string; message: string; href?: string };
-type WorkDetail = { title: string; image: string; alt: string; eyebrow: string; intro: string; sections: WorkSection[]; prices: PriceOption[]; note?: string };
+type WorkDetail = { title: string; image: string; alt: string; eyebrow: string; intro?: string; sections: WorkSection[]; prices: PriceOption[]; note?: string };
 
 const workDetails: Record<WorkId, WorkDetail> = {
   ask: {
@@ -18,18 +18,8 @@ const workDetails: Record<WorkId, WorkDetail> = {
     image: "/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp",
     alt: "Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları.",
     eyebrow: "BİREBİR KOZMİK ENERJİ ÇALIŞMASI · AŞK VE İLİŞKİLER",
-    intro: "Aşkın ve ilişkilerin içinde kendini kaybettiğin yerde, yeniden kendine dönmek için. Ayrılık acısı, güven sorunları ve tekrarlayan ilişki döngülerini; seni dinleyerek ve ihtiyacına göre belirlediğimiz kozmik enerji çalışmasıyla ele alırız.",
+    intro: "",
     sections: [
-      { title: "Bunları yaşıyor musun?", points: [
-        "Sevilmek için hep veren taraf oluyor, kendi ihtiyaçlarını ve sınırlarını geri plana mı bırakıyorsun?",
-        "Hayır dediğinde suçluluk duyuyor veya karşındaki uzaklaşmasın diye istemediğin şeylere evet mi diyorsun?",
-        "Kendi değerini partnerinin ilgisi, mesajları ya da onayıyla mı ölçüyorsun?",
-        "Farklı kişilerle olsan da benzer kırgınlıkların ve ilişki döngülerinin içinde mi buluyorsun kendini?",
-        "Bir ilişkin bittikten sonra ayrılık yasını ve özlemi atlatmakta zorlanıyor musun?",
-        "İlişki sona erse bile eski konuşmalara dönüyor, o bağı hâlâ kendi alanında hissediyor musun?",
-        "Yakınlık ve sevgi istiyor ama yeniden incinme korkusuyla kendini geri mi çekiyorsun?",
-        "Yeni bir ilişkiye ya da aşka yer açmak istiyor, fakat geçmişten kalan güvensizlik seni durduruyor mu?",
-      ] },
       { title: "Bu çalışmada neleri ele alıyoruz?", body: "Önce seni ve yaşadığın ilişki deneyimini dinlerim. Bugün en çok hangi konunun ağır geldiğini birlikte netleştirir, çalışmanın odağını buna göre belirleriz. Görüşme boyunca seni zorlayan örüntüleri konuşur; ardından seçtiğimiz niyet doğrultusunda kozmik enerji çalışmasına geçeriz.", points: [
         "Ayrılık sonrası yas ve geçmiş bağlar: özlem, öfke, kırgınlık ve tamamlanmamışlık hissi",
         "Özdeğer, ihtiyaçlar ve sınırlar: kendi isteklerini dile getirmek ve ilişkide kendine yer açmak",
@@ -241,7 +231,7 @@ export default function HomeResonanceCarousel() {
               <div className={s.modalContent}>
                 <p className={s.eyebrow}>GOLDKOZMOS · ONLINE BİREBİR ÇALIŞMALAR</p>
                 <h2 id="home-work-dialog-title">{detail.title}</h2>
-                <p className={s.modalDescription}>{detail.intro}</p>
+                {detail.intro && <p className={s.modalDescription}>{detail.intro}</p>}
                 <div className={s.detailSections}>
                   {detail.sections.map((section) => (
                     <section className={s.detailSection} key={section.title}>

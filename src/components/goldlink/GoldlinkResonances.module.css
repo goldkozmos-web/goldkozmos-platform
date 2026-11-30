@@ -57,6 +57,8 @@
 .book .closingNote{padding-top:16px;border-top:1px solid #c9a66c55;color:#765d3c;font-size:13px}
 .book .focusAreas li strong{display:block;margin-bottom:5px;color:#4a3422;font:600 17px/1.45 Arial,sans-serif}
 .book .focusAreas li span{display:block;color:#66523e;font:15px/1.7 Arial,sans-serif}
+.book .loveEyebrow{margin:0 0 10px;color:#a66b2e;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.15em}
+.book .loveTitle{margin:0 0 16px;color:#3a2a1b;font:400 30px/1.18 Georgia,serif}
 .book .offer .offerDiscount{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 .book .offer .offerDiscount s{font:13px/1.2 Arial,sans-serif;color:#9a7a55}
 .book .offer .offerDiscount strong{font:400 29px/1.2 Georgia,serif;color:#3b2917;text-decoration:underline;text-decoration-color:#c99d4d;text-decoration-thickness:2px;text-underline-offset:5px}

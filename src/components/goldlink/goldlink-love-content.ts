@@ -1,24 +1,10 @@
 export const goldlinkLoveStory = {
   subtitle: "Aşkın her hâlinde, kendine dönüş.",
-  intro: "İster yalnız ol, ister eski sevgilini düşünüyor ol, ister mevcut ilişkinin içinde tıkanmış hisset; aşka dair bugün neye ihtiyaç duyuyorsan bu çalışmada ona alan açıyoruz. Beş gün boyunca, her günün deneyimini birlikte değerlendirip çalışmayı hikâyene göre şekillendiriyoruz.",
-  experiences: [
-    "Sevilmek için hep veren taraf olup kendi sınırlarını geri plana mı bırakıyorsun?",
-    "Kendi değerini partnerinin ilgisiyle ve onayıyla mı ölçüyorsun?",
-    "Farklı kişilerle olsan da hep aynı kırgınlıkları mı yaşıyorsun?",
-    "Ayrılığı atlatamıyor, eski sevgilinin enerjisinden kopamıyor musun?",
-    "Sevgi istiyor ama incinme korkusuyla kendini geri mi çekiyorsun?",
-    "İlişkin var ama aranızda uzaklık ve tıkanmışlık mı hissediyorsun?",
-    "Yeni bir aşka yer açmak istiyor ama geçmişin güvensizliğiyle duruyor musun?"
-  ],
-  body: "Bu çalışma, aşk alanında yaşadığın deneyime göre şekillenir. İster yeni bir ilişkiye hazırlanıyor ol, ister geçmiş bir ilişkinin yasını taşıyor ol, ister mevcut ilişkinde şifalanmasını istediğin bir konu olsun; önce seni dinler, odağımızı birlikte belirleriz. Beş gün boyunca her gün 80 dakika görüşür, günün deneyimini ve ihtiyacını konuşup buna yönelik kozmik enerji çalışması yaparız.",
+  intro: "Aşk Rezonansı; aşk ve ilişkiler alanında kendini tanımaya, tekrar eden deneyimlerini fark etmeye ve sevgiye yaklaşırken ihtiyaçlarını duymaya odaklanan, sana özel birebir spiritüel farkındalık ve enerji çalışmasıdır. Yalnız olman, ayrılık yaşamış olman ya da bir ilişkinin içinde bulunman fark etmez; önce seni dinler, çalışmanın odağını hikâyene göre belirleriz.",
   focusAreas: [
-    { title: "01 · Ayrılık sonrası yas ve geçmiş bağlar", body: "Özlem, öfke, kırgınlık ve yarım kalmışlık hissine bakar; geçmişe bağlı hissettiğin alanları bırakma niyetine yer açarız." },
-    { title: "02 · Özdeğer, ihtiyaçlar ve sınırlar", body: "Sevgi görmek için kendinden vazgeçtiğin yerleri fark eder, ilişkide kendi ihtiyaçlarına ve sınırlarına alan açarız." },
-    { title: "03 · Güven, yakınlık ve sevgi alışverişi", body: "Sevgi alıp verme, güven kurma ve yakınlığa izin verme konusunda seni zorlayan noktaları birlikte ele alırız." },
-    { title: "04 · Dişil-eril denge ve kalp alanı", body: "Kalp çakrası odağında alma-verme, kabul etme ve duygusal açıklık niyetleriyle çalışırız." },
-    { title: "05 · Enerjisel arınma ve koruma", body: "Kalp alanında ağırlık hissettiren konulara, çakra dengesine ve kendini korunaklı hissetme ihtiyacına yönelik enerji çalışması yaparız." },
-    { title: "06 · Aileden gelen ilişki örüntüleri", body: "Ailende tekrarlandığını düşündüğün ilişki temalarını kendi hikâyenden ayırmana ve sana ait seçimleri fark etmene alan açarız." },
-    { title: "07 · Aşka yeniden yer açmak", body: "Geçmiş deneyimlerini gözeterek yeni bir aşka, sevgi alışverişine ve kendi ihtiyaçlarını duymaya yönelik niyetini belirleriz." }
+    { title: "01 · Ayrılık şifası ve geçmiş bağlar", body: "Bitmiş bir ilişkinin ardından kalan özlem, kırgınlık ve yarım kalmışlık hissine alan açarız. Geçmiş deneyimlerin bugünkü seçimlerini nasıl etkilediğini birlikte fark ederiz." },
+    { title: "02 · Kalbini aşka açmak", body: "Kendini korumak için geliştirdiğin tepkileri, ihtiyaçlarını ve sınırlarını tanımana eşlik ederiz. Sevmeye ve sevgi alışverişine daha açık yaklaşmanın yollarını araştırırız." },
+    { title: "03 · Dişil-eril denge ve sevgi alışverişi", body: "Aşk ilişkisindeki alma-verme, duygusal açıklık ve ilişkide denge temalarına odaklanırız. İhtiyaçlarını ifade etme, sağlıklı sınırlar kurma ve karşılıklı bir bağ sürdürme yollarını ele alırız." }
   ],
   packageReason: "Yıllardır tekrar eden ilişki örüntülerine tek bir görüşmede değil, beş gün boyunca adım adım bakarız. Her günün deneyimini birlikte değerlendirir, o gün öne çıkan ihtiyaca göre çalışmanın odağını belirleriz. Beş gün üst üste zaman ayırabilenler için hazırlanmış kapsamlı bir süreçtir.",
   closing: "Bu çalışma spiritüel enerji çalışmasıdır; tıbbi ya da psikolojik tedavinin yerine geçmez. Aşkla kalın ♥ Özge Batıgün | GoldKozmos®"

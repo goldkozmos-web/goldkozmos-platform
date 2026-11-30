@@ -317,6 +317,44 @@
   animation: progress-glow 2.4s ease-in-out infinite;
 }
 
+.openDialog {
+  display: flex;
+  width: 100%;
+  min-height: 102px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 19px 22px;
+  border: 1px solid #d8b56d;
+  border-radius: 17px;
+  background: linear-gradient(115deg, #f2d995, #d1a24f);
+  color: #332113;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: inset 0 1px #fff8df, 0 10px 26px #09060430;
+}
+
+.openDialog>span{display:grid;gap:6px}
+.openDialog small{color:#795323;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.15em}
+.openDialog strong{font:400 clamp(23px,3vw,31px)/1.1 Georgia,serif}
+.openDialog i{color:#684b29;font:13px/1.5 Arial,sans-serif;font-style:normal}
+.openDialog>b{display:grid;width:42px;height:42px;flex:0 0 42px;place-items:center;border:1px solid #76552255;border-radius:50%;font:400 20px/1 Arial,sans-serif}
+.openDialog:hover{filter:brightness(1.04)}
+.openDialog:focus-visible{outline:2px solid #f1d28d;outline-offset:3px}
+
+.dialog{width:min(980px,calc(100vw - 28px));max-width:none;max-height:90svh;margin:auto;padding:0;overflow:hidden;border:1px solid #c79c53;border-radius:22px;background:#21170f;color:var(--cream);box-shadow:0 24px 90px #100a06c2}
+.dialog::backdrop{background:#120c07c9;backdrop-filter:blur(5px)}
+.dialogInner{display:flex;flex-direction:column;max-height:90svh;padding:clamp(17px,3vw,28px);box-sizing:border-box;overflow-y:auto}
+.dialogHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.dialogHeader>div{display:grid;gap:7px}
+.dialogHeader p{margin:0;color:#e5c783;font:700 9px/1.5 Arial,sans-serif;letter-spacing:.16em}
+.dialogHeader h2{margin:0;color:#fff1d8;font:400 clamp(25px,4vw,36px)/1.12 Georgia,serif}
+.dialogHeader span{color:#d1bea0;font:13px/1.5 Arial,sans-serif}
+.dialogHeader>button{display:grid;width:38px;height:38px;flex:0 0 38px;place-items:center;border:1px solid #c7a36166;border-radius:50%;background:#342519;color:#f3d79d;cursor:pointer;font:400 24px/1 Arial,sans-serif}
+.dialogCarousel{min-width:0}
+.dialogCarousel .card{flex-basis:min(84%,760px)}
+.dialogCarousel .rail{scroll-padding-inline:1px}
+
 @keyframes nudge-right {
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(4px); }
@@ -390,6 +428,14 @@
   .card li > span {
     font-size: 12px;
   }
+
+  .openDialog{min-height:90px;padding:17px 16px;border-radius:15px}
+  .openDialog i{font-size:12px}
+  .dialog{width:calc(100vw - 18px);max-height:92svh;border-radius:18px}
+  .dialogInner{max-height:92svh;padding:15px 13px 14px}
+  .dialogHeader{margin-bottom:14px}
+  .dialogHeader span{max-width:34ch;font-size:12px}
+  .dialogCarousel .card{flex-basis:88%;padding:17px;border-radius:17px}
 }
 
 @media (prefers-reduced-motion: reduce) {
