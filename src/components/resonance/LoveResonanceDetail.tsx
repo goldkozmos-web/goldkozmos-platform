@@ -67,10 +67,7 @@ export default function LoveResonanceDetail() {
           <p className={s.workLead}>Ayrılık sonrası duyguları ele almak, eski ilişki alışkanlıklarını fark etmek ve yeni ilişki becerilerini günlük hayata taşımak kişiye göre zaman alabilir. Bu nedenle ihtiyacına göre en az 5, en fazla 10 güne yayılan bir çalışma önerilir. Sitedeki yoğun program 5 gün boyunca, günde 80 dakikalık birebir görüşmelerden oluşur; daha uzun bir sürece ihtiyaç olup olmadığını birlikte değerlendiririz.</p>
         </section>
 
-        <section className={s.sessions} aria-labelledby="love-sessions-title">
-          <p className={s.eyebrow}>AŞK REZONANSI · BİREBİR ÇALIŞMA</p>
-          <h2 id="love-sessions-title">Aynı konuya birlikte odaklanalım.</h2>
-          <p className={s.sessionsLead}>İhtiyacına göre şekillenen beş günlük birebir program.</p>
+        <section className={s.sessions} aria-label="Aşk Rezonansı çalışma programı">
           <div className={s.sessionGrid}>
             <article className={`${s.session} ${s.intensiveSession}`}>
               <div className={s.sessionTopline}>
@@ -87,7 +84,6 @@ export default function LoveResonanceDetail() {
               </a>
             </article>
           </div>
-          <p className={s.contactNote}>Shopier ödeme ekranı bu sayfada açılır. Ödeme sonrasında çalışma ayrıntılarını seninle manuel olarak netleştiririz.</p>
         </section>
       </div>
     </article>
