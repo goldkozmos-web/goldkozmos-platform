@@ -7,7 +7,7 @@
   --muted: #735d4d;
   background: #faf7f0;
   color: var(--ink);
-  padding-bottom: 32px;
+  padding-bottom: 0;
 }
 
 .hero {
@@ -195,7 +195,7 @@
 
 .sessions {
   width: 100vw;
-  margin: 0 calc(50% - 50vw) 30px;
+  margin: 0 calc(50% - 50vw) 3cm;
   padding: clamp(34px, 5vw, 58px) max(24px, calc((100vw - 720px) / 2));
   color: #f8edda;
   background: #2b1e16;
