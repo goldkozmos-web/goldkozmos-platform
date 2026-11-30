@@ -287,8 +287,13 @@
   }
 
   .art {
-    aspect-ratio: 1.9;
-    max-height: 220px;
+    /* The source artwork is square; a taller frame keeps faces and central symbols visible. */
+    aspect-ratio: 4 / 3;
+    max-height: 250px;
+  }
+
+  .art img {
+    object-position: center 38%;
   }
 
   .art > span {
