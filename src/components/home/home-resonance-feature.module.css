@@ -253,6 +253,24 @@
   .envelopeWhatsapp{min-height:54px;font-size:15px}
 }
 
+/* Compact three-card fan carousel for the homepage one-to-one work section. */
+.section .art{height:clamp(280px,67vw,350px);min-height:0;aspect-ratio:auto;overflow:visible;background:transparent}
+.section .art::after{display:none}
+.artCard{position:absolute;top:10%;display:block;width:43%;height:77%;padding:0;overflow:hidden;border:1px solid #d5b777;border-radius:20px;background:#241a12;box-shadow:0 12px 32px #20140f3d;cursor:pointer;transition:left .7s cubic-bezier(.2,.75,.2,1),right .7s cubic-bezier(.2,.75,.2,1),top .7s cubic-bezier(.2,.75,.2,1),width .7s cubic-bezier(.2,.75,.2,1),height .7s cubic-bezier(.2,.75,.2,1),transform .7s cubic-bezier(.2,.75,.2,1),opacity .7s ease,box-shadow .7s ease}
+.artCard img{object-fit:cover;object-position:center 48%;transition:transform .7s ease}
+.artCard::after{position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,#160e0bd9);content:""}
+.artCardLeft{left:2%;z-index:1;transform:scale(.88);transform-origin:center}
+.artCardRight{right:2%;z-index:1;transform:scale(.88);transform-origin:center}
+.artCardCenter{top:3%;left:22%;z-index:2;width:56%;height:85%;transform:scale(1);box-shadow:0 20px 46px #20140f55}
+.artTitle{position:absolute;z-index:1;right:9px;bottom:13px;left:9px;color:#fff2dd;text-align:center;text-shadow:0 2px 8px #160c08;font:600 clamp(11px,2.4vw,15px)/1.25 Georgia,serif}
+.artCard:focus-visible,.artControls button:focus-visible{outline:3px solid #e4c47b;outline-offset:3px}
+.artControls{position:absolute;z-index:4;right:0;bottom:2px;left:0;display:flex;justify-content:center;gap:7px}
+.artControl,.artControlActive{width:7px;height:7px;padding:0;border:1px solid #e8cb8b;border-radius:999px;background:#39261d;cursor:pointer;transition:width .25s ease,background .25s ease}
+.artControlActive{width:21px;background:#dfbd72}
+@media(hover:hover){.artCard:hover img{transform:scale(1.045)}}
+@media(max-width:600px){.section .art{height:clamp(270px,72vw,330px)}.artCard{top:11%;width:45%;height:76%;border-radius:17px}.artCardLeft{left:1%;transform:scale(.9)}.artCardRight{right:1%;transform:scale(.9)}.artCardCenter{top:4%;left:21%;width:58%;height:84%}.artTitle{right:7px;bottom:11px;left:7px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.artCard,.artCard img,.artControl,.artControlActive{transition:none}}
+
 /* Keep the WhatsApp action within the letter and give it its familiar green. */
 .envelopeWhatsapp{box-sizing:border-box;border-color:#168b50;background:linear-gradient(110deg,#25d366,#16a05a);color:#fff;box-shadow:0 5px 14px #0c63352b}
 .envelopeWhatsapp:hover{border-color:#0e7e46;background:linear-gradient(110deg,#20c760,#11884c)}

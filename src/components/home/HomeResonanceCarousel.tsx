@@ -89,16 +89,29 @@ const workDetails: Record<WorkId, WorkDetail> = {
   },
 };
 
+const carouselWorks: WorkId[] = ["ask", "tarot", "numeroloji", "sarkac"];
+
 function bookingHref(message: string) {
   return `https://wa.me/905054722153?text=${encodeURIComponent(`Merhaba Özge Hanım, ${message} için bilgi ve randevu almak istiyorum. Uygun gün ve saati birlikte belirleyebilir miyiz?`)}`;
 }
 
 export default function HomeResonanceCarousel() {
   const [activeWork, setActiveWork] = useState<WorkId | null>(null);
+  const [featuredWorkIndex, setFeaturedWorkIndex] = useState(0);
+  const [carouselPaused, setCarouselPaused] = useState(false);
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [shopierOpen, setShopierOpen] = useState(false);
   const [shopierProduct, setShopierProduct] = useState<{ title: string; href: string } | null>(null);
   const love = resonances.find((item) => item.id === "ask");
+
+  useEffect(() => {
+    if (carouselPaused || activeWork || envelopeOpen || shopierOpen) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setFeaturedWorkIndex((current) => (current + 1) % carouselWorks.length);
+    }, 4200);
+    return () => window.clearInterval(timer);
+  }, [carouselPaused, activeWork, envelopeOpen, shopierOpen]);
 
   useEffect(() => {
     if (!activeWork && !envelopeOpen && !shopierOpen) return;
@@ -128,8 +141,24 @@ export default function HomeResonanceCarousel() {
     <section className={s.section} id="birebir-calismalar" aria-labelledby="home-love-title">
       <article className={s.card}>
         <p className={s.eyebrow}>BİREBİR ÇALIŞMA</p>
-        <div className={s.art}>
-          <Image src={love.image} alt="Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları." fill sizes="(max-width: 650px) 88vw, 520px" />
+        <div className={s.art} role="region" aria-label="Çalışmaları görsellerle keşfet" onMouseEnter={() => setCarouselPaused(true)} onMouseLeave={() => setCarouselPaused(false)} onFocusCapture={() => setCarouselPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCarouselPaused(false); }}>
+          {([-1, 0, 1] as const).map((offset) => {
+            const index = (featuredWorkIndex + offset + carouselWorks.length) % carouselWorks.length;
+            const id = carouselWorks[index];
+            const work = workDetails[id];
+            const position = offset === 0 ? s.artCardCenter : offset < 0 ? s.artCardLeft : s.artCardRight;
+            return (
+              <button key={id} type="button" className={`${s.artCard} ${position}`} onClick={() => { if (id === "ask") setEnvelopeOpen(true); else setActiveWork(id); }} aria-label={`${work.title} çalışmasının ayrıntılarını aç`}>
+                <Image src={work.image} alt={work.alt} fill sizes="(max-width: 650px) 46vw, 260px" />
+                <span className={s.artTitle}>{work.title}</span>
+              </button>
+            );
+          })}
+          <div className={s.artControls} role="group" aria-label="Çalışma görselini seç">
+            {carouselWorks.map((id, index) => (
+              <button key={id} type="button" className={featuredWorkIndex === index ? s.artControlActive : s.artControl} onClick={() => setFeaturedWorkIndex(index)} aria-label={`${workDetails[id].title} görselini göster`} aria-pressed={featuredWorkIndex === index} />
+            ))}
+          </div>
         </div>
         <div className={s.content}>
           <h2 id="home-love-title">Aşk Rezonansı</h2>
