@@ -6,6 +6,7 @@ import BankTransferInstructions, { type BankInstructions } from "../group-events
 import GroupInviteButtons from "../group-events/GroupInviteButtons";
 import GroupWhatsAppRequest from "../group-events/GroupWhatsAppRequest";
 import { GROUP_REGISTRATION_PENDING, GROUP_TRACKING_STORAGE, type GroupTrackingStatus } from "../../lib/group-events/tracking";
+import { GOLDKOZMOS_WHATSAPP_CHAT } from "../../lib/appointments";
 import styles from "../../app/goldlink/page.module.css";
 import registrationStyles from "../group-events/GroupEvents.module.css";
 
@@ -57,7 +58,15 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
 
   if (!next) return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
     <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
-    <a className={styles.homeCollectiveEmpty} href="/etkinlikler">Yeni grup çalışmaları ve buluşma tarihleri burada duyurulacak. <span>Etkinlik takvimini incele ↗</span></a>
+    <button type="button" className={styles.homeCollectiveEmpty} aria-haspopup="dialog" onClick={event => { opener.current = event.currentTarget; infoDialog.current?.showModal(); }}>Takvimi ve kayıt bilgisini aç <span>Yeni tarihleri gör ↗</span></button>
+    <dialog ref={infoDialog} className={styles.homeCollectiveDialog} aria-labelledby="home-collective-empty-title" onClose={() => opener.current?.focus({ preventScroll: true })}>
+      <header className={styles.homeCollectiveDialogHeader}><p>ETKİNLİK TAKVİMİ</p><button type="button" aria-label="Takvim penceresini kapat" onClick={() => infoDialog.current?.close()}>×</button></header>
+      <div className={styles.homeCollectiveDialogBody}>
+        <h2 id="home-collective-empty-title">Yeni grup çalışmaları yakında.</h2>
+        <p className={styles.homeCollectiveDialogLead}>Yeni tarihleri ilk öğrenmek ve kayıt hakkında hızlıca bilgi almak için WhatsApp’tan yaz.</p>
+        <a className={styles.homeCollectiveRegister} href={`${GOLDKOZMOS_WHATSAPP_CHAT}?text=${encodeURIComponent("Merhaba, yaklaşan Goldkozmos grup çalışmaları ve kayıt tarihleri hakkında bilgi almak istiyorum.")}`} target="_blank" rel="noopener noreferrer">WhatsApp’tan hızlı bilgi al <span aria-hidden="true">↗</span></a>
+      </div>
+    </dialog>
   </section>;
 
   function openRegistration() {
@@ -127,8 +136,6 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
         <div className={styles.homeCollectiveDialogBody}>
           <h2 id="home-collective-title">{next.title}</h2>
           <p className={styles.homeCollectiveDialogLead}>{next.purpose}</p>
-          <div className={styles.homeCollectiveDialogCopy}>{next.spiritualPurpose.split("\n\n").map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
-          {next.scope.length ? <><h3>Çalışmanın akışı</h3><ul>{next.scope.map(step => <li key={step}>{step}</li>)}</ul></> : null}
           <dl className={styles.homeCollectiveDetails}>
             <div><dt>Tarih ve saat</dt><dd>{formatGroupEventDate(next.startsAt)} · {formatGroupEventTime(next.startsAt)} · Türkiye saati</dd></div>
             <div><dt>Süre ve katılım</dt><dd>{formatGroupEventDuration(next)} · Google Meet üzerinden canlı grup çalışması</dd></div>
@@ -136,7 +143,7 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
           </dl>
           {next.shopierUrl
             ? <a className={styles.homeCollectiveRegister} href={next.shopierUrl} target="_blank" rel="noopener noreferrer">Shopier’de satın al · {formatGroupPrice(groupEventAmountKurus(next))} <span aria-hidden="true">↗</span></a>
-            : <button type="button" className={styles.homeCollectiveRegister} onClick={openRegistration}>Kayıt adımına geç <span aria-hidden="true">↗</span></button>}
+            : <button type="button" className={styles.homeCollectiveRegister} onClick={openRegistration}>Hızlı kayıt <span aria-hidden="true">↗</span></button>}
         </div>
       </> : application ? <div className={registrationStyles.status} aria-live="polite">
         <p className={registrationStyles.eyebrow}>{application.eventTitle}</p>

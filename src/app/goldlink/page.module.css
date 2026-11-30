@@ -120,7 +120,7 @@
 .homeCollectiveHeading{max-width:760px;margin:0 auto 20px;text-align:center}
 .homeCollectiveHeading p{margin:0 0 8px;color:#d8b66d;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.16em}
 .homeCollectiveHeading h2{margin:0;color:#f4e7d0;font:400 clamp(27px,6vw,38px)/1.15 Georgia,serif}
-.homeCollectiveEmpty{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:760px;margin:0 auto;padding:24px 18px;border:1px solid #bd945a70;border-radius:18px;background:#2b1d14;color:#e9dac0;text-align:center;text-decoration:none;font:14px/1.7 Arial,sans-serif}
+.homeCollectiveEmpty{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:760px;margin:0 auto;padding:24px 18px;border:1px solid #bd945a70;border-radius:18px;background:#2b1d14;color:#e9dac0;text-align:center;text-decoration:none;font:14px/1.7 Arial,sans-serif;cursor:pointer}
 .homeCollectiveEmpty span{color:#edcb83;font-weight:700}
 .homeCollective .november{min-height:0;display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:12px;border:1px solid #d8bf8d;border-radius:21px;background:#f3e8d3;color:#39271c;box-shadow:0 12px 30px #110b061f}
 .homeCollective .november:before,.homeCollective .november:after{display:none}
