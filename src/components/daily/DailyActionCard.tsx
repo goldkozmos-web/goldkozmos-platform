@@ -14,6 +14,7 @@ const GOLD_CHIPS = [
 
 const BROWN_CHIPS = [
   { href: "/guides/duygu-rehberi.pdf", label: "Duygu rehberi" },
+  { href: "/arketip-testi", label: "Aşk ve ilişki arketipin" },
   { href: "/profilim?open=journal", label: "Not al" },
   { href: "/ruya-tabirleri", label: "Rüya tabiri" },
   { href: "/tarot-bakimi", label: "Tarot bak" },
@@ -59,6 +60,7 @@ const SHORTCUT_ARTWORK: Record<string, string> = {
   GoldMind: "/images/platform/goldmind-premium.webp",
   GoldRitüel: "/images/home/shortcuts/goldrituel.webp",
   "Duygu rehberi": "/images/home/shortcuts/v2/duygu-rehberi.webp",
+  "Aşk ve ilişki arketipin": "/images/home-spotlight/arketip-testi-modern.webp",
   "Not al": "/images/home/shortcuts/v2/not-al.webp",
   "Rüya tabiri": "/images/home/shortcuts/v2/ruya-tabiri.webp",
   "Tarot bak": "/images/services/tarot-yazisiz-altin.webp",

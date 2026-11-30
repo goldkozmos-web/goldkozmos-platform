@@ -95,9 +95,6 @@
 
 .homeV3HeroSocials{justify-content:center}.homeHeroSocial-threads{background:#111!important;color:white!important}
 
-/* Keep the single primary hero action full width after removing the separate intro CTA. */
-.homeV3Page .homeHeroRefined .homeEnergyActions:has(> a:only-child){grid-template-columns:minmax(0,1fr)}
-
 /* The quick links live inside the profile panel and remain horizontally swipeable. */
 .homeV3Page .homeV3HeroCard > .dailyActionBand{
   grid-column:1 / -1;
