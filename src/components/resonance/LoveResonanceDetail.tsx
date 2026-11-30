@@ -15,32 +15,16 @@ const experiences = [
 
 const focus = [
   {
-    title: "Ayrılık sonrası yas ve geçmiş bağlar",
-    text: "Bitmiş bir ilişkinin ardından kalan özlem, öfke, kırgınlık ve tamamlanmamışlık hissini konuşur; geçmişe bağlı kaldığını düşündüğün alanlara yönelik enerji çalışması yaparız.",
+    title: "Ayrılık şifası ve geçmiş bağlar",
+    text: "Bitmiş bir ilişkinin ardından kalan özlem, kırgınlık ve yarım kalmışlık hissine alan açarız. Geçmiş deneyimlerin bugünkü seçimlerini nasıl etkilediğini birlikte fark ederiz.",
   },
   {
-    title: "Özdeğer, ihtiyaçlar ve sınırlar",
-    text: "Sevgi görmek için kendinden ne kadar vazgeçtiğini, kendi isteklerini nasıl dile getirdiğini ve ilişkide nerede kendine yer açmak istediğini birlikte fark ederiz.",
+    title: "Kalbini aşka açmak",
+    text: "Kendini korumak için geliştirdiğin tepkileri, ihtiyaçlarını ve sınırlarını tanımana eşlik ederiz. Sevmeye ve sevgi alışverişine daha açık yaklaşmanın yollarını araştırırız.",
   },
   {
-    title: "Güven, yakınlık ve sevgi alışverişi",
-    text: "Yakınlık kurma isteğinle incinme korkunun nasıl yan yana geldiğini; güveni, karşılıklılığı ve sevgi alıp vermeyi etkileyen ilişki deneyimlerini ele alırız.",
-  },
-  {
-    title: "Dişil-eril denge ve kalp alanı",
-    text: "Aşk ve ilişki bağlamında alma-verme, harekete geçme, kabul etme ve duygusal açıklık temalarına odaklanır; çalışmayı belirlediğimiz niyete göre şekillendiririz.",
-  },
-  {
-    title: "Enerjisel arınma ve koruma",
-    text: "Kalp alanında ağırlık hissettiren konuları, çakra dengesini ve kendini korunaklı hissetme ihtiyacını ele alırız.",
-  },
-  {
-    title: "Aileden gelen ilişki örüntüleri",
-    text: "Ailende tekrarlandığını düşündüğün ilişki temalarını kendi hikâyenden ayırmana ve sana ait seçimleri fark etmene alan açarız.",
-  },
-  {
-    title: "Aşka yeniden yer açmak",
-    text: "Geçmiş deneyimlerini gözeterek yeni bir aşka, sevgi alışverişine ve kendi ihtiyaçlarını duymaya yönelik niyetini belirleriz.",
+    title: "Dişil-eril denge ve sevgi alışverişi",
+    text: "Kozmik enerji çalışmasıyla alma-verme, duygusal açıklık ve ilişkide denge temalarına odaklanırız. İhtiyaçlarını ifade etme, sağlıklı sınırlar kurma ve karşılıklı bir bağ sürdürme yollarını ele alırız.",
   },
 ];
 
@@ -77,7 +61,7 @@ export default function LoveResonanceDetail() {
           </ul>
           <p className={s.scrollHint} aria-hidden="true">Devamını görmek için kaydır <span>→</span></p>
           <p className={s.recognitionEnd}>
-            Bu cümlelerden birkaçı sana tanıdık geldiyse, Aşk Rezonansı’nda kendi hikâyene ve ihtiyacına göre beş gün boyunca çalışabiliriz.
+            Bu cümlelerden birkaçı sana tanıdık geldiyse, kendi hikâyene ve bugün en çok ihtiyaç duyduğun alana birlikte bakabiliriz.
           </p>
         </section>
 
@@ -85,7 +69,7 @@ export default function LoveResonanceDetail() {
           <p className={s.eyebrow}>AŞKTA REHBER ARIYORSAN, AŞK REZONANSI SENİN İÇİN</p>
           <h2 id="love-work-title">Bu çalışmada neleri ele alıyoruz?</h2>
           <p className={s.workLead}>
-            Önce seni ve aşk alanında yaşadığın deneyimi dinlerim. Bugün en çok hangi konunun ağır geldiğini birlikte netleştirir, çalışmanın odağını buna göre belirleriz. Her günün görüşmesini o gün öne çıkan ihtiyaca göre şekillendirir; konuşmayı niyet temelli kozmik enerji çalışmasıyla birleştiririz.
+            Aşk Rezonansı; aşk ve ilişkiler alanında kendini tanımaya, tekrar eden deneyimlerini fark etmeye ve sevgiye yaklaşırken ihtiyaçlarını duymaya odaklanan, sana özel birebir spiritüel farkındalık ve enerji çalışmasıdır. Yalnız olman, ayrılık yaşamış olman ya da bir ilişkinin içinde bulunman fark etmez; önce seni dinler, çalışmanın odağını hikâyene göre belirleriz.
           </p>
           <ol className={s.focusList}>
             {focus.map((item, index) => (
@@ -99,10 +83,10 @@ export default function LoveResonanceDetail() {
             ))}
           </ol>
           <p className={s.workEnd}>
-            Herkesin ilişki hikâyesi ve ihtiyacı farklıdır. Bu yüzden çalışma, hazır bir kalıbı tekrarlamak yerine senin anlattıkların ve birlikte belirlediğimiz odak üzerinden ilerler. Bu çalışma spiritüel enerji çalışmasıdır; tıbbi ya da psikolojik tedavinin yerine geçmez.
+            Çalışma, aşk frekansını ve ilişki ihtiyaçlarını fark etmene; değerlerinle uyumlu partnerleri tanıyıp daha bilinçli seçimler yapmana destek olur. Bir ilişkiye alan açmayı, açık iletişim kurmayı ve bağı karşılıklı emekle sürdürmeyi birlikte ele alırız. Partner, evlilik ya da kalıcı ilişki garantisi verilmez; amaç kendi ihtiyaçlarını ve seçimlerini daha iyi tanımandır. Bu spiritüel enerji çalışması, tıbbi veya psikolojik tedavinin yerine geçmez.
           </p>
-          <h3 className={s.whyFiveDaysTitle}>Neden 5 gün?</h3>
-          <p className={s.workLead}>Tek bir görüşme, uzun süredir tekrar eden ilişki örüntülerini ve farklı ihtiyaçları ele almak için yeterli olmayabilir. Beş gün boyunca her gün 80 dakika ayırır; her görüşmede o gün öne çıkan ihtiyacı birlikte belirleyip adım adım ilerleriz.</p>
+          <h3 className={s.whyFiveDaysTitle}>Neden 5–10 gün öneriliyor?</h3>
+          <p className={s.workLead}>Ayrılık sonrası duyguları ele almak, eski ilişki alışkanlıklarını fark etmek ve yeni ilişki becerilerini günlük hayata taşımak kişiye göre zaman alabilir. Bu nedenle ihtiyacına göre en az 5, en fazla 10 güne yayılan bir çalışma önerilir. Sitedeki yoğun program 5 gün boyunca, günde 80 dakikalık birebir görüşmelerden oluşur; daha uzun bir sürece ihtiyaç olup olmadığını birlikte değerlendiririz.</p>
         </section>
 
         <section className={s.sessions} aria-labelledby="love-sessions-title">
