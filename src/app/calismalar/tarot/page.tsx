@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: "Aşk Tarotu | Goldkozmos®",
     description:
       "Aşk ve ilişkiler üzerine kişiye özel tarot açılımları.",
-    images: [{ url: "/images/services/tarot-yazisiz-altin.webp", width: 1024, height: 1024, alt: "Koyu kahve zeminde altın detaylı tarot kartları" }],
+    images: [{ url: "/images/services/tarot-yazisiz-altin.webp", width: 1254, height: 1254, alt: "Ay ve yıldız sembollü tarot kartlarını tutan eller, altın ışıklı bir fonda" }],
   },
 };
 
@@ -34,7 +34,7 @@ export default function TarotAnalysisPage() {
         <div className="tarotReadHeroArt">
           <img
             src="/images/services/tarot-yazisiz-altin.webp"
-            alt="Koyu kahve zeminde ay, güneş ve yıldız sembollü altın tarot kartları"
+            alt="Ay ve yıldız sembollü tarot kartlarını tutan eller, altın ışıklı bir fonda"
           />
         </div>
         <div className="tarotReadHeroCopy">

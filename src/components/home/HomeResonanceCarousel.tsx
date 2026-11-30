@@ -45,7 +45,7 @@ const workDetails: Record<WorkId, WorkDetail> = {
   tarot: {
     title: "Aşk Tarotu",
     image: "/images/services/tarot-yazisiz-altin.webp",
-    alt: "Aşk ve ilişki soruları için altın detaylı tarot kartları",
+    alt: "Ay ve yıldız sembollü tarot kartlarını tutan eller, altın ışıklı bir fonda",
     eyebrow: "AŞK VE İLİŞKİLER ODAĞINDA KİŞİSEL TAROT YORUMU",
     intro: "Partnerinin bilinçaltındaki eğilimlere ve ilişkinizde görünmeyen dinamiklere kartların sembolleriyle bakalım; aranızdaki mevcut durumu, fark etmediğin noktaları ve önündeki olası gelişmeleri birlikte yorumlayalım. Aşk hayatında tekrarlayan döngüler, güven ve yakınlık, ayrılık sonrası duygular ya da yeni bir ilişkiye alan açamama üzerine aklındaki soruları açılıma taşı.",
     sections: [{ title: "Tarot açılımında neler konuşabiliriz?", points: [
@@ -70,7 +70,7 @@ const workDetails: Record<WorkId, WorkDetail> = {
   numeroloji: {
     title: "Aşk Numerolojisi",
     image: "/images/services/numeroloji-yazisiz-altin.webp",
-    alt: "Aşk numerolojisini simgeleyen altın sayı haritası",
+    alt: "Işıyan kalbin çevresinde 1’den 9’a uzanan numeroloji çarkı",
     eyebrow: "İSİM VE DOĞUM TARİHİNDEN KİŞİSEL HARİTA",
     intro: "İsim ve doğum tarihinden hesaplanan sayı haritanı aşk ve ilişkiler üzerinden yorumluyoruz. Yakınlık ve iletişim biçimin, duygusal ihtiyaçların, partnerinle arandaki uyum ve tekrar eden ilişki temaları bu çalışmanın odağında.",
     sections: [{ title: "Aşk numerolojisi analizinde", points: [
@@ -169,7 +169,7 @@ export default function HomeResonanceCarousel() {
           </button>
           <button type="button" onClick={() => setActiveWork("numeroloji")} className={s.readingCard}>
             <span className={s.readingArt} aria-hidden="true">
-              <Image src="/images/home/readings/ask-numerology-gold.webp" alt="" fill sizes="(max-width: 600px) 76px, 84px" />
+              <Image src="/images/services/numeroloji-yazisiz-altin.webp" alt="" fill sizes="(max-width: 600px) 76px, 84px" />
               <span className={s.readingNumber}>02</span>
             </span>
             <span className={s.readingCopy}><strong>Aşk Numerolojisi</strong><small>Sayı haritandan yola çıkarak ilişkideki ihtiyaçlarını ve tekrar eden eğilimlerini keşfet.</small></span>

@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/services/numeroloji-yazisiz-altin.webp",
-        width: 1200,
-        height: 1200,
-        alt: "Aşk ve ilişkiler için numeroloji sayı haritası",
+        width: 1254,
+        height: 1254,
+        alt: "Işıyan kalp ve 1’den 9’a numeroloji çarkı",
       },
     ],
   },
@@ -41,7 +41,7 @@ export default function NumerologyAnalysisPage() {
         <div className="tarotReadHeroArt">
           <img
             src="/images/services/numeroloji-yazisiz-altin.webp"
-            alt="Altın geometrik sayısal harita ve numeroloji çarkı"
+            alt="Işıyan kalbin çevresinde 1’den 9’a uzanan numeroloji çarkı"
           />
         </div>
         <div className="tarotReadHeroCopy">

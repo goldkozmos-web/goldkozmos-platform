@@ -23,7 +23,7 @@ const offers = [
     title: "Aşk Tarotu",
     label: "KİŞİYE ÖZEL SEMBOLİK YORUM",
     image: "/images/services/tarot-yazisiz-altin.webp",
-    alt: "Aşk ve ilişki odağında tarot kartları ve altın kalp sembolleri",
+    alt: "Ay ve yıldız sembollü tarot kartlarını tutan eller, altın ışıklı bir fonda",
     description:
       "Aklındaki aşk veya ilişki konusunu tarot sembolleri üzerinden inceleyen, kişisel ve sesli farkındalık yorumu.",
     details: ["Aşk ve ilişki odağında açılım", "Duygular ve ilişki dinamikleri", "Kişiye özel sesli yorum"],
@@ -35,8 +35,8 @@ const offers = [
     number: "03",
     title: "Aşk Numerolojisi",
     label: "KİŞİYE ÖZEL DİJİTAL ANALİZ",
-    image: "/images/home/readings/ask-numerology-gold.webp",
-    alt: "Aşk ve ilişki sayı haritasını simgeleyen numeroloji çarkı",
+    image: "/images/services/numeroloji-yazisiz-altin.webp",
+    alt: "Işıyan kalbin çevresinde 1’den 9’a uzanan numeroloji çarkı",
     description:
       "İsim ve doğum tarihinden hazırlanan sayı haritan üzerinden ilişkideki ihtiyaçlarını, iletişim biçimini ve tekrar eden eğilimlerini keşfet.",
     details: ["İsim ve doğum tarihine göre analiz", "Aşk ve ilişki deneyimine özel yorum", "Dijital olarak teslim edilir"],
