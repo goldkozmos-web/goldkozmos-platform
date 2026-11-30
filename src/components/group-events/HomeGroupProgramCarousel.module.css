@@ -14,15 +14,16 @@
 @media(hover:hover){.card:hover img{transform:scale(1.045)}}
 @media(prefers-reduced-motion:reduce){.card,.card img,.dot,.activeDot{transition:none}}
 
-.dialog{width:min(680px,calc(100% - 24px));max-width:none;max-height:92dvh;margin:auto;padding:0;overflow:hidden;border:1px solid #c39b58;border-radius:22px;background:#f6ecd9;color:#39261d;box-shadow:0 28px 90px #0009}
+.dialog{box-sizing:border-box;width:min(680px,calc(100% - 24px));max-width:none;max-height:92dvh;margin:auto;padding:0;overflow:hidden;border:1px solid #c39b58;border-radius:22px;background:#f6ecd9;color:#39261d;box-shadow:0 28px 90px #0009}
 .dialog::backdrop{background:#100a07d9;backdrop-filter:blur(8px)}
-.dialogContent{display:flex;flex-direction:column;max-height:92dvh;overflow:hidden}
-.dialogHeader{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-bottom:1px solid #d9c49e;background:#f8efdf}
+.dialogContent{display:flex;flex-direction:column;width:100%;min-width:0;max-height:92dvh;overflow:hidden;box-sizing:border-box}
+.dialogHeader{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid #d9c49e;background:#f8efdf}
+.dialogAvatar{display:block;width:72px;height:72px;border:1px solid #c39b58;border-radius:50%;object-fit:cover;box-shadow:0 5px 16px #38251a26}
+.dialogTitle{min-width:0}
 .dialogHeader p{margin:0 0 5px;color:#986b44;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.15em}
 .dialogHeader h2{margin:0;color:#38231e;font:400 clamp(24px,4vw,32px)/1.1 Georgia,serif}
 .dialogHeader button{flex:none;width:38px;height:38px;border:1px solid #b98b4c;border-radius:50%;background:#2c1d14;color:#f6e8d1;font:26px/1 Georgia,serif;cursor:pointer}
-.dialogBody{overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 6px;-webkit-overflow-scrolling:touch}
-.dialogBody img{display:block;width:100%;height:auto;max-height:280px;object-fit:cover;object-position:center 46%;border:1px solid #d8bd83;border-radius:14px}
+.dialogBody{box-sizing:border-box;width:100%;min-width:0;max-width:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 6px;-webkit-overflow-scrolling:touch}
 .dialogBody p{margin:14px 0;color:#66503d;font:14px/1.7 Arial,sans-serif}
 .dialogBody h3{margin:18px 0 8px;color:#402a20;font:400 22px/1.2 Georgia,serif}
 .dialogBody ul{display:grid;gap:7px;margin:0;padding:0;list-style:none}
@@ -30,4 +31,4 @@
 .dialogBody li::before{position:absolute;top:.56em;left:0;width:7px;height:7px;border-radius:50%;background:#b78a43;content:""}
 .dialogJoin{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:12px 20px 18px;padding:0 16px;border:1px solid #c39b58;border-radius:12px;background:linear-gradient(110deg,#e9ca82,#c39a50);color:#2d2016;text-decoration:none;font:700 14px/1.4 Arial,sans-serif}
 .dialogJoin span{font:22px/1 Georgia,serif}
-@media(max-width:600px){.dialog{width:calc(100% - 20px);max-height:94dvh;border-radius:18px}.dialogContent{max-height:94dvh}.dialogHeader{padding:13px 15px}.dialogBody{padding:14px 15px 4px}.dialogBody img{max-height:210px}.dialogBody p{font-size:13px}.dialogBody h3{font-size:20px}.dialogBody li{font-size:12px}.dialogJoin{margin:10px 15px 14px;min-height:48px;font-size:13px}}
+@media(max-width:600px){.dialog{width:calc(100% - 20px);max-height:94dvh;border-radius:18px}.dialogContent{max-height:94dvh}.dialogHeader{grid-template-columns:58px minmax(0,1fr) auto;gap:10px;padding:13px 15px}.dialogAvatar{width:58px;height:58px}.dialogHeader h2{font-size:clamp(23px,6vw,28px)}.dialogHeader button{width:36px;height:36px}.dialogBody{padding:14px 15px 4px}.dialogBody p{font-size:13px}.dialogBody h3{font-size:20px}.dialogBody li{font-size:12px}.dialogJoin{box-sizing:border-box;margin:10px 15px 14px;min-height:48px;font-size:13px}}

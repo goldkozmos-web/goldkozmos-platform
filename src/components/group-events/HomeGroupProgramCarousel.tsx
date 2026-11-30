@@ -60,8 +60,8 @@ export default function HomeGroupProgramCarousel() {
   </div>
   {activeProgram && createPortal(<dialog className={s.dialog} ref={dialogRef} aria-labelledby="home-group-program-title" onCancel={(event) => { event.preventDefault(); setActiveProgram(null); }} onClose={() => setActiveProgram(null)} onClick={(event) => { if (event.target === event.currentTarget) setActiveProgram(null); }}>
     <article className={s.dialogContent}>
-      <header className={s.dialogHeader}><div><p>AYLIK GRUP BULUŞMASI</p><h2 id="home-group-program-title">{activeProgram.title}</h2></div><button type="button" aria-label="Bilgi penceresini kapat" onClick={() => setActiveProgram(null)}>×</button></header>
-      <div className={s.dialogBody}><Image src={activeProgram.image} alt={activeProgram.alt} width={1024} height={1024} /><p>{activeProgram.intro}</p><p>{activeProgram.approach}</p><h3>Çalışmanın içeriği</h3><ul>{activeProgram.content.map((item) => <li key={item}>{item}</li>)}</ul><h3>Çalışmanın amacı</h3><ul>{activeProgram.purpose.map((item) => <li key={item}>{item}</li>)}</ul></div>
+      <header className={s.dialogHeader}><Image className={s.dialogAvatar} src={activeProgram.image} alt={activeProgram.alt} width={72} height={72} sizes="72px" /><div className={s.dialogTitle}><p>AYLIK GRUP BULUŞMASI</p><h2 id="home-group-program-title">{activeProgram.title}</h2></div><button type="button" aria-label="Bilgi penceresini kapat" onClick={() => setActiveProgram(null)}>×</button></header>
+      <div className={s.dialogBody}><p>{activeProgram.intro}</p><p>{activeProgram.approach}</p><h3>Çalışmanın içeriği</h3><ul>{activeProgram.content.map((item) => <li key={item}>{item}</li>)}</ul><h3>Çalışmanın amacı</h3><ul>{activeProgram.purpose.map((item) => <li key={item}>{item}</li>)}</ul></div>
       <a className={s.dialogJoin} href={joinHref(activeProgram.title)} target="_blank" rel="noopener noreferrer">Çalışmaya katıl <span aria-hidden="true">↗</span></a>
     </article>
   </dialog>, document.body)}
