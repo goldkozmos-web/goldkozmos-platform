@@ -95,6 +95,41 @@
 
 .homeV3HeroSocials{justify-content:center}.homeHeroSocial-threads{background:#111!important;color:white!important}
 
+/* Keep the single primary hero action full width after removing the separate intro CTA. */
+.homeV3Page .homeHeroRefined .homeEnergyActions:has(> a:only-child){grid-template-columns:minmax(0,1fr)}
+
+/* The quick links live inside the profile panel and remain horizontally swipeable. */
+.homeV3Page .homeV3HeroCard > .dailyActionBand{
+  grid-column:1 / -1;
+  width:100%;
+  margin:10px 0 0;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  background:transparent;
+}
+.homeV3Page .homeV3HeroCard > .dailyActionBand .dailyActionScroller{
+  width:100%;
+  padding:12px 0 16px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+}
+.homeV3Page .homeV3HeroCard > .dailyActionBand .dailyActionRail{
+  width:max-content;
+  min-width:100%;
+  flex-wrap:nowrap;
+  justify-content:flex-start;
+}
+.homeV3Page .homeV3HeroCard > .dailyActionBand .dailyActionShell{flex:0 0 140px;max-width:140px}
+@media(max-width:700px){
+  .homeV3Page .homeV3HeroCard > .dailyActionBand{grid-column:1;width:100%;margin-top:4px}
+  .homeV3Page .homeV3HeroCard > .dailyActionBand .dailyActionScroller{padding:9px 0 14px}
+  .homeV3Page .homeV3HeroCard > .dailyActionBand .dailyActionShell{flex-basis:clamp(116px,34vw,146px);max-width:146px}
+}
+
 /* Keep the two discovery links inside the hero, replacing the Instagram promo card. */
 .homeV3Page .homeV3HeroCard > .homeHeroDiscoveryLinks {
   grid-column: 1 / -1;

@@ -2342,7 +2342,6 @@ return (
 
               <div className="energyDiscoveryActions homeEnergyActions">
                 <a href="/calismalar#birebir-calismalar">Aşk Rezonansı’nı incele <span aria-hidden="true">→</span></a>
-                <a href={APPOINTMENT_WHATSAPP_URL}>Tanışma seansı için yaz <span aria-hidden="true">↗</span></a>
               </div>
               <a className="homeEnergyGuide" href="/kozmik-enerji">Yaklaşımımızı tanı <span aria-hidden="true">→</span></a>
               <div className="homeV3HeroSocials" aria-label="Sosyal medya hesapları">
@@ -2384,10 +2383,10 @@ return (
             </div>
 
             <section className="homeBelowHeroLinks homeHeroDiscoveryLinks" aria-label="GoldKozmos'u keşfet">
-              <a className="homeHeroGraphicCard isAbout" href="/hakkimda">
+              <a className="homeHeroGraphicCard isAbout" href={APPOINTMENT_WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <span className="homeHeroGraphicSymbol" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5" /><path d="M7 27v-3a9 9 0 0 1 18 0v3M4 16a12 12 0 0 1 24 0" /></svg></span>
-                <div className="homeHeroGraphicCopy"><h2>Hakkımda</h2></div>
-                <span className="homeHeroGraphicCta">Yaklaşımımı tanı <span aria-hidden="true">↗</span></span>
+                <div className="homeHeroGraphicCopy"><h2>Tanışma seansı için yaz</h2></div>
+                <span className="homeHeroGraphicCta">WhatsApp’tan ulaş <span aria-hidden="true">↗</span></span>
               </a>
               <a className="homeHeroGraphicCard isArchetype" href="/arketip-testi">
                 <span className="homeHeroGraphicSymbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4 27 16 16 28 5 16 16 4ZM16 4v24M5 16h22" /><circle cx="16" cy="16" r="5" /></svg></span>
@@ -2396,11 +2395,12 @@ return (
               </a>
             </section>
 
+            <DailyActionCard />
+
           </div>
         </div>
       </section>
 
-      <DailyActionCard />
       <DailyMessageExperience />
       {upcomingEvents}
       <HomeResonanceCarousel />
