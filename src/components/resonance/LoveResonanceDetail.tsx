@@ -104,7 +104,6 @@ export default function LoveResonanceDetail() {
                 <div><dt>Günlük çalışma</dt><dd>80 dakika</dd></div>
                 <div><dt>Toplam süre</dt><dd>400 dakika</dd></div>
               </dl>
-          <p className={s.sessionDescription}>Ayrılık sonrası yas, mevcut ilişkide tıkanmışlık, özdeğer, güven ve aşka yeniden yer açma gibi ihtiyaçları hikâyene göre ele alırız. Her günün görüşmesini o gün öne çıkan konuya göre şekillendiririz.</p>
               <a href={intensiveShopierUrl} target="_blank" rel="noopener noreferrer" className={s.cta}>
                 Hemen satın al <span aria-hidden="true">↗</span>
               </a>

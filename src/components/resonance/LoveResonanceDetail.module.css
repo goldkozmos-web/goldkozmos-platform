@@ -246,7 +246,8 @@
 .whyFiveDaysTitle { margin: 24px 0 8px; color: #543922; font: 400 23px/1.25 Georgia, serif; }
 
 .sessions {
-  margin: 0 0 30px;
+  width: min(760px, calc(100% - 24px));
+  margin: 0 auto 30px;
   padding: clamp(22px, 3vw, 30px);
   border: 1px solid #c7a977;
   border-radius: 24px;
@@ -259,7 +260,7 @@
 
 .sessionGrid {
   display: grid;
-  grid-template-columns: minmax(0, 760px);
+  grid-template-columns: minmax(0, 620px);
   justify-content: center;
   align-items: stretch;
   gap: 16px;
@@ -489,11 +490,11 @@
   .focusItem { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 19px 2px; }
   .focusNumber { width: 32px; height: 32px; }
   .focusItem h3 { font-size: 21px; }
-  .sessions { padding: 20px 16px; border-radius: 20px; }
+  .sessions { width: calc(100% - 24px); padding: 20px 15px; border-radius: 20px; }
   .sessionsLead { margin-bottom: 15px; }
   .session { padding: 18px 16px; border-radius: 17px; }
-  .sessionTopline { align-items: flex-start; gap: 8px; }
-  .sessionLabel { max-width: 225px; font-size: 9px; }
+  .sessionTopline { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+  .sessionLabel { max-width: 100%; font-size: 9px; }
   .sessionLabelMark { flex-basis: 22px; width: 22px; height: 22px; }
   .priceTag { padding: 7px 9px; font-size: 16px; }
   .session h3 { margin-bottom: 11px; font-size: 23px; }
@@ -501,7 +502,6 @@
   .facts div { min-height: 60px; padding: 9px 11px; }
   .facts dt { font-size: 10px; }
   .facts dd { font-size: 16px; }
-  .sessionDescription { margin-bottom: 13px; font-size: 13px; line-height: 1.6; }
   .cta { min-height: 48px; padding: 10px 13px; font-size: 13px; }
   .contactNote { text-align: left; }
 }
