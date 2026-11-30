@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import s from "./home-resonance-feature.module.css";
 
@@ -100,13 +100,22 @@ function bookingHref(message: string) {
 }
 
 export default function HomeResonanceCarousel() {
+  const [featuredWorkIndex, setFeaturedWorkIndex] = useState(0);
+  const [carouselPaused, setCarouselPaused] = useState(false);
   const [activeWork, setActiveWork] = useState<WorkId | null>(null);
-  const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [shopierOpen, setShopierOpen] = useState(false);
   const [shopierProduct, setShopierProduct] = useState<{ title: string; href: string } | null>(null);
+  const touchStartX = useRef<number | null>(null);
+  const ignoreClick = useRef(false);
 
   useEffect(() => {
-    if (!activeWork && !envelopeOpen && !shopierOpen) return;
+    if (carouselPaused || activeWork || shopierOpen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setFeaturedWorkIndex((current) => (current + 1) % carouselWorks.length), 4200);
+    return () => window.clearInterval(timer);
+  }, [carouselPaused, activeWork, shopierOpen]);
+
+  useEffect(() => {
+    if (!activeWork && !shopierOpen) return;
     const previousOverflow = document.body.style.overflow;
     const previousModalFlag = document.body.dataset.homeWorkModalOpen;
     document.body.dataset.homeWorkModalOpen = "true";
@@ -115,7 +124,6 @@ export default function HomeResonanceCarousel() {
       if (event.key === "Escape") {
         if (shopierOpen) setShopierOpen(false);
         else if (activeWork) setActiveWork(null);
-        else setEnvelopeOpen(false);
       }
     };
     window.addEventListener("keydown", closeOnEscape);
@@ -125,84 +133,39 @@ export default function HomeResonanceCarousel() {
       else document.body.dataset.homeWorkModalOpen = previousModalFlag;
       window.removeEventListener("keydown", closeOnEscape);
     };
-  }, [activeWork, envelopeOpen, shopierOpen]);
+  }, [activeWork, shopierOpen]);
 
   return (
     <section className={s.section} id="birebir-calismalar" aria-labelledby="home-love-title">
-      <header className={s.catalogHeading}><p className={s.eyebrow}>BİREBİR ÇALIŞMALAR</p><h2 id="home-love-title">Çalışmanı seç</h2></header>
-      <div className={s.workCatalog}>
-        {carouselWorks.map((id) => {
+      <header className={s.catalogHeading}><p className={s.eyebrow}>BİREBİR ÇALIŞMA</p></header>
+      <div className={s.art} role="region" aria-label="Birebir çalışma kartlarını kaydırarak keşfet" onMouseEnter={() => setCarouselPaused(true)} onMouseLeave={() => setCarouselPaused(false)} onFocusCapture={() => setCarouselPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCarouselPaused(false); }} onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => { if (touchStartX.current === null) return; const delta = event.changedTouches[0].clientX - touchStartX.current; touchStartX.current = null; if (Math.abs(delta) > 38) { setFeaturedWorkIndex((current) => (current + (delta < 0 ? 1 : -1) + carouselWorks.length) % carouselWorks.length); ignoreClick.current = true; window.setTimeout(() => { ignoreClick.current = false; }, 450); } }}>
+        {([-1, 0, 1] as const).map((offset) => {
+          const index = (featuredWorkIndex + offset + carouselWorks.length) % carouselWorks.length;
+          const id = carouselWorks[index];
           const work = workDetails[id];
-          const choice = homeWorkChoices[id];
-          const openDetails = () => { if (id === "ask") setEnvelopeOpen(true); else setActiveWork(id); };
-          return <button className={s.workChoice} key={id} type="button" onClick={openDetails} aria-label={`${work.title} çalışma bilgilerini aç`}>
-            <span className={s.workChoiceHead}>
-              <Image className={s.workAvatar} src={work.image} alt="" width={76} height={76} sizes="76px" />
-              <span className={s.workChoiceTitle}><strong>{work.title}</strong><small>{choice.meta}</small></span>
-              <b aria-hidden="true">↗</b>
-            </span>
-            <span className={s.workChoiceDivider} aria-hidden="true" />
-            <span className={s.workChoiceDetails}>{choice.description}</span>
+          const position = offset === 0 ? s.artCardCenter : offset < 0 ? s.artCardLeft : s.artCardRight;
+          return <button key={id} type="button" className={`${s.artCard} ${position}`} onClick={() => { if (!ignoreClick.current) setActiveWork(id); }} aria-label={`${work.title} çalışma bilgilerini aç`}>
+            <Image src={work.image} alt={work.alt} fill sizes="(max-width: 650px) 48vw, 300px" />
+            <span className={s.artTitle}>{work.title}</span>
           </button>;
         })}
-      </div>
-      {envelopeOpen && createPortal((
-        <div className={s.modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setEnvelopeOpen(false); }}>
-          <section className={s.modal} role="dialog" aria-modal="true" aria-labelledby="love-envelope-title">
-            <button type="button" className={s.modalClose} onClick={() => setEnvelopeOpen(false)} aria-label="Pencereyi kapat">×</button>
-            <div className={s.modalArt}>
-              <Image src={workDetails.ask.image} alt={workDetails.ask.alt} fill sizes="(max-width: 700px) 100vw, 920px" />
-              <span>BİREBİR KOZMİK ENERJİ ÇALIŞMASI · AŞK VE İLİŞKİLER</span>
-            </div>
-            <div className={s.modalContent}>
-              <p className={s.eyebrow}>GOLDKOZMOS · 5 GÜNLÜK YOĞUN ÇALIŞMA</p>
-              <h2 id="love-envelope-title">Aşkta kendine yeni bir alan aç.</h2>
-              <p className={s.modalDescription}>İlişki hikâyeni ve bugün en çok ihtiyaç duyduğun alanı birlikte ele alıyoruz. Beş gün boyunca her gün 80 dakikalık birebir görüşmeyle adım adım ilerliyoruz.</p>
-              <section className={s.detailSection}>
-                <h3>Beş günde ele aldıklarımız</h3>
-                <ol className={s.envelopeTopics}>
-                  <li><b>01</b><span><strong>Ayrılık yası ve geçmiş bağlar</strong><small>Özlem, kırgınlık ve tamamlanmamışlık hissi.</small></span></li>
-                  <li><b>02</b><span><strong>Özdeğer, ihtiyaçlar ve sınırlar</strong><small>İlişkide kendine yer açmak ve ihtiyaçlarını ifade etmek.</small></span></li>
-                  <li><b>03</b><span><strong>Güven, yakınlık ve sevgi alışverişi</strong><small>İlişkide karşılıklılık ve güven ihtiyacı.</small></span></li>
-                  <li><b>04</b><span><strong>Dişil-eril denge ve kalp alanı</strong><small>Alma-verme, kabul ve duygusal açıklık.</small></span></li>
-                  <li><b>05</b><span><strong>Enerjisel arınma ve koruma</strong><small>Kalp alanını zorlayan yükleri ve niyetleri ele almak.</small></span></li>
-                  <li><b>06</b><span><strong>Aileden gelen ilişki örüntüleri</strong><small>Tekrarlayan bağ ve ilişki döngülerini fark etmek.</small></span></li>
-                  <li><b>07</b><span><strong>Aşk alanında yeni bir başlangıç</strong><small>Arınan alanda sevgiye ve yeni ihtimallere yer açmak.</small></span></li>
-                </ol>
-              </section>
-              <div className={s.envelopeMetrics}>
-                <span>Program<strong>5 gün × 80 dakika</strong></span>
-                <span>Toplam süre<strong>400 dakika</strong></span>
-              </div>
-              <div className={s.envelopePrice}>
-                <span><s>10.000 TL</s><small>İNDİRİMLİ PROGRAM ÜCRETİ</small></span>
-                <strong>7.000 TL</strong>
-              </div>
-              <button type="button" className={s.envelopePurchase} onClick={() => { setShopierProduct({ title: "Aşk Rezonansı", href: "https://www.shopier.com/goldkozmos/51495859" }); setShopierOpen(true); }}>
-                Shopier’de satın al <span aria-hidden="true">↗</span>
-              </button>
-              <a className={s.envelopeWhatsapp} href={bookingHref("Aşk Rezonansı 5 günlük yoğun çalışma")} target="_blank" rel="noopener noreferrer">
-                WhatsApp’ta bilgi al <span aria-hidden="true">↗</span>
-              </a>
-              <p className={s.envelopeDisclaimer}>Spiritüel enerji çalışmasıdır; tıbbi veya psikolojik tedavinin yerine geçmez.</p>
-            </div>
-          </section>
+        <div className={s.artControls} role="group" aria-label="Birebir çalışma kartı seç">
+          {carouselWorks.map((id, index) => <button key={id} type="button" className={featuredWorkIndex === index ? s.artControlActive : s.artControl} onClick={() => setFeaturedWorkIndex(index)} aria-label={`${workDetails[id].title} görselini göster`} aria-pressed={featuredWorkIndex === index} />)}
         </div>
-      ), document.body)}
+      </div>
       {activeWork && (() => {
         const detail = workDetails[activeWork];
         return createPortal((
           <div className={s.modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveWork(null); }}>
             <section className={s.modal} role="dialog" aria-modal="true" aria-labelledby="home-work-dialog-title">
               <button type="button" className={s.modalClose} onClick={() => setActiveWork(null)} aria-label="Pencereyi kapat">×</button>
-              <div className={s.modalArt}>
-                <Image src={detail.image} alt={detail.alt} fill sizes="(max-width: 700px) 100vw, 920px" />
-                <span>{detail.eyebrow}</span>
-              </div>
               <div className={s.modalContent}>
-                <p className={s.eyebrow}>GOLDKOZMOS · ONLINE BİREBİR ÇALIŞMALAR</p>
-                <h2 id="home-work-dialog-title">{detail.title}</h2>
-                {detail.intro && <p className={s.modalDescription}>{detail.intro}</p>}
+                <header className={s.workDialogHeader}>
+                  <Image className={s.workDialogAvatar} src={detail.image} alt={detail.alt} width={88} height={88} sizes="88px" />
+                  <div><p className={s.eyebrow}>{homeWorkChoices[activeWork].meta}</p><h2 id="home-work-dialog-title">{detail.title}</h2></div>
+                </header>
+                <hr className={s.workDialogDivider} />
+                <p className={s.modalDescription}>{detail.intro || homeWorkChoices[activeWork].description}</p>
                 <div className={s.detailSections}>
                   {detail.sections.map((section) => (
                     <section className={s.detailSection} key={section.title}>
@@ -220,7 +183,7 @@ export default function HomeResonanceCarousel() {
                   </header>
                   <div className={s.priceOptions}>
                     {detail.prices.map((price) => (
-                      <a className={s.priceOption} href={price.href || bookingHref(price.message)} key={price.name} target="_blank" rel="noopener noreferrer">
+                      <a className={s.priceOption} href={price.href || bookingHref(price.message)} key={price.name} target="_blank" rel="noopener noreferrer" onClick={(event) => { if (price.href?.includes("shopier.com")) { event.preventDefault(); setShopierProduct({ title: detail.title, href: price.href }); setShopierOpen(true); } }}>
                         <span><strong>{price.name}</strong>{price.note && <small>{price.note}</small>}</span>
                         <b>{price.regularPrice && <><s>{price.regularPrice}</s><small>İNDİRİMLİ FİYAT</small></>}<strong>{price.price}</strong><i aria-hidden="true">↗</i></b>
                       </a>
