@@ -72,7 +72,7 @@ export default function ResonancePage() {
           </p>
         </header>
 
-        <div className={s.offers} role="region" aria-label="Aşk ve ilişki çalışmaları">
+        <div className={s.offers} role="region" aria-label="Çalışma kartları, yana kaydırarak keşfet" tabIndex={0}>
           {offers.map((offer) => (
             <article className={`${s.offer} ${s[offer.theme]}`} key={offer.number}>
               <Link className={s.art} href={offer.href} aria-label={`${offer.title} ayrıntılarını incele`}>
