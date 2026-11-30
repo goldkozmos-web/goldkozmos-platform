@@ -3,16 +3,6 @@ import s from "./LoveResonanceDetail.module.css";
 
 const intensiveShopierUrl = "https://www.shopier.com/goldkozmos/51495859";
 
-const experiences = [
-  "Sevilmek için hep veren taraf olup kendi sınırlarını geri plana mı bırakıyorsun?",
-  "Kendi değerini partnerinin ilgisiyle ve onayıyla mı ölçüyorsun?",
-  "Farklı kişilerle olsan da hep aynı kırgınlıkları mı yaşıyorsun?",
-  "Ayrılığı atlatamıyor, eski sevgilinin enerjisinden kopamıyor musun?",
-  "Sevgi istiyor ama incinme korkusuyla kendini geri mi çekiyorsun?",
-  "İlişkin var ama aranızda uzaklık ve tıkanmışlık mı hissediyorsun?",
-  "Yeni bir aşka yer açmak istiyor ama geçmişin güvensizliğiyle duruyor musun?",
-];
-
 const focus = [
   {
     title: "Ayrılık şifası ve geçmiş bağlar",
@@ -47,24 +37,12 @@ export default function LoveResonanceDetail() {
             <p className={s.heroDescription}>
               İster yalnız ol, ister eski ilişkinin ardından toparlanmaya çalış, ister mevcut ilişkinde tıkanmış hisset; aşk alanında bugün neye ihtiyaç duyuyorsan onu birlikte ele alırız.
             </p>
-            <a className={s.heroExplore} href="#love-recognition-title">Bu çalışma sana uygun mu? <span aria-hidden="true">↓</span></a>
+            <a className={s.heroExplore} href="#love-work-title">Çalışmanın içeriğini incele <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </header>
 
       <div className={s.content}>
-        <section className={s.recognition} aria-labelledby="love-recognition-title">
-          <p className={s.eyebrow}>ÖNCE SENİN YAŞADIĞIN YERDEN BAŞLAYALIM</p>
-          <h2 id="love-recognition-title">Bunları yaşıyor musun?</h2>
-          <ul className={s.experienceList} aria-label="Aşk ve ilişkilerde yaşanabilen durumlar" tabIndex={0}>
-            {experiences.map((experience) => <li key={experience}>{experience}</li>)}
-          </ul>
-          <p className={s.scrollHint} aria-hidden="true">Devamını görmek için kaydır <span>→</span></p>
-          <p className={s.recognitionEnd}>
-            Bu cümlelerden birkaçı sana tanıdık geldiyse, kendi hikâyene ve bugün en çok ihtiyaç duyduğun alana birlikte bakabiliriz.
-          </p>
-        </section>
-
         <section className={s.work} aria-labelledby="love-work-title">
           <p className={s.eyebrow}>AŞKTA REHBER ARIYORSAN, AŞK REZONANSI SENİN İÇİN</p>
           <h2 id="love-work-title">Bu çalışmada neleri ele alıyoruz?</h2>

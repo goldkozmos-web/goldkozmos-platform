@@ -122,63 +122,12 @@
 
 .content { max-width: 960px; }
 
-.recognition {
-  margin: 26px 0 0;
-  padding: clamp(22px, 4vw, 36px);
-  border: 1px solid #d6b8a0;
-  border-radius: 22px;
-  background: #fffdf9;
-  box-shadow: 0 14px 34px #4220190b;
-}
-
-.recognition h2,
 .work h2,
 .sessions h2 {
   margin: 0;
   color: #35241f;
   font: 500 clamp(30px, 5vw, 42px)/1.2 Georgia, serif;
   letter-spacing: -.02em;
-}
-
-.recognition ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.scrollHint {
-  display: none;
-}
-
-.recognition li {
-  position: relative;
-  min-height: 74px;
-  padding: 16px 17px 16px 42px;
-  border: 1px solid #eadbd0;
-  border-radius: 14px;
-  background: #faf5ef;
-  color: #4d382e;
-  font: 16px/1.65 Arial, sans-serif;
-}
-
-.recognition li::before {
-  position: absolute;
-  top: 19px;
-  left: 17px;
-  color: #a7772e;
-  content: "✦";
-  font-size: 13px;
-}
-
-.recognitionEnd {
-  margin: 24px 0 0;
-  padding-top: 20px;
-  border-top: 1px solid #e7d7ca;
-  color: var(--love-gold);
-  font: 600 18px/1.7 Arial, sans-serif;
 }
 
 .work { padding: 56px 0 46px; }
@@ -419,46 +368,6 @@
   .heroDescription { max-width: 340px; font-size: 13px; }
   .heroExplore { margin-top: 17px; }
   .sessionGrid { grid-template-columns: 1fr; }
-  .recognition ul {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: #b58a4e #eee3d3;
-    padding: 0 2px 9px;
-    touch-action: pan-x pan-y;
-  }
-  .recognition ul::-webkit-scrollbar { height: 4px; }
-  .recognition ul::-webkit-scrollbar-track { border-radius: 99px; background: #eee3d3; }
-  .recognition ul::-webkit-scrollbar-thumb { border-radius: 99px; background: #b58a4e; }
-  .recognition li {
-    flex: 0 0 86%;
-    min-height: 132px;
-    padding: 18px 17px 18px 43px;
-    border-color: #e5d2bd;
-    border-radius: 16px;
-    background: linear-gradient(145deg, #fffaf2, #f7eee2);
-    box-shadow: 0 5px 16px #4220190a, inset 0 1px #fff;
-    font-size: 16px;
-    line-height: 1.65;
-    scroll-snap-align: start;
-  }
-  .recognition li::before { top: 20px; left: 18px; }
-  .scrollHint {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 7px;
-    margin: 5px 2px 0;
-    color: #87643a;
-    font: 600 11px/1.4 Arial, sans-serif;
-    letter-spacing: .025em;
-  }
-  .scrollHint span { color: #b07a2e; font-size: 16px; }
   .work { padding: 42px 0 34px; }
   .workLead,
   .workEnd,
