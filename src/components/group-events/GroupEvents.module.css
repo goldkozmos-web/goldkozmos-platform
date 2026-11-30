@@ -397,17 +397,28 @@
 @keyframes archiveSealGlow{50%{box-shadow:0 0 0 8px #e0bb6614,0 0 28px #d8ae5c35,inset 0 1px #fff4cc66}}
 @media(max-width:440px){.salesArchive{min-height:232px;padding:22px 19px;border-radius:21px}.salesArchiveContent{max-width:calc(100% - 24px);padding-right:0}.salesArchiveContent h2{font-size:27px}.salesArchiveContent p{max-width:290px;font-size:12px}.salesArchiveSeal{right:18px;top:18px;width:45px;height:45px}}
 @media(prefers-reduced-motion:reduce){.salesArchiveArt,.salesArchiveSeal{animation:none}.salesArchiveArt{transform:scale(1.04)}}
-.programCatalog{width:min(1120px,100%);margin:0 auto 42px;padding:34px 22px 38px;box-sizing:border-box;border:1px solid #d3b47b70;border-radius:26px;background:linear-gradient(145deg,#f3e7d2,#e9d8b9);color:#38261a}
-.programCatalogHeading{max-width:620px;margin:0 auto 24px;text-align:center}
+.programCatalog{width:min(1120px,100%);margin:0 auto 42px;padding:38px 22px 20px;box-sizing:border-box;color:#38261a}
+.programCatalogHeading{max-width:620px;margin:0 auto 22px;text-align:center}
 .programCatalogHeading>p{margin:0 0 9px;color:#a47735;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.17em}
-.programCatalogHeading h2{margin:0;color:#36241a;font:400 clamp(27px,5vw,38px)/1.16 Georgia,serif}
-.programCatalogHeading>span{display:block;margin:10px auto 0;color:#725942;font:14px/1.65 Arial,sans-serif}
-.programCatalogGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.programCard{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-content:start;padding:17px;border:1px solid #cfb486;border-radius:17px;background:#fffaf1;box-shadow:0 8px 20px #432b1510}
-.programIndex{display:grid;width:32px;height:32px;place-items:center;border:1px solid #c6a060;border-radius:50%;color:#93652d;font:700 11px/1 Arial,sans-serif}
-.programCard>div>p{margin:0 0 6px;color:#a47735;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.13em}
-.programCard h3{margin:0 0 7px;color:#3c281c;font:400 clamp(19px,3vw,24px)/1.2 Georgia,serif}
-.programCard>div>span{display:block;color:#715a43;font:13px/1.6 Arial,sans-serif}
-.programCard>a{grid-column:2;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;margin-top:3px;padding:0 12px;border:1px solid #c6a060;border-radius:10px;background:#f2e4ca;color:#563a20;text-decoration:none;font:700 11px/1.3 Arial,sans-serif}
-.programCard>a span{font-size:17px;color:#a57838}
-@media(max-width:620px){.programCatalog{margin-bottom:30px;padding:27px 15px 25px;border-radius:21px}.programCatalogGrid{grid-template-columns:1fr;gap:10px}.programCard{padding:15px}.programCard h3{font-size:21px}}
+.programCatalogHeading h2{margin:0;color:#36241a;font:400 clamp(28px,5vw,40px)/1.13 Georgia,serif}
+.programCatalogHeading>span{display:block;margin:10px auto 0;color:#725942;font:14px/1.55 Arial,sans-serif}
+.programCatalogGrid{display:flex;gap:12px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:25px}
+.programCatalogGrid::-webkit-scrollbar{display:none}
+.programCard{position:relative;isolation:isolate;display:flex;flex:0 0 100%;align-items:flex-end;min-width:0;min-height:min(74svh,760px);box-sizing:border-box;overflow:hidden;scroll-snap-align:start;border:1px solid #c49b5c;border-radius:25px;background:#2a1b12;box-shadow:0 18px 44px #39231422,inset 0 1px #fff2d7}
+.programImage{z-index:-2;object-fit:cover;object-position:center 48%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.programCard:hover .programImage{transform:scale(1.025)}
+.programShade{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#150c0840 0%,transparent 30%,#170d08a8 57%,#170d08f2 100%),linear-gradient(90deg,#21140c26,transparent 72%)}
+.programCopy{width:min(100%,630px);padding:clamp(23px,5vw,42px);box-sizing:border-box;color:#fff3dd}
+.programEyebrow{display:flex;align-items:center;gap:8px;color:#f0d18c;font:700 10px/1.45 Arial,sans-serif;letter-spacing:.16em}
+.programEyebrow i{font-style:normal;color:#d1a759}
+.programCard h3{max-width:14ch;margin:12px 0 8px;color:#fff2da;font:400 clamp(36px,7vw,58px)/1.02 Georgia,serif;letter-spacing:-.035em;text-shadow:0 3px 24px #160b06a8;text-wrap:balance}
+.programCopy>p{max-width:470px;margin:0 0 19px;color:#f1dfc1;font:15px/1.65 Arial,sans-serif;text-shadow:0 2px 10px #140c08}
+.programCopy>a{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(100%,390px);min-height:54px;padding:0 17px;box-sizing:border-box;border:1px solid #f0d18b;border-radius:13px;background:linear-gradient(115deg,#f2d995,#d1a24f);color:#332113;text-decoration:none;font:700 14px/1.3 Arial,sans-serif;box-shadow:inset 0 1px #fff8df,0 8px 22px #09060466;transition:transform .2s ease,box-shadow .2s ease}
+.programCopy>a:hover{transform:translateY(-2px);box-shadow:inset 0 1px #fff8df,0 12px 27px #09060488}
+.programCopy>a span{font-size:18px}
+.programPagination{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 0 0}
+.programPagination>a{display:grid;width:34px;height:34px;place-items:center;border:1px solid #cfae73;border-radius:50%;background:#fffaf1;color:#75532d;text-decoration:none;font:700 10px/1 Arial,sans-serif;transition:background .2s ease,color .2s ease,transform .2s ease}
+.programPagination>a:hover{transform:translateY(-2px);background:#3a281a;color:#f6d992}
+.programPagination>span{margin-left:8px;color:#856a4b;font:12px/1.4 Arial,sans-serif}
+@media(max-width:620px){.programCatalog{margin-bottom:30px;padding:30px 14px 18px}.programCatalogHeading{margin-bottom:18px}.programCatalogHeading>span{max-width:32ch;font-size:13px}.programCatalogGrid{gap:10px;border-radius:22px}.programCard{min-height:76svh;border-radius:22px}.programImage{object-position:center 44%}.programCopy{padding:24px 21px}.programEyebrow{font-size:9px;letter-spacing:.12em}.programCard h3{font-size:clamp(34px,9vw,46px)}.programCopy>p{font-size:14px;line-height:1.55}.programCopy>a{min-height:51px;font-size:13px}.programPagination{gap:6px}.programPagination>a{width:31px;height:31px}.programPagination>span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.programImage,.programCopy>a,.programPagination>a{transition:none}.programCard:hover .programImage,.programCopy>a:hover,.programPagination>a:hover{transform:none}}

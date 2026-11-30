@@ -65,7 +65,7 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
         <h2 id="home-collective-empty-title">Yeni grup çalışmaları yakında.</h2>
         <p className={styles.homeCollectiveDialogLead}>Yeni tarihleri ilk öğrenmek ve kayıt hakkında hızlıca bilgi almak için WhatsApp’tan yaz.</p>
         <a className={styles.homeCollectiveRegister} href="/etkinlikler#aylik-grup-calismalari">Aylık grup çalışmalarını incele <span aria-hidden="true">↗</span></a>
-        <a className={styles.homeCollectiveRegister} href={`${GOLDKOZMOS_WHATSAPP_CHAT}?text=${encodeURIComponent("Merhaba, yaklaşan Goldkozmos grup çalışmaları ve kayıt tarihleri hakkında bilgi almak istiyorum.")}`} target="_blank" rel="noopener noreferrer">WhatsApp’tan hızlı bilgi al <span aria-hidden="true">↗</span></a>
+        <a className={styles.homeCollectiveWhatsApp} href={`${GOLDKOZMOS_WHATSAPP_CHAT}?text=${encodeURIComponent("Merhaba, yaklaşan Goldkozmos grup çalışmaları ve kayıt tarihleri hakkında bilgi almak istiyorum.")}`} target="_blank" rel="noopener noreferrer">WhatsApp’tan hızlı bilgi al <span aria-hidden="true">↗</span></a>
       </div>
     </dialog>
   </section>;
