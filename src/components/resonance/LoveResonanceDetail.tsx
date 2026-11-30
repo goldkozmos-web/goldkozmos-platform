@@ -33,10 +33,6 @@ export default function LoveResonanceDetail() {
           <div className={s.heroCopy}>
             <p className={s.eyebrow}>BİREBİR KOZMİK ENERJİ ÇALIŞMASI · AŞK VE İLİŞKİLER</p>
             <h1>Aşk Rezonansı</h1>
-            <p className={s.heroLead}>Aşkın ve ilişkilerin içinde kendini kaybettiğin yerde, yeniden kendine dönmek için.</p>
-            <p className={s.heroDescription}>
-              İster yalnız ol, ister eski ilişkinin ardından toparlanmaya çalış, ister mevcut ilişkinde tıkanmış hisset; aşk alanında bugün neye ihtiyaç duyuyorsan onu birlikte ele alırız.
-            </p>
             <a className={s.heroExplore} href="#love-work-title">Çalışmanın içeriğini incele <span aria-hidden="true">↓</span></a>
           </div>
         </div>
