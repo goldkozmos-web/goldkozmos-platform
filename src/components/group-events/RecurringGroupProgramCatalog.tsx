@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import s from "./GroupEvents.module.css";
 import { GOLDKOZMOS_WHATSAPP_CHAT } from "../../lib/appointments";
+import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 
 const programs = [
   {
@@ -45,15 +49,30 @@ const programs = [
   },
 ];
 
-function askAbout(title: string, registration = false) {
+function askToJoin(title: string) {
   const url = new URL(GOLDKOZMOS_WHATSAPP_CHAT);
-  url.searchParams.set("text", registration
-    ? `Merhaba, ${title} için kayıt yaptırmak istiyorum. Bu ayın tarihini ve kayıt adımlarını paylaşır mısınız?`
-    : `Merhaba, ${title} hakkında bilgi almak istiyorum. Bu ayın tarihini ve katılım detaylarını paylaşır mısınız?`);
+  url.searchParams.set("text", `Merhaba, ${title} grup çalışmasına katılmak istiyorum. Bu ayın tarihini ve kayıt adımlarını paylaşır mısınız?`);
   return url.toString();
 }
 
 export default function RecurringGroupProgramCatalog() {
+  const [activeProgram, setActiveProgram] = useState<(typeof programs)[number] | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      if (dialog.open) dialog.close();
+      document.body.style.overflow = previousOverflow;
+      openerRef.current?.focus();
+    };
+  }, [activeProgram]);
+
   return <section className={s.programCatalog} id="aylik-grup-calismalari" aria-labelledby="group-programs-title">
     <header className={s.programCatalogHeading}>
       <p>HER AY YENİDEN BULUŞUYORUZ</p>
@@ -68,7 +87,7 @@ export default function RecurringGroupProgramCatalog() {
           <span className={s.programEyebrow}>AYLIK GRUP BULUŞMASI <i aria-hidden="true">·</i> {String(index + 1).padStart(2, "0")} / 04</span>
           <h3>{program.title}</h3>
           <p>{program.description}</p>
-          <a href={askAbout(program.title)} target="_blank" rel="noopener noreferrer">WhatsApp’tan bilgi al <span aria-hidden="true">↗</span></a>
+          <button type="button" onClick={(event) => { openerRef.current = event.currentTarget; setActiveProgram(program); }}>Bilgi al <span aria-hidden="true">＋</span></button>
         </div>
       </article>)}
     </div>
@@ -76,25 +95,22 @@ export default function RecurringGroupProgramCatalog() {
       {programs.map((program, index) => <a href={`#aylik-grup-${index + 1}`} key={program.title} aria-label={`${index + 1}. ekran: ${program.title}`}>{String(index + 1).padStart(2, "0")}</a>)}
       <span>Kaydırarak keşfet →</span>
     </nav>
-    <section className={s.programDetails} aria-labelledby="group-program-details-title">
-      <header>
-        <p>ÇALIŞMA İÇERİKLERİ</p>
-        <h2 id="group-program-details-title">Sana uygun buluşmayı keşfet</h2>
-      </header>
-      <div className={s.programDetailsList}>
-        {programs.map((program) => <details className={s.programDetailsItem} key={program.title}>
-          <summary>{program.title}<span aria-hidden="true">＋</span></summary>
-          <div className={s.programDetailsBody}>
-            <p>{program.intro}</p>
-            <p>{program.approach}</p>
-            <h3>Çalışmanın içeriği</h3>
-            <ul>{program.content.map((item) => <li key={item}>{item}</li>)}</ul>
-            <h3>Çalışmanın amacı</h3>
-            <ul>{program.purpose.map((item) => <li key={item}>{item}</li>)}</ul>
-          </div>
-        </details>)}
-      </div>
-      <a className={s.programRegister} href={askAbout("aylık grup çalışmaları", true)} target="_blank" rel="noopener noreferrer">Kayıt yaptır <span aria-hidden="true">↗</span></a>
-    </section>
+    {activeProgram && createPortal(<dialog className={s.programDialog} ref={dialogRef} aria-labelledby="group-program-dialog-title" onCancel={(event) => { event.preventDefault(); setActiveProgram(null); }} onClose={() => setActiveProgram(null)} onClick={(event) => { if (event.target === event.currentTarget) setActiveProgram(null); }}>
+      <article className={s.programDialogContent}>
+        <header className={s.programDialogHeader}>
+          <div><p>AYLIK GRUP BULUŞMASI</p><h2 id="group-program-dialog-title">{activeProgram.title}</h2></div>
+          <button type="button" aria-label="Bilgi penceresini kapat" onClick={() => setActiveProgram(null)}>×</button>
+        </header>
+        <div className={s.programDialogBody}>
+          <p>{activeProgram.intro}</p>
+          <p>{activeProgram.approach}</p>
+          <h3>Çalışmanın içeriği</h3>
+          <ul>{activeProgram.content.map((item) => <li key={item}>{item}</li>)}</ul>
+          <h3>Çalışmanın amacı</h3>
+          <ul>{activeProgram.purpose.map((item) => <li key={item}>{item}</li>)}</ul>
+        </div>
+        <a className={s.programDialogJoin} href={askToJoin(activeProgram.title)} target="_blank" rel="noopener noreferrer">Çalışmaya katıl <span aria-hidden="true">↗</span></a>
+      </article>
+    </dialog>, document.body)}
   </section>;
 }
