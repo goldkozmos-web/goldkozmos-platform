@@ -6,7 +6,7 @@ import { GOLDKOZMOS_WHATSAPP_CHAT } from "../../lib/appointments";
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 
-const programs = [
+export const recurringGroupPrograms = [
   {
     title: "Ayrılık Şifası",
     image: "/images/group-events/group-ayrilik-sifasi.webp",
@@ -56,7 +56,7 @@ function askToJoin(title: string) {
 }
 
 export default function RecurringGroupProgramCatalog() {
-  const [activeProgram, setActiveProgram] = useState<(typeof programs)[number] | null>(null);
+  const [activeProgram, setActiveProgram] = useState<(typeof recurringGroupPrograms)[number] | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
 
@@ -80,7 +80,7 @@ export default function RecurringGroupProgramCatalog() {
       <span>İçeriği keşfet; merak ettiklerini WhatsApp’tan sor.</span>
     </header>
     <div className={s.programCatalogGrid} role="region" aria-label="Aylık grup çalışmalarını ekran ekran keşfet" tabIndex={0}>
-      {programs.map((program, index) => <article className={s.programCard} id={`aylik-grup-${index + 1}`} key={program.title}>
+      {recurringGroupPrograms.map((program, index) => <article className={s.programCard} id={`aylik-grup-${index + 1}`} key={program.title}>
         <Image className={s.programImage} src={program.image} alt={program.alt} fill priority={index === 0} sizes="(max-width: 700px) 92vw, 780px" />
         <span className={s.programShade} aria-hidden="true" />
         <div className={s.programCopy}>
@@ -92,7 +92,7 @@ export default function RecurringGroupProgramCatalog() {
       </article>)}
     </div>
     <nav className={s.programPagination} aria-label="Grup çalışmaları ekranları">
-      {programs.map((program, index) => <a href={`#aylik-grup-${index + 1}`} key={program.title} aria-label={`${index + 1}. ekran: ${program.title}`}>{String(index + 1).padStart(2, "0")}</a>)}
+      {recurringGroupPrograms.map((program, index) => <a href={`#aylik-grup-${index + 1}`} key={program.title} aria-label={`${index + 1}. ekran: ${program.title}`}>{String(index + 1).padStart(2, "0")}</a>)}
       <span>Kaydırarak keşfet →</span>
     </nav>
     {activeProgram && createPortal(<dialog className={s.programDialog} ref={dialogRef} aria-labelledby="group-program-dialog-title" onCancel={(event) => { event.preventDefault(); setActiveProgram(null); }} onClose={() => setActiveProgram(null)} onClick={(event) => { if (event.target === event.currentTarget) setActiveProgram(null); }}>

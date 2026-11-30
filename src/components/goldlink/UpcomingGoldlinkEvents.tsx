@@ -5,6 +5,7 @@ import { groupEventSelection, groupEventPrice, groupEvents, formatGroupEventDate
 import BankTransferInstructions, { type BankInstructions } from "../group-events/BankTransferInstructions";
 import GroupInviteButtons from "../group-events/GroupInviteButtons";
 import GroupWhatsAppRequest from "../group-events/GroupWhatsAppRequest";
+import HomeGroupProgramCarousel from "../group-events/HomeGroupProgramCarousel";
 import { GROUP_REGISTRATION_PENDING, GROUP_TRACKING_STORAGE, type GroupTrackingStatus } from "../../lib/group-events/tracking";
 import { GOLDKOZMOS_WHATSAPP_CHAT } from "../../lib/appointments";
 import styles from "../../app/goldlink/page.module.css";
@@ -58,6 +59,7 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
 
   if (!next) return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
     <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
+    <HomeGroupProgramCarousel />
     <button type="button" className={styles.homeCollectiveEmpty} aria-haspopup="dialog" onClick={event => { opener.current = event.currentTarget; infoDialog.current?.showModal(); }}>Takvimi ve kayıt bilgisini aç <span>Yeni tarihleri gör ↗</span></button>
     <dialog ref={infoDialog} className={styles.homeCollectiveDialog} aria-labelledby="home-collective-empty-title" onClose={() => opener.current?.focus({ preventScroll: true })}>
       <header className={styles.homeCollectiveDialogHeader}><p>ETKİNLİK TAKVİMİ</p><button type="button" aria-label="Takvim penceresini kapat" onClick={() => infoDialog.current?.close()}>×</button></header>
@@ -115,6 +117,7 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
   }
   return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
     <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
+    <HomeGroupProgramCarousel />
     <article data-goldlink-id="grup-calismalari" className={`${styles.november} ${styles.homeCollectiveCard}`}>
       <span className={styles.novemberArtwork} aria-hidden="true">{next.cover && <Image src={next.cover.src} alt="" fill sizes="510px" />}</span>
       <span className={styles.novemberLabel}>✦ YAKLAŞAN KOLEKTİF ÇALIŞMA</span>

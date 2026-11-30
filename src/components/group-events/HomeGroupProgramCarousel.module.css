@@ -1,0 +1,15 @@
+.carousel{position:relative;width:min(100%,760px);height:clamp(230px,54vw,300px);margin:0 auto 20px;overflow:hidden;border-radius:21px;isolation:isolate}
+.card{position:absolute;top:11%;display:block;width:42%;height:75%;overflow:hidden;border:1px solid #d7b876;border-radius:18px;background:#261a12;box-shadow:0 10px 30px #100a064d;color:#fff2dd;text-decoration:none;transition:left .7s cubic-bezier(.2,.75,.2,1),right .7s cubic-bezier(.2,.75,.2,1),top .7s cubic-bezier(.2,.75,.2,1),width .7s cubic-bezier(.2,.75,.2,1),height .7s cubic-bezier(.2,.75,.2,1),transform .7s cubic-bezier(.2,.75,.2,1),box-shadow .7s ease}
+.card img{object-fit:cover;object-position:center 46%;transition:transform .7s ease}
+.card::after{position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,#160e0be8);content:""}
+.card>span{position:absolute;z-index:1;right:10px;bottom:15px;left:10px;color:#fff2dd;text-align:center;text-shadow:0 2px 9px #160c08;font:600 clamp(12px,2.4vw,17px)/1.25 Georgia,serif}
+.left{left:1%;z-index:1;transform:scale(.88)}
+.right{right:1%;z-index:1;transform:scale(.88)}
+.center{top:4%;left:22%;z-index:2;width:56%;height:85%;transform:scale(1);box-shadow:0 18px 42px #100a0670}
+.controls{position:absolute;z-index:4;right:0;bottom:5px;left:0;display:flex;justify-content:center;gap:7px}
+.dot,.activeDot{width:7px;height:7px;padding:0;border:1px solid #e8cb8b;border-radius:999px;background:#39261d;cursor:pointer;transition:width .25s ease,background .25s ease}
+.activeDot{width:21px;background:#dfbd72}
+.card:focus-visible,.controls button:focus-visible{outline:3px solid #e4c47b;outline-offset:3px}
+@media(max-width:600px){.carousel{height:clamp(215px,58vw,270px);margin-bottom:16px;border-radius:17px}.card{top:12%;width:44%;height:73%;border-radius:15px}.left{left:0;transform:scale(.9)}.right{right:0;transform:scale(.9)}.center{top:4%;left:21%;width:58%;height:84%}.card>span{right:7px;bottom:11px;left:7px;font-size:12px}}
+@media(hover:hover){.card:hover img{transform:scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.card,.card img,.dot,.activeDot{transition:none}}
