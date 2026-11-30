@@ -34,7 +34,7 @@ const programs = [
     purpose: ["Aşk alanındaki ihtiyaçlarını daha net görmek", "Seni zorlayan kalıpları fark etmek", "İlişkilerinde aradığın sevgiye bilinçli şekilde yönelmek"],
   },
   {
-    title: "Enerji Okuma",
+    title: "Enerji Okuması",
     image: "/images/group-events/group-enerji-okuma.webp",
     alt: "Enerji alanını ve çakraları simgeleyen altın ışıklı çalışma masası",
     description: "Bağındaki hisleri ve kendi sezgilerini ayırt et; ilişki dinamiklerine daha net bak.",
