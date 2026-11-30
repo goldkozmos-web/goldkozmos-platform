@@ -226,7 +226,9 @@
 
 /* Home love feature is a continuous cream-and-coffee section, not floating cards. */
 .section{width:100%;max-width:none;margin:0;scroll-margin-top:90px;background:#fbf7ef}
-.card{width:min(900px,calc(100% - 36px));margin:0 auto;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
+.card{width:min(520px,calc(100% - 36px));margin:20px auto 24px;overflow:hidden;border:1px solid #e4d2b7;border-radius:22px;background:#fbf7ef;box-shadow:0 14px 34px #2a1b1418}
+.art{min-height:0;aspect-ratio:1/1}
+.art img{object-position:center 50%}
 .content{padding:20px clamp(18px,4vw,30px) 26px}
 .loveReadings{margin:0;padding:26px max(18px,calc((100% - 900px)/2));border:0;border-radius:0;background:#281c13;color:#f6ead4}
 .loveReadings>header>p{color:#d8b66d}
@@ -238,9 +240,9 @@
 .envelopeDisclaimer{font-size:12px!important}
 @media(max-width:650px){
   .section{width:100%;margin:0}
-  .card{width:100%;border-radius:0}
-  .art{aspect-ratio:16/9}
-  .content{padding:20px 20px 25px}
+  .card{width:min(88vw,420px);margin:18px auto 22px;border-radius:21px}
+  .art{aspect-ratio:1/1}
+  .content{padding:19px 18px 22px}
   .loveReadings{padding:24px 20px}
   .envelopeDialog{padding:20px 16px calc(26px + env(safe-area-inset-bottom));}
   .envelopeScene{padding-top:470px}
