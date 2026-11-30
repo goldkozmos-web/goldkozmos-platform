@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/services/ask-sarkac-gold.webp",
-        width: 1536,
-        height: 1024,
-        alt: "Aşk ve ilişki sarkaç uyumlamasını simgeleyen altın kuvars sarkaç",
+        width: 1254,
+        height: 1254,
+        alt: "Altın ışıklı aşk niyeti çemberinin üzerinde tutulan gül kuvars sarkaç",
       },
     ],
   },
@@ -39,7 +39,7 @@ export default function LovePendulumPage() {
         <div className="tarotReadHeroArt">
           <img
             src="/images/services/ask-sarkac-gold.webp"
-            alt="Koyu kahve zemin üzerinde asılı altın kuvars sarkaç ve dairesel desen"
+            alt="Altın ışıklı aşk niyeti çemberinin üzerinde tutulan gül kuvars sarkaç"
           />
         </div>
         <div className="tarotReadHeroCopy">

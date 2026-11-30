@@ -49,7 +49,7 @@ const offers = [
     title: "Aşk Sarkaç Uyumlaması",
     label: "30 DAKİKALIK ENERJİSEL UYUMLAMA",
     image: "/images/services/ask-sarkac-gold.webp",
-    alt: "Koyu kahve zemin üzerinde asılı altın kuvars sarkaç ve dairesel desen",
+    alt: "Altın ışıklı aşk niyeti çemberinin üzerinde tutulan gül kuvars sarkaç",
     description:
       "Aşk ve ilişki sorularıyla başlayan, kalp çakrasına odaklı sarkaç uyumlaması ve niyet çalışması.",
     details: ["Kalp çakrası odağı", "Aşk alanına niyet ve blokaj iptali", "30 dakika · 1.000 TL"],

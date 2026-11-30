@@ -85,7 +85,7 @@ const workDetails: Record<WorkId, WorkDetail> = {
   sarkac: {
     title: "Aşk Sarkaç Uyumlaması",
     image: "/images/services/ask-sarkac-gold.webp",
-    alt: "Aşk alanına yönelik sarkaç uyumlamasını simgeleyen altın sarkaç",
+    alt: "Altın ışıklı aşk niyeti çemberinin üzerinde tutulan gül kuvars sarkaç",
     eyebrow: "KALP ÇAKRASI ODAKLI · 30 DAKİKA",
     intro: "Aşk ve ilişkine dair sorularını dinliyor, kalp çakrasına odaklanıyoruz. Sarkacı aşk alanındaki ihtiyacına göre uyumluyoruz. Sen niyetini kurduğunda sarkaç kendi ekseninde dönmeye başlıyor; bu dönüş, ilişkinde biriken blokaj ve negatifleri iptal etme çalışmasına eşlik ediyor.",
     sections: [{ title: "Çalışma nasıl ilerliyor?", points: [
