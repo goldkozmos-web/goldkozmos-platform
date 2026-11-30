@@ -61,7 +61,7 @@ export default function LoveResonanceDetail() {
             ))}
           </ol>
           <p className={s.workEnd}>
-            Çalışma, aşk frekansını ve ilişki ihtiyaçlarını fark etmene; değerlerinle uyumlu partnerleri tanıyıp daha bilinçli seçimler yapmana destek olur. Bir ilişkiye alan açmayı, açık iletişim kurmayı ve bağı karşılıklı emekle sürdürmeyi birlikte ele alırız. Partner, evlilik ya da kalıcı ilişki garantisi verilmez; amaç kendi ihtiyaçlarını ve seçimlerini daha iyi tanımandır. Bu spiritüel enerji çalışması, tıbbi veya psikolojik tedavinin yerine geçmez.
+            Aşk ve ilişkilerde ihtiyaçlarını, sınırlarını ve tekrar eden döngülerini fark etmene eşlik eden, sana özel bir spiritüel çalışmadır.
           </p>
           <h3 className={s.whyFiveDaysTitle}>Neden 5–10 gün öneriliyor?</h3>
           <p className={s.workLead}>Ayrılık sonrası duyguları ele almak, eski ilişki alışkanlıklarını fark etmek ve yeni ilişki becerilerini günlük hayata taşımak kişiye göre zaman alabilir. Bu nedenle ihtiyacına göre en az 5, en fazla 10 güne yayılan bir çalışma önerilir. Sitedeki yoğun program 5 gün boyunca, günde 80 dakikalık birebir görüşmelerden oluşur; daha uzun bir sürece ihtiyaç olup olmadığını birlikte değerlendiririz.</p>
