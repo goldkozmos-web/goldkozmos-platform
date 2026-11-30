@@ -60,16 +60,6 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
   if (!next) return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
     <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
     <HomeGroupProgramCarousel />
-    <button type="button" className={styles.homeCollectiveEmpty} aria-haspopup="dialog" onClick={event => { opener.current = event.currentTarget; infoDialog.current?.showModal(); }}>Takvimi ve kayıt bilgisini aç <span>Yeni tarihleri gör ↗</span></button>
-    <dialog ref={infoDialog} className={styles.homeCollectiveDialog} aria-labelledby="home-collective-empty-title" onClose={() => opener.current?.focus({ preventScroll: true })}>
-      <header className={styles.homeCollectiveDialogHeader}><p>ETKİNLİK TAKVİMİ</p><button type="button" aria-label="Takvim penceresini kapat" onClick={() => infoDialog.current?.close()}>×</button></header>
-      <div className={styles.homeCollectiveDialogBody}>
-        <h2 id="home-collective-empty-title">Yeni grup çalışmaları yakında.</h2>
-        <p className={styles.homeCollectiveDialogLead}>Yeni tarihleri ilk öğrenmek ve kayıt hakkında hızlıca bilgi almak için WhatsApp’tan yaz.</p>
-        <a className={styles.homeCollectiveRegister} href="/etkinlikler#aylik-grup-calismalari">Aylık grup çalışmalarını incele <span aria-hidden="true">↗</span></a>
-        <a className={styles.homeCollectiveWhatsApp} href={`${GOLDKOZMOS_WHATSAPP_CHAT}?text=${encodeURIComponent("Merhaba, yaklaşan Goldkozmos grup çalışmaları ve kayıt tarihleri hakkında bilgi almak istiyorum.")}`} target="_blank" rel="noopener noreferrer">WhatsApp’tan hızlı bilgi al <span aria-hidden="true">↗</span></a>
-      </div>
-    </dialog>
   </section>;
 
   function openRegistration() {
@@ -118,15 +108,6 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
   return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
     <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
     <HomeGroupProgramCarousel />
-    <article data-goldlink-id="grup-calismalari" className={`${styles.november} ${styles.homeCollectiveCard}`}>
-      <span className={styles.novemberArtwork} aria-hidden="true">{next.cover && <Image src={next.cover.src} alt="" fill sizes="510px" />}</span>
-      <span className={styles.novemberLabel}>✦ YAKLAŞAN KOLEKTİF ÇALIŞMA</span>
-      <h2>{next.title}</h2>
-      <p>{formatGroupEventDate(next.startsAt)} · {formatGroupEventTime(next.startsAt)}<br />Online grup çalışması</p>
-      <button type="button" className={styles.novemberButton} aria-haspopup="dialog" aria-controls="home-collective-info" onClick={event => { opener.current = event.currentTarget; infoDialog.current?.showModal(); }}>
-        Kayıt ve bilgiyi incele <span aria-hidden="true">↗</span>
-      </button>
-    </article>
     <dialog ref={infoDialog} id="home-collective-info" className={styles.homeCollectiveDialog} aria-labelledby={registering ? "home-collective-registration-title" : "home-collective-title"} onCancel={event => { if (busy) event.preventDefault(); }} onClose={() => { setRegistering(false); opener.current?.focus({ preventScroll: true }); }}>
       <header className={styles.homeCollectiveDialogHeader}>
         <p>{registering ? "KOLEKTİF ÇALIŞMA · KAYIT" : "YAKLAŞAN KOLEKTİF ÇALIŞMA"}</p>

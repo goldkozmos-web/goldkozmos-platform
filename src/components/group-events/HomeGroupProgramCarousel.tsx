@@ -1,14 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
+import { GOLDKOZMOS_WHATSAPP_CHAT } from "../../lib/appointments";
 import { recurringGroupPrograms } from "./RecurringGroupProgramCatalog";
 import s from "./HomeGroupProgramCarousel.module.css";
 
 export default function HomeGroupProgramCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [activeProgram, setActiveProgram] = useState<(typeof recurringGroupPrograms)[number] | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const touchStartX = useRef<number | null>(null);
+  const ignoreClick = useRef(false);
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -16,20 +22,48 @@ export default function HomeGroupProgramCarousel() {
       setActiveIndex((current) => (current + 1) % recurringGroupPrograms.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, activeProgram]);
 
-  return <div className={s.carousel} role="region" aria-label="Her ay tekrarlanan grup çalışmaları" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}>
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!activeProgram || !dialog) return;
+    if (!dialog.open) dialog.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      if (dialog.open) dialog.close();
+      document.body.style.overflow = previousOverflow;
+      openerRef.current?.focus({ preventScroll: true });
+    };
+  }, [activeProgram]);
+
+  function joinHref(title: string) {
+    const url = new URL(GOLDKOZMOS_WHATSAPP_CHAT);
+    url.searchParams.set("text", `Merhaba, ${title} grup çalışmasına katılmak istiyorum. Bu ayın tarihini ve kayıt adımlarını paylaşır mısınız?`);
+    return url.toString();
+  }
+
+  return <>
+  <div className={s.carousel} role="region" aria-label="Her ay tekrarlanan grup çalışmaları" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }} onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => { if (touchStartX.current === null) return; const delta = event.changedTouches[0].clientX - touchStartX.current; touchStartX.current = null; if (Math.abs(delta) > 38) { setActiveIndex((current) => (current + (delta < 0 ? 1 : -1) + recurringGroupPrograms.length) % recurringGroupPrograms.length); ignoreClick.current = true; window.setTimeout(() => { ignoreClick.current = false; }, 450); } }}>
     {([-1, 0, 1] as const).map((offset) => {
       const index = (activeIndex + offset + recurringGroupPrograms.length) % recurringGroupPrograms.length;
       const program = recurringGroupPrograms[index];
       const position = offset === 0 ? s.center : offset < 0 ? s.left : s.right;
-      return <Link key={program.title} href={`/etkinlikler#aylik-grup-${index + 1}`} className={`${s.card} ${position}`} aria-label={`${program.title} grup çalışmasını incele`}>
+      return <button key={program.title} type="button" ref={offset === 0 ? openerRef : undefined} className={`${s.card} ${position}`} aria-label={`${program.title} grup çalışması hakkında bilgi al`} onClick={(event) => { if (!ignoreClick.current) { openerRef.current = event.currentTarget; setActiveProgram(program); } }}>
         <Image src={program.image} alt={program.alt} fill sizes="(max-width: 650px) 44vw, 260px" />
         <span>{program.title}</span>
-      </Link>;
+      </button>;
     })}
     <div className={s.controls} role="group" aria-label="Grup çalışması görselini seç">
       {recurringGroupPrograms.map((program, index) => <button key={program.title} type="button" className={activeIndex === index ? s.activeDot : s.dot} onClick={() => setActiveIndex(index)} aria-label={`${program.title} görselini göster`} aria-pressed={activeIndex === index} />)}
     </div>
-  </div>;
+  </div>
+  {activeProgram && createPortal(<dialog className={s.dialog} ref={dialogRef} aria-labelledby="home-group-program-title" onCancel={(event) => { event.preventDefault(); setActiveProgram(null); }} onClose={() => setActiveProgram(null)} onClick={(event) => { if (event.target === event.currentTarget) setActiveProgram(null); }}>
+    <article className={s.dialogContent}>
+      <header className={s.dialogHeader}><div><p>AYLIK GRUP BULUŞMASI</p><h2 id="home-group-program-title">{activeProgram.title}</h2></div><button type="button" aria-label="Bilgi penceresini kapat" onClick={() => setActiveProgram(null)}>×</button></header>
+      <div className={s.dialogBody}><Image src={activeProgram.image} alt={activeProgram.alt} width={1024} height={1024} /><p>{activeProgram.intro}</p><p>{activeProgram.approach}</p><h3>Çalışmanın içeriği</h3><ul>{activeProgram.content.map((item) => <li key={item}>{item}</li>)}</ul><h3>Çalışmanın amacı</h3><ul>{activeProgram.purpose.map((item) => <li key={item}>{item}</li>)}</ul></div>
+      <a className={s.dialogJoin} href={joinHref(activeProgram.title)} target="_blank" rel="noopener noreferrer">Çalışmaya katıl <span aria-hidden="true">↗</span></a>
+    </article>
+  </dialog>, document.body)}
+  </>;
 }

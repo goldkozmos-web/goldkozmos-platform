@@ -275,3 +275,22 @@
 .envelopeWhatsapp{box-sizing:border-box;border-color:#168b50;background:linear-gradient(110deg,#25d366,#16a05a);color:#fff;box-shadow:0 5px 14px #0c63352b}
 .envelopeWhatsapp:hover{border-color:#0e7e46;background:linear-gradient(110deg,#20c760,#11884c)}
 .envelopeWhatsapp span{color:#fff}
+
+/* Compact, image-led list for the four one-to-one love services. */
+.catalogHeading{width:min(100% - 40px,760px);margin:0 auto;padding:26px 0 14px}
+.catalogHeading .eyebrow{margin:0 0 6px}
+.catalogHeading h2{margin:0;color:#38231e;font:400 clamp(28px,5vw,38px)/1.12 Georgia,serif}
+.workCatalog{display:grid;width:min(100% - 40px,760px);margin:0 auto;padding:0 0 28px}
+.workChoice{display:block;box-sizing:border-box;width:100%;padding:17px 0 18px;border:0;border-bottom:1px solid #d9c5a8;appearance:none;background:transparent;color:#39261d;text-align:left;font:inherit;cursor:pointer}
+.workChoice:first-child{border-top:1px solid #d9c5a8}
+.workChoiceHead{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:14px}
+.workAvatar{display:block;width:76px;height:76px;overflow:hidden;border:1px solid #c39b58;border-radius:50%;object-fit:cover;box-shadow:0 4px 14px #38251a20}
+.workChoiceTitle{display:grid;gap:5px;min-width:0}
+.workChoiceTitle strong{color:#39251d;font:400 clamp(21px,3.4vw,27px)/1.15 Georgia,serif}
+.workChoiceTitle small{color:#8b6134;font:700 9px/1.45 Arial,sans-serif;letter-spacing:.09em}
+.workChoiceHead>b{color:#a9772e;font:22px/1 Arial,sans-serif}
+.workChoiceDivider{display:block;height:1px;margin:13px 0 10px;background:#dfcbb0}
+.workChoiceDetails{display:block;padding-left:90px;color:#6c5541;font:14px/1.65 Arial,sans-serif}
+.workChoice:focus-visible{outline:3px solid #bd9653;outline-offset:4px}
+@media(hover:hover){.workChoice:hover .workChoiceTitle strong{color:#966628}.workChoice:hover .workAvatar{box-shadow:0 5px 18px #8e632c38}}
+@media(max-width:600px){.catalogHeading{width:calc(100% - 40px);padding:21px 0 12px}.catalogHeading h2{font-size:29px}.workCatalog{width:calc(100% - 40px);padding-bottom:22px}.workChoice{padding:15px 0 16px}.workChoiceHead{grid-template-columns:64px minmax(0,1fr) auto;gap:12px}.workAvatar{width:64px;height:64px}.workChoiceTitle{gap:4px}.workChoiceTitle strong{font-size:21px}.workChoiceTitle small{font-size:8px;line-height:1.5;letter-spacing:.055em}.workChoiceHead>b{font-size:19px}.workChoiceDivider{margin:11px 0 9px}.workChoiceDetails{padding-left:76px;font-size:13px;line-height:1.6}}

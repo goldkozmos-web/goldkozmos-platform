@@ -3,8 +3,6 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { resonances } from "../../app/calismalar/resonance-options";
-import { goldlinkLoveStory } from "../goldlink/goldlink-love-content";
 import s from "./home-resonance-feature.module.css";
 
 type WorkId = "ask" | "tarot" | "numeroloji" | "sarkac";
@@ -90,6 +88,12 @@ const workDetails: Record<WorkId, WorkDetail> = {
 };
 
 const carouselWorks: WorkId[] = ["ask", "tarot", "numeroloji", "sarkac"];
+const homeWorkChoices: Record<WorkId, { meta: string; description: string }> = {
+  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası duygular, güven, özdeğer ve tekrar eden ilişki döngülerine ihtiyacına göre birlikte bakıyoruz." },
+  tarot: { meta: "KİŞİYE ÖZEL YORUM · ONLINE SESLİ / GÖRÜNTÜLÜ", description: "Aşk hayatındaki sorularını tarot sembolleriyle kişisel bir yorumda ele alıyoruz." },
+  numeroloji: { meta: "İSİM VE DOĞUM TARİHİ · DİJİTAL ANALİZ", description: "Aşk ve ilişki sayı haritanda öne çıkan ihtiyaçları ve tekrar eden temaları keşfet." },
+  sarkac: { meta: "ONLINE BİREBİR · 30 DAKİKA", description: "Gül kuvars sarkaç eşliğinde aşk alanındaki niyet ve ihtiyaçlarına odaklan." },
+};
 
 function bookingHref(message: string) {
   return `https://wa.me/905054722153?text=${encodeURIComponent(`Merhaba Özge Hanım, ${message} için bilgi ve randevu almak istiyorum. Uygun gün ve saati birlikte belirleyebilir miyiz?`)}`;
@@ -97,21 +101,9 @@ function bookingHref(message: string) {
 
 export default function HomeResonanceCarousel() {
   const [activeWork, setActiveWork] = useState<WorkId | null>(null);
-  const [featuredWorkIndex, setFeaturedWorkIndex] = useState(0);
-  const [carouselPaused, setCarouselPaused] = useState(false);
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [shopierOpen, setShopierOpen] = useState(false);
   const [shopierProduct, setShopierProduct] = useState<{ title: string; href: string } | null>(null);
-  const love = resonances.find((item) => item.id === "ask");
-
-  useEffect(() => {
-    if (carouselPaused || activeWork || envelopeOpen || shopierOpen) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setFeaturedWorkIndex((current) => (current + 1) % carouselWorks.length);
-    }, 4200);
-    return () => window.clearInterval(timer);
-  }, [carouselPaused, activeWork, envelopeOpen, shopierOpen]);
 
   useEffect(() => {
     if (!activeWork && !envelopeOpen && !shopierOpen) return;
@@ -135,81 +127,31 @@ export default function HomeResonanceCarousel() {
     };
   }, [activeWork, envelopeOpen, shopierOpen]);
 
-  if (!love) return null;
-
   return (
     <section className={s.section} id="birebir-calismalar" aria-labelledby="home-love-title">
-      <article className={s.card}>
-        <p className={s.eyebrow}>BİREBİR ÇALIŞMA</p>
-        <div className={s.art} role="region" aria-label="Çalışmaları görsellerle keşfet" onMouseEnter={() => setCarouselPaused(true)} onMouseLeave={() => setCarouselPaused(false)} onFocusCapture={() => setCarouselPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCarouselPaused(false); }}>
-          {([-1, 0, 1] as const).map((offset) => {
-            const index = (featuredWorkIndex + offset + carouselWorks.length) % carouselWorks.length;
-            const id = carouselWorks[index];
-            const work = workDetails[id];
-            const position = offset === 0 ? s.artCardCenter : offset < 0 ? s.artCardLeft : s.artCardRight;
-            return (
-              <button key={id} type="button" className={`${s.artCard} ${position}`} onClick={() => { if (id === "ask") setEnvelopeOpen(true); else setActiveWork(id); }} aria-label={`${work.title} çalışmasının ayrıntılarını aç`}>
-                <Image src={work.image} alt={work.alt} fill sizes="(max-width: 650px) 46vw, 260px" />
-                <span className={s.artTitle}>{work.title}</span>
-              </button>
-            );
-          })}
-          <div className={s.artControls} role="group" aria-label="Çalışma görselini seç">
-            {carouselWorks.map((id, index) => (
-              <button key={id} type="button" className={featuredWorkIndex === index ? s.artControlActive : s.artControl} onClick={() => setFeaturedWorkIndex(index)} aria-label={`${workDetails[id].title} görselini göster`} aria-pressed={featuredWorkIndex === index} />
-            ))}
-          </div>
-        </div>
-        <div className={s.content}>
-          <h2 id="home-love-title">Aşk Rezonansı</h2>
-          <p className={s.subtitle}>{goldlinkLoveStory.subtitle}</p>
-          <p className={s.intro}>Aşkın içinde yaşadığın döngülere, ilişkinde taşıdığın duygulara ve yeniden kendine yaklaşma ihtiyacına birlikte alan açalım.</p>
-          <button className={s.cta} type="button" onClick={() => setEnvelopeOpen(true)} aria-haspopup="dialog">
-            <span className={s.inviteSeal} aria-hidden="true">✦</span>
-            <span>Aşk Rezonansı çalışmasını incele</span>
-            <span className={s.inviteArrow} aria-hidden="true">↗</span>
-          </button>
-        </div>
-      </article>
-      <section className={s.loveReadings} aria-labelledby="home-love-readings-title">
-        <header>
-          <p>AŞK VE İLİŞKİ ODAĞINDA</p>
-          <h3 id="home-love-readings-title">Aşk ve ilişki için diğer çalışmalar</h3>
-          <span>Tarot, numeroloji ve sarkaç uyumlaması; hepsi aşk ve ilişkiler odağında.</span>
-        </header>
-        <div className={s.readingCards}>
-          <button type="button" onClick={() => setActiveWork("tarot")} className={s.readingCard}>
-            <span className={s.readingArt} aria-hidden="true">
-              <Image src="/images/services/tarot-yazisiz-altin.webp" alt="" fill sizes="(max-width: 600px) 76px, 84px" />
-              <span className={s.readingNumber}>01</span>
+      <header className={s.catalogHeading}><p className={s.eyebrow}>BİREBİR ÇALIŞMALAR</p><h2 id="home-love-title">Çalışmanı seç</h2></header>
+      <div className={s.workCatalog}>
+        {carouselWorks.map((id) => {
+          const work = workDetails[id];
+          const choice = homeWorkChoices[id];
+          const openDetails = () => { if (id === "ask") setEnvelopeOpen(true); else setActiveWork(id); };
+          return <button className={s.workChoice} key={id} type="button" onClick={openDetails} aria-label={`${work.title} çalışma bilgilerini aç`}>
+            <span className={s.workChoiceHead}>
+              <Image className={s.workAvatar} src={work.image} alt="" width={76} height={76} sizes="76px" />
+              <span className={s.workChoiceTitle}><strong>{work.title}</strong><small>{choice.meta}</small></span>
+              <b aria-hidden="true">↗</b>
             </span>
-            <span className={s.readingCopy}><strong>Aşk Tarotu</strong><small>Kartların sembolleriyle ilişki dinamiklerine, duygularına ve aklındaki soruya bak.</small></span>
-            <b aria-hidden="true">↗</b>
-          </button>
-          <button type="button" onClick={() => setActiveWork("numeroloji")} className={s.readingCard}>
-            <span className={s.readingArt} aria-hidden="true">
-              <Image src="/images/services/numeroloji-yazisiz-altin.webp" alt="" fill sizes="(max-width: 600px) 76px, 84px" />
-              <span className={s.readingNumber}>02</span>
-            </span>
-            <span className={s.readingCopy}><strong>Aşk Numerolojisi</strong><small>Sayı haritandan yola çıkarak ilişkideki ihtiyaçlarını ve tekrar eden eğilimlerini keşfet.</small></span>
-            <b aria-hidden="true">↗</b>
-          </button>
-          <button type="button" onClick={() => setActiveWork("sarkac")} className={s.readingCard}>
-            <span className={s.readingArt} aria-hidden="true">
-              <Image src="/images/services/ask-sarkac-gold.webp" alt="" fill sizes="(max-width: 600px) 76px, 84px" />
-              <span className={s.readingNumber}>03</span>
-            </span>
-            <span className={s.readingCopy}><strong>Aşk Sarkaç Uyumlaması</strong><small>Kalp çakrasına odaklanarak aşk alanındaki niyetini sarkaçla uyumla.</small></span>
-            <b aria-hidden="true">↗</b>
-          </button>
-        </div>
-      </section>
+            <span className={s.workChoiceDivider} aria-hidden="true" />
+            <span className={s.workChoiceDetails}>{choice.description}</span>
+          </button>;
+        })}
+      </div>
       {envelopeOpen && createPortal((
         <div className={s.modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setEnvelopeOpen(false); }}>
           <section className={s.modal} role="dialog" aria-modal="true" aria-labelledby="love-envelope-title">
             <button type="button" className={s.modalClose} onClick={() => setEnvelopeOpen(false)} aria-label="Pencereyi kapat">×</button>
             <div className={s.modalArt}>
-              <Image src={love.image} alt="Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları." fill sizes="(max-width: 700px) 100vw, 920px" />
+              <Image src={workDetails.ask.image} alt={workDetails.ask.alt} fill sizes="(max-width: 700px) 100vw, 920px" />
               <span>BİREBİR KOZMİK ENERJİ ÇALIŞMASI · AŞK VE İLİŞKİLER</span>
             </div>
             <div className={s.modalContent}>
