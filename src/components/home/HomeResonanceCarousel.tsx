@@ -103,28 +103,23 @@ export default function HomeResonanceCarousel() {
   const [featuredWorkIndex, setFeaturedWorkIndex] = useState(0);
   const [carouselPaused, setCarouselPaused] = useState(false);
   const [activeWork, setActiveWork] = useState<WorkId | null>(null);
-  const [shopierOpen, setShopierOpen] = useState(false);
-  const [shopierProduct, setShopierProduct] = useState<{ title: string; href: string } | null>(null);
   const touchStartX = useRef<number | null>(null);
   const ignoreClick = useRef(false);
 
   useEffect(() => {
-    if (carouselPaused || activeWork || shopierOpen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (carouselPaused || activeWork || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => setFeaturedWorkIndex((current) => (current + 1) % carouselWorks.length), 4200);
     return () => window.clearInterval(timer);
-  }, [carouselPaused, activeWork, shopierOpen]);
+  }, [carouselPaused, activeWork]);
 
   useEffect(() => {
-    if (!activeWork && !shopierOpen) return;
+    if (!activeWork) return;
     const previousOverflow = document.body.style.overflow;
     const previousModalFlag = document.body.dataset.homeWorkModalOpen;
     document.body.dataset.homeWorkModalOpen = "true";
     document.body.style.overflow = "hidden";
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        if (shopierOpen) setShopierOpen(false);
-        else if (activeWork) setActiveWork(null);
-      }
+      if (event.key === "Escape") setActiveWork(null);
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => {
@@ -133,7 +128,7 @@ export default function HomeResonanceCarousel() {
       else document.body.dataset.homeWorkModalOpen = previousModalFlag;
       window.removeEventListener("keydown", closeOnEscape);
     };
-  }, [activeWork, shopierOpen]);
+  }, [activeWork]);
 
   return (
     <section className={s.section} id="birebir-calismalar" aria-labelledby="home-love-title">
@@ -186,7 +181,7 @@ export default function HomeResonanceCarousel() {
                   </header>
                   <div className={s.priceOptions}>
                     {detail.prices.map((price) => (
-                      <a className={s.priceOption} href={price.href || bookingHref(price.message)} key={price.name} target="_blank" rel="noopener noreferrer" onClick={(event) => { if (price.href?.includes("shopier.com")) { event.preventDefault(); setShopierProduct({ title: detail.title, href: price.href }); setShopierOpen(true); } }}>
+                      <a className={s.priceOption} href={price.href || bookingHref(price.message)} key={price.name} target="_blank" rel="noopener noreferrer">
                         <span><strong>{price.name}</strong>{price.note && <small>{price.note}</small>}</span>
                         <b>{price.regularPrice && <><s>{price.regularPrice}</s><small>İNDİRİMLİ FİYAT</small></>}<strong>{price.price}</strong><i aria-hidden="true">↗</i></b>
                       </a>
@@ -199,18 +194,6 @@ export default function HomeResonanceCarousel() {
           </div>
         ), document.body);
       })()}
-      {shopierOpen && createPortal((
-        <div className={s.shopierBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setShopierOpen(false); }}>
-          <section className={s.shopierDialog} role="dialog" aria-modal="true" aria-labelledby="shopier-dialog-title">
-            <header className={s.shopierHeader}>
-              <div><p>GÜVENLİ ÖDEME · SHOPIER</p><h2 id="shopier-dialog-title">{shopierProduct?.title ?? "Shopier"}</h2></div>
-              <button type="button" className={s.modalClose} onClick={() => setShopierOpen(false)} aria-label="Shopier penceresini kapat">×</button>
-            </header>
-            <iframe className={s.shopierFrame} src={shopierProduct?.href ?? "https://www.shopier.com/goldkozmos/51495859"} title={`${shopierProduct?.title ?? "Shopier"} için ödeme sayfası`} loading="eager" referrerPolicy="strict-origin-when-cross-origin" allow="payment *" />
-            <p className={s.shopierFallback}>Shopier penceresi yüklenmezse <a href={shopierProduct?.href ?? "https://www.shopier.com/goldkozmos/51495859"} target="_blank" rel="noopener noreferrer">ödeme sayfasını yeni sekmede aç</a>.</p>
-          </section>
-        </div>
-      ), document.body)}
     </section>
   );
 }
