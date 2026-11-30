@@ -15,10 +15,10 @@ const GOLD_CHIPS = [
 const BROWN_CHIPS = [
   { href: "/guides/duygu-rehberi.pdf", label: "Duygu rehberi" },
   { href: "/arketip-testi", label: "Aşk ve ilişki arketipin" },
-  { href: "/profilim?open=journal", label: "Not al" },
-  { href: "/ruya-tabirleri", label: "Rüya tabiri" },
+  { href: "/profilim?open=journal", label: "Notlarım" },
+  { href: "/ruya-tabirleri", label: "Rüya Tabirleri" },
   { href: "/tarot-bakimi", label: "Tarot bak" },
-  { href: "/burclar", label: "Burçlar" },
+  { href: "/burclar", label: "Burç Uyumu" },
 ] as const;
 
 function ChipRow({
@@ -31,7 +31,7 @@ function ChipRow({
   return (
     <div className={`dailyActionScroller${tone === "brown" ? " isBrown" : ""}`}>
       <div className="dailyActionRail">
-        {chips.map((chip) => chip.label === "Not al" ? <QuickNoteCard key="quick-note"/> : (
+        {chips.map((chip) => chip.label === "Notlarım" ? <QuickNoteCard key="quick-note"/> : (
           <a
             key={`${tone}-${chip.label}`}
             className="dailyActionShell"
@@ -61,10 +61,10 @@ const SHORTCUT_ARTWORK: Record<string, string> = {
   GoldRitüel: "/images/home/shortcuts/goldrituel.webp",
   "Duygu rehberi": "/images/home/shortcuts/v2/duygu-rehberi.webp",
   "Aşk ve ilişki arketipin": "/images/home-spotlight/arketip-testi-modern.webp",
-  "Not al": "/images/home/shortcuts/v2/not-al.webp",
-  "Rüya tabiri": "/images/home/shortcuts/v2/ruya-tabiri.webp",
+  "Notlarım": "/images/home/shortcuts/v2/notlarim.jpeg",
+  "Rüya Tabirleri": "/images/home/shortcuts/v2/ruya-tabirleri.jpeg",
   "Tarot bak": "/images/services/tarot-yazisiz-altin.webp",
-  "Burçlar": "/images/home/shortcuts/v2/burclar.webp",
+  "Burç Uyumu": "/images/home/shortcuts/v2/burc-uyumu.jpeg",
 };
 
 export default function DailyActionCard({ beforeBrown }: { beforeBrown?: ReactNode }) {
