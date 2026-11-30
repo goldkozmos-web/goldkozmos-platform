@@ -397,3 +397,17 @@
 @keyframes archiveSealGlow{50%{box-shadow:0 0 0 8px #e0bb6614,0 0 28px #d8ae5c35,inset 0 1px #fff4cc66}}
 @media(max-width:440px){.salesArchive{min-height:232px;padding:22px 19px;border-radius:21px}.salesArchiveContent{max-width:calc(100% - 24px);padding-right:0}.salesArchiveContent h2{font-size:27px}.salesArchiveContent p{max-width:290px;font-size:12px}.salesArchiveSeal{right:18px;top:18px;width:45px;height:45px}}
 @media(prefers-reduced-motion:reduce){.salesArchiveArt,.salesArchiveSeal{animation:none}.salesArchiveArt{transform:scale(1.04)}}
+.programCatalog{width:min(1120px,100%);margin:0 auto 42px;padding:34px 22px 38px;box-sizing:border-box;border:1px solid #d3b47b70;border-radius:26px;background:linear-gradient(145deg,#f3e7d2,#e9d8b9);color:#38261a}
+.programCatalogHeading{max-width:620px;margin:0 auto 24px;text-align:center}
+.programCatalogHeading>p{margin:0 0 9px;color:#a47735;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.17em}
+.programCatalogHeading h2{margin:0;color:#36241a;font:400 clamp(27px,5vw,38px)/1.16 Georgia,serif}
+.programCatalogHeading>span{display:block;margin:10px auto 0;color:#725942;font:14px/1.65 Arial,sans-serif}
+.programCatalogGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.programCard{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-content:start;padding:17px;border:1px solid #cfb486;border-radius:17px;background:#fffaf1;box-shadow:0 8px 20px #432b1510}
+.programIndex{display:grid;width:32px;height:32px;place-items:center;border:1px solid #c6a060;border-radius:50%;color:#93652d;font:700 11px/1 Arial,sans-serif}
+.programCard>div>p{margin:0 0 6px;color:#a47735;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.13em}
+.programCard h3{margin:0 0 7px;color:#3c281c;font:400 clamp(19px,3vw,24px)/1.2 Georgia,serif}
+.programCard>div>span{display:block;color:#715a43;font:13px/1.6 Arial,sans-serif}
+.programCard>a{grid-column:2;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;margin-top:3px;padding:0 12px;border:1px solid #c6a060;border-radius:10px;background:#f2e4ca;color:#563a20;text-decoration:none;font:700 11px/1.3 Arial,sans-serif}
+.programCard>a span{font-size:17px;color:#a57838}
+@media(max-width:620px){.programCatalog{margin-bottom:30px;padding:27px 15px 25px;border-radius:21px}.programCatalogGrid{grid-template-columns:1fr;gap:10px}.programCard{padding:15px}.programCard h3{font-size:21px}}

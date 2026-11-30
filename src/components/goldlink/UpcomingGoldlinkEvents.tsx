@@ -64,6 +64,7 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
       <div className={styles.homeCollectiveDialogBody}>
         <h2 id="home-collective-empty-title">Yeni grup çalışmaları yakında.</h2>
         <p className={styles.homeCollectiveDialogLead}>Yeni tarihleri ilk öğrenmek ve kayıt hakkında hızlıca bilgi almak için WhatsApp’tan yaz.</p>
+        <a className={styles.homeCollectiveRegister} href="/etkinlikler#aylik-grup-calismalari">Aylık grup çalışmalarını incele <span aria-hidden="true">↗</span></a>
         <a className={styles.homeCollectiveRegister} href={`${GOLDKOZMOS_WHATSAPP_CHAT}?text=${encodeURIComponent("Merhaba, yaklaşan Goldkozmos grup çalışmaları ve kayıt tarihleri hakkında bilgi almak istiyorum.")}`} target="_blank" rel="noopener noreferrer">WhatsApp’tan hızlı bilgi al <span aria-hidden="true">↗</span></a>
       </div>
     </dialog>
@@ -136,6 +137,7 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
         <div className={styles.homeCollectiveDialogBody}>
           <h2 id="home-collective-title">{next.title}</h2>
           <p className={styles.homeCollectiveDialogLead}>{next.purpose}</p>
+          <a className={styles.homeCollectiveRegister} href="/etkinlikler#aylik-grup-calismalari">Aylık grup çalışmalarını incele <span aria-hidden="true">↗</span></a>
           <dl className={styles.homeCollectiveDetails}>
             <div><dt>Tarih ve saat</dt><dd>{formatGroupEventDate(next.startsAt)} · {formatGroupEventTime(next.startsAt)} · Türkiye saati</dd></div>
             <div><dt>Süre ve katılım</dt><dd>{formatGroupEventDuration(next)} · Google Meet üzerinden canlı grup çalışması</dd></div>
