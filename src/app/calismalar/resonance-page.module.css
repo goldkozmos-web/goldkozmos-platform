@@ -280,26 +280,26 @@
   }
 
   .offer {
-    flex: 0 0 min(86%, 390px);
+    flex: 0 0 min(76%, 340px);
     scroll-snap-align: start;
-    border-radius: 20px;
-    box-shadow: 0 16px 38px #38261e16;
+    border-radius: 19px;
+    box-shadow: 0 14px 32px #38261e14;
   }
 
   .art {
-    aspect-ratio: 1.72;
-    max-height: 270px;
+    aspect-ratio: 1.9;
+    max-height: 220px;
   }
 
   .art > span {
-    bottom: 14px;
-    left: 15px;
-    width: 36px;
-    height: 36px;
+    bottom: 12px;
+    left: 13px;
+    width: 34px;
+    height: 34px;
   }
 
   .copy {
-    padding: 20px 19px 19px;
+    padding: 17px 16px 16px;
   }
 
   .cardLabel {
@@ -308,30 +308,30 @@
   }
 
   .copy h2 {
-    margin: 8px 0 9px;
-    font-size: 27px;
+    margin: 7px 0 8px;
+    font-size: 24px;
   }
 
   .description {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 13px;
+    line-height: 1.65;
   }
 
   .copy ul {
-    gap: 7px;
-    margin: 16px 0 18px;
-    padding-top: 14px;
+    gap: 5px;
+    margin: 13px 0 15px;
+    padding-top: 12px;
   }
 
   .copy li {
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.55;
   }
 
   .action {
-    min-height: 50px;
-    padding: 12px 14px;
-    font-size: 13px;
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 12px;
   }
 
   .note {
