@@ -2402,8 +2402,8 @@ return (
 
       <DailyActionCard />
       <DailyMessageExperience />
-      <HomeResonanceCarousel />
       {upcomingEvents}
+      <HomeResonanceCarousel />
       {/* GOLDBOOK */}
 
       <section

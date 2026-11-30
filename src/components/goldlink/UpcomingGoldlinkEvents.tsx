@@ -55,7 +55,10 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
     return () => { active = false; clearInterval(interval); document.removeEventListener("visibilitychange", checkIfVisible); };
   }, [application]);
 
-  if (!next) return null;
+  if (!next) return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
+    <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
+    <a className={styles.homeCollectiveEmpty} href="/etkinlikler">Yeni grup çalışmaları ve buluşma tarihleri burada duyurulacak. <span>Etkinlik takvimini incele ↗</span></a>
+  </section>;
 
   function openRegistration() {
     setPaymentMethod(manualCheckout ? "bank_transfer" : bankEnabled ? "bank_transfer" : "shopier");
@@ -100,7 +103,8 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Başvuru kaydedilemedi."); }
     finally { setBusy(false); }
   }
-  return <section aria-label="Yaklaşan kolektif çalışma" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
+  return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
+    <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
     <article data-goldlink-id="grup-calismalari" className={`${styles.november} ${styles.homeCollectiveCard}`}>
       <span className={styles.novemberArtwork} aria-hidden="true">{next.cover && <Image src={next.cover.src} alt="" fill sizes="510px" />}</span>
       <span className={styles.novemberLabel}>✦ YAKLAŞAN KOLEKTİF ÇALIŞMA</span>
