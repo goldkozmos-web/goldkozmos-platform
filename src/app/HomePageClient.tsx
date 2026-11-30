@@ -2284,6 +2284,17 @@ const homepageArchiveStyles = `
     .homeV3Page .homeV3HeroCopy > .homeV3HeroSocials > a.homeHeroSocialLink { transition:none !important; }
   }
 
+  .homeV3Page .homeV3LibraryHub {
+    background:#211812 !important;
+    color:#f6ecdc !important;
+  }
+  .homeV3Page .homeV3LibraryShowcase,
+  .homeV3Page .homeV3LibraryShowcase::before { background:transparent !important; }
+  .homeV3Page .homeV3LibraryHeading .homeV3Eyebrow { color:#d8b675 !important; }
+  .homeV3Page .homeV3LibraryHeading h2 { color:#f6ecdc !important; }
+  .homeV3Page .homeV3LibraryHeading h2 span { color:#d8b675 !important; }
+  .homeV3Page .homeV3LibraryAll { color:#e6c786 !important; }
+
 `;
 
 export default function HomePageClient({ upcomingEvents }: { upcomingEvents?: ReactNode }) {
@@ -2461,27 +2472,6 @@ return (
         </div>
       </section>
 
-
-
-      <section className="homeTopicAuthority" aria-labelledby="home-topic-authority-title">
-        <div className="homeTopicAuthorityInner">
-          <p className="topicHubEyebrow">GOLDKOZMOS · KEŞİF ALANLARI</p>
-          <h2 id="home-topic-authority-title">Kendi alanına <em>bir adım yaklaş.</em></h2>
-          <p>Enerji çalışmalarını tanı. Merak ettiğin yerden başla, kendi ihtiyacına uygun yolu keşfet.</p>
-          <nav className="homeTopicAuthorityLinks" aria-label="GoldKozmos konu rehberleri">
-            {[
-              ["/kozmik-enerji", "01", "Kozmik enerji", "Yaklaşımımızı ve birebir çalışmaları tanı.", "/images/basla/enerji.webp"],
-              ["/calismalar#birebir-calismalar", "02", "Aşk Rezonansı", "Aşkın her hâlinde kendine dönüş için online birebir kozmik enerji çalışması.", "/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp"],
-              ["/cakralar", "03", "7 çakra", "Enerji merkezlerini sade bir rehberle keşfet.", "/images/page-heroes/cakralar.webp"],
-              ["/ruhsal-arinma", "04", "Ruhsal arınma", "Kendine alan açmak için bir başlangıç.", "/images/page-heroes/ruhsal-arinma.webp"],
-              ["/enerji-temizligi", "05", "Enerji temizliği", "Günlük farkındalık pratiklerini incele.", "/images/page-heroes/enerji-temizligi.webp"],
-            ].map(([href, number, title, description, image]) => (
-              <a key={href} href={href}><span className="discoveryVisual"><Image src={image} alt="" width={104} height={104} sizes="(max-width: 650px) 84px, 104px" style={{objectPosition: href === "/cakralar" || href === "/enerji-temizligi" ? "78% center" : "center"}} /><span className="discoveryNumber" aria-hidden="true">{number}</span></span><div className="discoveryCopy"><h3>{title}</h3><p>{description}</p></div><span className="discoveryArrow" aria-hidden="true">↗</span></a>
-            ))}
-          </nav>
-          <a className="discoveryWorkLink" href="/calismalar">Birebir çalışmalarımı keşfet <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
 
 
       {/* SSS */}

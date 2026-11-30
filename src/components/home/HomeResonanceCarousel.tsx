@@ -137,7 +137,10 @@ export default function HomeResonanceCarousel() {
 
   return (
     <section className={s.section} id="birebir-calismalar" aria-labelledby="home-love-title">
-      <header className={s.catalogHeading}><p className={s.eyebrow}>BİREBİR ÇALIŞMA</p></header>
+      <header className={s.catalogHeading}>
+        <p className={s.eyebrow}>BİREBİR ÇALIŞMA</p>
+        <h2 id="home-love-title">Birebir çalışmalar</h2>
+      </header>
       <div className={s.art} role="region" aria-label="Birebir çalışma kartlarını kaydırarak keşfet" onMouseEnter={() => setCarouselPaused(true)} onMouseLeave={() => setCarouselPaused(false)} onFocusCapture={() => setCarouselPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCarouselPaused(false); }} onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => { if (touchStartX.current === null) return; const delta = event.changedTouches[0].clientX - touchStartX.current; touchStartX.current = null; if (Math.abs(delta) > 38) { setFeaturedWorkIndex((current) => (current + (delta < 0 ? 1 : -1) + carouselWorks.length) % carouselWorks.length); ignoreClick.current = true; window.setTimeout(() => { ignoreClick.current = false; }, 450); } }}>
         {([-1, 0, 1] as const).map((offset) => {
           const index = (featuredWorkIndex + offset + carouselWorks.length) % carouselWorks.length;

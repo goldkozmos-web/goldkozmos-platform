@@ -2,6 +2,11 @@
 
 .heading .eyebrow{color:#d8b675}
 
+.catalogHeading{width:min(100%,1140px);margin:0 auto 25px;padding:0 20px;box-sizing:border-box;text-align:center}
+.catalogHeading .eyebrow{margin:0 0 5px;color:#d8b675;font-weight:700;letter-spacing:.2em}
+.catalogHeading h2{margin:0;color:#f6ecdc;font:500 clamp(28px,5vw,42px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+@media(max-width:650px){.catalogHeading{margin-bottom:20px}.catalogHeading h2{font-size:clamp(29px,7vw,36px)}}
+
 /* Horizontal rail; preserve each card image, copy and booking link. */
 .rail{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:1px;scrollbar-color:#b99555 #3c2d21;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px 1px 18px}.card{flex:0 0 calc((100% - 18px)/2);scroll-snap-align:start;align-items:stretch}.image{aspect-ratio:auto;height:100%;min-height:280px}.body{padding:24px}.body h3{font-size:26px}.body>p:not(.eyebrow){margin-bottom:18px}.cta{box-sizing:border-box}
 @media(max-width:1000px) and (min-width:651px){.card{flex-basis:78%}}
