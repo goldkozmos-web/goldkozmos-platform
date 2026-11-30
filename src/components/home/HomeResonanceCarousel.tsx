@@ -137,12 +137,11 @@ export default function HomeResonanceCarousel() {
   return (
     <section className={s.section} id="birebir-calismalar" aria-labelledby="home-love-title">
       <article className={s.card}>
+        <p className={s.eyebrow}>BİREBİR ÇALIŞMA</p>
         <div className={s.art}>
-          <Image src={love.image} alt="Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları." fill sizes="(max-width: 700px) 100vw, 860px" />
-          <span className={s.artLabel}>BİREBİR · AŞK VE İLİŞKİLER</span>
+          <Image src={love.image} alt="Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları." fill sizes="(max-width: 650px) 88vw, 520px" />
         </div>
         <div className={s.content}>
-          <p className={s.eyebrow}>GOLDKOZMOS® · BİREBİR ÇALIŞMA</p>
           <h2 id="home-love-title">Aşk Rezonansı</h2>
           <p className={s.subtitle}>{goldlinkLoveStory.subtitle}</p>
           <p className={s.intro}>Aşkın içinde yaşadığın döngülere, ilişkinde taşıdığın duygulara ve yeniden kendine yaklaşma ihtiyacına birlikte alan açalım.</p>
