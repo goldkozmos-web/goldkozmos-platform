@@ -306,3 +306,17 @@
 .modal{width:min(760px,100%)}
 .modalContent{padding:clamp(22px,4vw,38px)}
 @media(max-width:650px){.catalogHeading{width:calc(100% - 40px);padding:14px 0 10px}.workDialogHeader{grid-template-columns:68px minmax(0,1fr);gap:12px;padding-right:27px}.workDialogAvatar{width:68px;height:68px}.workDialogHeader .eyebrow{font-size:8px;letter-spacing:.09em}.workDialogHeader h2{font-size:25px}.workDialogDivider{margin:14px 0 12px}.modalContent{padding:19px 15px 22px}}
+
+/* Center the section title and give the card captions and carousel markers room. */
+.catalogHeading{width:min(100% - 40px,760px);margin:0 auto 22px;padding:26px 0 14px;text-align:center}
+.catalogHeading .eyebrow{margin:0 0 7px;color:#a36631;text-align:center}
+.catalogHeading h2{margin:0;color:#38231e;text-align:center;font-size:clamp(30px,5vw,40px)}
+.artControls{transform:translateY(24px)}
+.artTitle{font-size:clamp(16px,2.8vw,19px);font-weight:700}
+@media(max-width:600px){
+  .catalogHeading{margin-bottom:24px;padding:20px 0 14px}
+  .catalogHeading h2{font-size:clamp(30px,7vw,36px)}
+  .section .art{height:calc(clamp(270px,72vw,330px) + 28px)}
+  .artControls{transform:translateY(24px);gap:10px}
+  .artTitle{right:8px;bottom:12px;left:8px;font-size:16px;line-height:1.2}
+}
