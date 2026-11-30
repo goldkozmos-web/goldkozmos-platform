@@ -314,9 +314,10 @@
 .artControls{transform:translateY(24px)}
 .artTitle{font-size:clamp(16px,2.8vw,19px);font-weight:700}
 @media(max-width:600px){
+  .section{margin-top:-30px}
   .catalogHeading{margin-bottom:24px;padding:20px 0 14px}
-  .catalogHeading h2{font-size:clamp(30px,7vw,36px)}
+  .catalogHeading h2{font-size:clamp(36px,8vw,42px)}
   .section .art{height:calc(clamp(270px,72vw,330px) + 28px)}
   .artControls{transform:translateY(24px);gap:10px}
-  .artTitle{right:8px;bottom:12px;left:8px;font-size:16px;line-height:1.2}
+  .artTitle{right:8px;bottom:12px;left:8px;font-size:clamp(18px,4.5vw,20px);line-height:1.2}
 }
