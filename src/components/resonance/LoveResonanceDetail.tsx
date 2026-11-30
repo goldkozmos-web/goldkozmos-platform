@@ -56,11 +56,8 @@ export default function LoveResonanceDetail() {
               </li>
             ))}
           </ol>
-          <p className={s.workEnd}>
-            Aşk ve ilişkilerde ihtiyaçlarını, sınırlarını ve tekrar eden döngülerini fark etmene eşlik eden, sana özel bir spiritüel çalışmadır.
-          </p>
           <h3 className={s.whyFiveDaysTitle}>Neden 5–10 gün öneriliyor?</h3>
-          <p className={s.workLead}>Ayrılık sonrası duyguları ele almak, eski ilişki alışkanlıklarını fark etmek ve yeni ilişki becerilerini günlük hayata taşımak kişiye göre zaman alabilir. Bu nedenle ihtiyacına göre en az 5, en fazla 10 güne yayılan bir çalışma önerilir. Sitedeki yoğun program 5 gün boyunca, günde 80 dakikalık birebir görüşmelerden oluşur; daha uzun bir sürece ihtiyaç olup olmadığını birlikte değerlendiririz.</p>
+          <p className={s.workLead}>İhtiyaca göre 5–10 gün önerilir. Yoğun program 5 gün, günde 80 dakikadır; devam gerekip gerekmediğine birlikte bakarız.</p>
         </section>
 
         <section className={s.sessions} aria-label="Aşk Rezonansı çalışma programı">
@@ -78,6 +75,7 @@ export default function LoveResonanceDetail() {
               <a href={intensiveShopierUrl} target="_blank" rel="noopener noreferrer" className={s.cta}>
                 Hemen satın al <span aria-hidden="true">↗</span>
               </a>
+              <p className={s.sessionDescription}>Partner, evlilik veya kalıcı ilişki garantisi verilmez. Spiritüel farkındalık çalışmasıdır; tıbbi ya da psikolojik tedavinin yerine geçmez.</p>
             </article>
           </div>
         </section>
