@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   if (slug !== "ask-rezonansi") return {};
   const seo = resonanceSeo.ask;
-  return pageMetadata(`/calismalar/rezonans/${slug}`, seo.title, seo.description, "/images/calismalar-rezonans/v2/ask-gold.webp");
+  return pageMetadata(`/calismalar/rezonans/${slug}`, seo.title, seo.description, "/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp");
 }
 
 export default async function ResonanceDetailPage({ params }: Props) {

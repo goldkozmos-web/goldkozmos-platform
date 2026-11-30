@@ -40,7 +40,7 @@ const socialLinks = [
 
 const whatsappActions = [
   { title: "Aşk ve ilişki arketipin", description: "Ücretsiz testle ilişkideki arketipini keşfet.", href: "/arketip-testi", image: "/images/home-spotlight/arketip-testi-modern.webp", featured: true },
-  { title: "Çalışmaları ve fiyatları gör", description: "Aşk Rezonansı, Tarot ve Numeroloji seçeneklerini incele.", href: "/calismalar", image: "/images/calismalar-rezonans/v2/ask-gold.webp", featured: false },
+  { title: "Çalışmaları ve fiyatları gör", description: "Aşk Rezonansı, Tarot ve Numeroloji seçeneklerini incele.", href: "/calismalar", image: "/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp", featured: false },
   { title: "Hızlıca çalışma seç", description: "Aşk Rezonansı, Tarot veya Numeroloji için WhatsApp’tan yaz.", href: "#hizli-calisma-sec", image: "/images/services/tarot-yazisiz-altin.webp", featured: false, quickSelect: true },
 ];
 

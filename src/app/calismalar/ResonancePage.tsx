@@ -9,8 +9,8 @@ const offers = [
     number: "01",
     title: "Aşk Rezonansı",
     label: "BİREBİR KOZMİK ENERJİ ÇALIŞMASI",
-    image: "/images/calismalar-rezonans/v2/ask-gold.webp",
-    alt: "Aşk Rezonansı için altın kalp ve ışıklarla hazırlanmış görsel",
+    image: "/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp",
+    alt: "Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları.",
     description:
       "Ayrılık sonrası yas, güven, özdeğer ve tekrar eden ilişki döngülerinde kendi ihtiyacına yeniden yaklaşmak için kişiye özel online çalışma.",
     details: ["Ayrılık ve ilişki döngüleri", "Özdeğer, sınırlar ve güven", "Sana göre planlanan birebir seans"],

@@ -15,8 +15,8 @@ type WorkDetail = { title: string; image: string; alt: string; eyebrow: string; 
 const workDetails: Record<WorkId, WorkDetail> = {
   ask: {
     title: "Aşk Rezonansı",
-    image: "/images/calismalar-rezonans/v2/ask-gold.webp",
-    alt: "Aşk Rezonansı için altın ışıklarla çevrili kalp görseli",
+    image: "/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp",
+    alt: "Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları.",
     eyebrow: "BİREBİR KOZMİK ENERJİ ÇALIŞMASI · AŞK VE İLİŞKİLER",
     intro: "Aşkın ve ilişkilerin içinde kendini kaybettiğin yerde, yeniden kendine dönmek için. Ayrılık acısı, güven sorunları ve tekrarlayan ilişki döngülerini; seni dinleyerek ve ihtiyacına göre belirlediğimiz kozmik enerji çalışmasıyla ele alırız.",
     sections: [
@@ -138,7 +138,7 @@ export default function HomeResonanceCarousel() {
     <section className={s.section} id="birebir-calismalar" aria-labelledby="home-love-title">
       <article className={s.card}>
         <div className={s.art}>
-          <Image src={love.image} alt="Aşk Rezonansı çalışmasını simgeleyen altın kalp ve ışık halkaları" fill sizes="(max-width: 700px) 100vw, 860px" />
+          <Image src={love.image} alt="Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları." fill sizes="(max-width: 700px) 100vw, 860px" />
           <span className={s.artLabel}>BİREBİR · AŞK VE İLİŞKİLER</span>
         </div>
         <div className={s.content}>
@@ -191,7 +191,7 @@ export default function HomeResonanceCarousel() {
           <section className={s.modal} role="dialog" aria-modal="true" aria-labelledby="love-envelope-title">
             <button type="button" className={s.modalClose} onClick={() => setEnvelopeOpen(false)} aria-label="Pencereyi kapat">×</button>
             <div className={s.modalArt}>
-              <Image src={love.image} alt="Aşk Rezonansı için altın ışıklarla çevrili kalp görseli" fill sizes="(max-width: 700px) 100vw, 920px" />
+              <Image src={love.image} alt="Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları." fill sizes="(max-width: 700px) 100vw, 920px" />
               <span>BİREBİR KOZMİK ENERJİ ÇALIŞMASI · AŞK VE İLİŞKİLER</span>
             </div>
             <div className={s.modalContent}>

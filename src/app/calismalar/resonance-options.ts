@@ -13,6 +13,6 @@ export const resonances: Resonance[] = [{
   topics: ["Ayrılık sonrası yas", "Özdeğer ve sınırlar", "Güven ve yakınlık", "İlişki döngüleri", "Sevgi alma-verme dengesi"],
   process: "Önce seni dinler, bugün neye ihtiyaç duyduğunu birlikte belirleriz. İlişkinde seni zorlayan noktaları, kendi ihtiyaçlarını ve değişmesini istediğin örüntüleri konuşuruz. Çalışmayı hazır bir kalıba göre değil, senin deneyimine göre planlar; görüşmeyi bu niyete yönelik kozmik enerji çalışmasıyla birleştiririz.",
   note: "Aşkta rehber arıyorsan, Aşk Rezonansı senin için.",
-  image: "/images/calismalar-rezonans/v2/ask-gold.webp",
+  image: "/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp",
   sessions: individual,
 }];

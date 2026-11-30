@@ -2486,7 +2486,7 @@ return (
           <nav className="homeTopicAuthorityLinks" aria-label="GoldKozmos konu rehberleri">
             {[
               ["/kozmik-enerji", "01", "Kozmik enerji", "Yaklaşımımızı ve birebir çalışmaları tanı.", "/images/basla/enerji.webp"],
-              ["/calismalar#birebir-calismalar", "02", "Aşk Rezonansı", "Aşkın her hâlinde kendine dönüş için online birebir kozmik enerji çalışması.", "/images/calismalar-rezonans/v2/ask-gold.webp"],
+              ["/calismalar#birebir-calismalar", "02", "Aşk Rezonansı", "Aşkın her hâlinde kendine dönüş için online birebir kozmik enerji çalışması.", "/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp"],
               ["/cakralar", "03", "7 çakra", "Enerji merkezlerini sade bir rehberle keşfet.", "/images/page-heroes/cakralar.webp"],
               ["/ruhsal-arinma", "04", "Ruhsal arınma", "Kendine alan açmak için bir başlangıç.", "/images/page-heroes/ruhsal-arinma.webp"],
               ["/enerji-temizligi", "05", "Enerji temizliği", "Günlük farkındalık pratiklerini incele.", "/images/page-heroes/enerji-temizligi.webp"],

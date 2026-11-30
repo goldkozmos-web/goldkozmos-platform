@@ -24,8 +24,8 @@ export default function LoveResonanceDetail() {
       <header className={s.hero}>
         <div className={s.heroImage}>
           <Image
-            src="/images/calismalar-rezonans/v2/ask-gold.webp"
-            alt="Aşk Rezonansı çalışmasını simgeleyen, ışıklı halkalar içindeki kalp metaforu"
+            src="/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp"
+            alt="Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları."
             fill
             priority
             sizes="(max-width: 700px) 100vw, 1200px"
