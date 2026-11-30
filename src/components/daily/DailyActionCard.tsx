@@ -13,8 +13,8 @@ const GOLD_CHIPS = [
 ] as const;
 
 const BROWN_CHIPS = [
-  { href: "/guides/duygu-rehberi.pdf", label: "Duygu rehberi" },
-  { href: "/arketip-testi", label: "Aşk ve ilişki arketipin" },
+  { href: "/arketip-testi", label: "Aşk Arketipi" },
+  { href: "/guides/duygu-rehberi.pdf", label: "Duygu Rehberin" },
   { href: "/profilim?open=journal", label: "Notlarım" },
   { href: "/ruya-tabirleri", label: "Rüya Tabirleri" },
   { href: "/tarot-bakimi", label: "Tarot bak" },
@@ -36,8 +36,8 @@ function ChipRow({
             key={`${tone}-${chip.label}`}
             className="dailyActionShell"
             href={chip.href}
-            download={chip.label === "Duygu rehberi" ? "GoldKozmos-Duygu-Rehberi.pdf" : undefined}
-            aria-label={chip.label === "Duygu rehberi" ? "Duygu rehberi PDF indir" : undefined}
+            download={chip.label === "Duygu Rehberin" ? "GoldKozmos-Duygu-Rehberi.pdf" : undefined}
+            aria-label={chip.label === "Duygu Rehberin" ? "Duygu rehberini PDF indir" : undefined}
           >
             <span
               className={`dailyActionCard${tone === "brown" ? " isBrown" : ""}`}
@@ -59,8 +59,8 @@ const SHORTCUT_ARTWORK: Record<string, string> = {
   GoldBook: "/images/platform/goldbook-premium.webp",
   GoldMind: "/images/platform/goldmind-premium.webp",
   GoldRitüel: "/images/home/shortcuts/goldrituel.webp",
-  "Duygu rehberi": "/images/home/shortcuts/v2/duygu-rehberi.webp",
-  "Aşk ve ilişki arketipin": "/images/home-spotlight/arketip-testi-modern.webp",
+  "Aşk Arketipi": "/images/home/shortcuts/v2/ask-arketipi.webp",
+  "Duygu Rehberin": "/images/home/shortcuts/v2/duygu-rehberin.webp",
   "Notlarım": "/images/home/shortcuts/v2/notlarim.jpeg",
   "Rüya Tabirleri": "/images/home/shortcuts/v2/ruya-tabirleri.jpeg",
   "Tarot bak": "/images/services/tarot-yazisiz-altin.webp",
