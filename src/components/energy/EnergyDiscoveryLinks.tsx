@@ -14,12 +14,12 @@ export default function EnergyDiscoveryLinks() {
     <section className="readingWorkInvitation" aria-label="Online birebir çalışma seçenekleri">
       <div className="readingWorkInvitationArt"><Image src="/images/services/birebir-enerji-bagi-premium-v2.webp" alt="" fill sizes="(max-width:600px) 90vw, 280px" /></div>
       <div className="readingWorkInvitationCopy">
-        <p className="readingWorkInvitationEyebrow">OKUMADAN KENDİ DENEYİMİNE</p>
-        <h2>{tarot ? "Kartın anlattığı tema sende neye dokunuyor?" : "Yorumun ötesinde, kendi deneyimine alan aç."}</h2>
-        <p>{tarot ? "İlişkiler, sınırlar veya özdeğer hakkında düşündüklerini birebir konuşmak istersen, 60 dakikalık tanışma seansının içeriğini inceleyebilirsin." : "İlişkilerinde tekrar eden durumları, ihtiyaçlarını ve sınırlarını konuşmak istersen, birebir görüşme seçeneklerini keşfedebilirsin."}</p>
-        <div className="readingWorkInvitationFacts"><span>60 dakika · Tanışma seansı</span><span>Online birebir</span><span>1.800 TL</span></div>
-        <p className="readingWorkInvitationNote">Önce sen anlatırsın; ardından ele aldığımız konuya yönelik kozmik enerji çalışması yaparız.</p>
-        <div className="readingWorkInvitationActions"><Link href="/calismalar/detay/tek-birebir-seans">Birebir seansın içeriğini gör <span aria-hidden="true">↗</span></Link><Link href="/calismalar/enerji-calismalari">30 dakikalık enerji çalışmalarını keşfet →</Link></div>
+        <p className="readingWorkInvitationEyebrow">{tarot ? "OKUMADAN KENDİ DENEYİMİNE" : "BURÇ UYUMUNDAN İLİŞKİ HİKÂYENE"}</p>
+        <h2>{tarot ? "Kartın anlattığı tema sende neye dokunuyor?" : "İlişkinde tekrar edenleri fark et."}</h2>
+        <p>{tarot ? "İlişkiler, sınırlar veya özdeğer hakkında düşündüklerini birebir konuşmak istersen, 60 dakikalık tanışma seansının içeriğini inceleyebilirsin." : "Ayrılık yası, aklından çıkaramadığın kişiler ya da ilişkide değer görmeme ve duyulmama gibi konuları kendi hikâyene göre ele al."}</p>
+        {tarot ? <div className="readingWorkInvitationFacts"><span>60 dakika · Tanışma seansı</span><span>Online birebir</span><span>1.800 TL</span></div> : <div className="readingWorkInvitationFacts"><span>Online · Birebir</span></div>}
+        {tarot ? <p className="readingWorkInvitationNote">Önce sen anlatırsın; ardından ele aldığımız konuya yönelik kozmik enerji çalışması yaparız.</p> : null}
+        <div className="readingWorkInvitationActions">{tarot ? <><Link href="/calismalar/detay/tek-birebir-seans">Birebir seansın içeriğini gör <span aria-hidden="true">↗</span></Link><Link href="/calismalar/enerji-calismalari">30 dakikalık enerji çalışmalarını keşfet →</Link></> : <><Link href="/calismalar/rezonans/ask-rezonansi">Aşk Rezonansı’nı incele <span aria-hidden="true">↗</span></Link><Link href="/calismalar">Tüm çalışmaları gör →</Link></>}</div>
       </div>
     </section>
     <EnergyDiscoveryPopup key={pathname} />
