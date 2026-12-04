@@ -7,6 +7,7 @@ import FooterSection from "../components/FooterSection";
 import HomeNavbar from "../components/HomeNavbar";
 import DailyActionCard from "../components/daily/DailyActionCard";
 import DailyMessageExperience from "../components/daily/DailyMessageExperience";
+import HomeNewContentPopup from "../components/home/HomeNewContentPopup";
 import HomeResonanceCarousel from "../components/home/HomeResonanceCarousel";
 import HomeGoldBookPreview from "../components/HomeGoldBookPreview";
 import "../styles/home-hero-actions.css";
@@ -2328,6 +2329,7 @@ return (
       {/* NAVBAR */}
 
       <HomeNavbar />
+      <HomeNewContentPopup />
 
       {/* HERO */}
 
