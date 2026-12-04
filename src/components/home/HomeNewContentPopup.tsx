@@ -36,7 +36,7 @@ const recentContent = [
   },
 ] as const;
 
-const seenSignatureKey = "goldkozmos-home-new-content-seen";
+const seenSignatureKey = "goldkozmos-home-new-content-seen-v2";
 
 export default function HomeNewContentPopup() {
   const dialog = useRef<HTMLDialogElement>(null);
