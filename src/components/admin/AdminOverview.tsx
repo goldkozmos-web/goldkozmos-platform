@@ -20,16 +20,34 @@ export default function AdminOverview({
   const liveNow = (live?.visitors ?? []).filter((visitor) => visitor.live);
   const primary = rows.slice(0, 4);
   const rest = rows.slice(4);
+  const quickLinks = [
+    { label: "Üyeler", href: "/admin/kullanicilar", id: "members", hint: "Üye listesini aç" },
+    { label: "Mesajlar", href: "/admin/mesajlar", id: "whatsapp", hint: "Gelen mesajlara bak" },
+    { label: "Randevular", href: "/admin/randevular", id: "appointments", hint: "Randevuları yönet" },
+    { label: "Satışlar", href: "/admin/satin-almalar", id: "purchases", hint: "Shopier geçişlerini gör" },
+  ] as const;
 
   return (
     <div className="adminStack">
       <section className="adminPanel" aria-label="Bugünün özeti">
         <header className="adminPanelHead">
           <div>
-            <h2>Bugünün özeti</h2>
-            <p className="adminSectionLabel">Son hareketler</p>
+            <h2>Yönetim özeti</h2>
+            <p className="adminSectionLabel">Günlük hareketler ve hızlı işlemler</p>
           </div>
         </header>
+        <nav className="adminQuickLinks" aria-label="Yönetim hızlı erişim">
+          {quickLinks.map((item) => {
+            const count = rows.find((metric) => metric.id === item.id)?.value ?? 0;
+            return (
+              <a href={item.href} key={item.id}>
+                <span><strong>{item.label}</strong><small>{item.hint}</small></span>
+                <b>{formatAdminCount(count)}</b>
+                <i aria-hidden="true">↗</i>
+              </a>
+            );
+          })}
+        </nav>
         <div className="adminOverview">
           {primary.map((metric) => {
             const liveOn = metric.id === "live" && metric.value > 0;
@@ -96,8 +114,8 @@ export default function AdminOverview({
         </header>
         {liveNow.length === 0 ? (
           <div className="adminQuiet">
-            <strong>Kimse yok</strong>
-            <span>Yönetim sayfası sayılmaz. Biri sitedeyken burada görünür.</span>
+            <strong>Şu anda aktif ziyaretçi yok</strong>
+            <span>Üye veya ziyaretçi siteyi kullandığında burada görünür.</span>
           </div>
         ) : (
           <div className="adminPresence">
