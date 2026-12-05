@@ -1,11 +1,8 @@
 "use client";
 import AdminVisitorDuration from "./AdminVisitorDuration";
 
-import { usePathname } from "next/navigation";
-
-import { adminMetricHint, formatAdminCount } from "../../lib/admin/access";
+import { formatAdminCount } from "../../lib/admin/access";
 import type { AdminOverviewMetric } from "../../lib/admin/load";
-import { AdminMetricIcon } from "./AdminIcons";
 import { useAdminLive } from "./AdminLiveProvider";
 import AdminVisitChart from "./AdminVisitChart";
 
@@ -15,11 +12,8 @@ export default function AdminOverview({
   metrics: AdminOverviewMetric[];
 }) {
   const { live } = useAdminLive();
-  const pathname = usePathname();
   const rows = live?.metrics ?? metrics;
   const liveNow = (live?.visitors ?? []).filter((visitor) => visitor.live);
-  const primary = rows.slice(0, 4);
-  const rest = rows.slice(4);
   const quickLinks = [
     { label: "Üyeler", href: "/admin/kullanicilar", id: "members", hint: "Üye listesini aç" },
     { label: "Mesajlar", href: "/admin/mesajlar", id: "whatsapp", hint: "Gelen mesajlara bak" },
@@ -48,59 +42,7 @@ export default function AdminOverview({
             );
           })}
         </nav>
-        <div className="adminOverview">
-          {primary.map((metric) => {
-            const liveOn = metric.id === "live" && metric.value > 0;
-            const emptyLook = !metric.hasSource || metric.value <= 0;
-            const selected =
-              pathname === metric.href ||
-              (metric.href !== "/admin" && pathname.startsWith(`${metric.href}/`));
-
-            return (
-              <a
-                key={metric.id}
-                href={metric.href}
-                className={`adminMetric adminCard${emptyLook ? " isEmpty" : ""}${liveOn ? " isLive" : ""}${selected ? " isOn" : ""}`}
-              >
-                <span className="adminMetricIcon">
-                  <AdminMetricIcon id={metric.id} />
-                </span>
-                <strong>
-                  {liveOn ? <i className="adminLiveDot" aria-hidden="true" /> : null}
-                  {formatAdminCount(metric.value)}
-                </strong>
-                <p>{metric.title}</p>
-                <span className="adminCardHint">
-                  {adminMetricHint(metric.id, metric.value, metric.empty)}
-                </span>
-              </a>
-            );
-          })}
-        </div>
       </section>
-
-      {rest.length ? (
-        <div className="adminPair">
-          {rest.map((metric) => {
-            const emptyLook = !metric.hasSource || metric.value <= 0;
-            return (
-              <a
-                key={metric.id}
-                href={metric.href}
-                className={`adminMetric adminCard isPair${emptyLook ? " isEmpty" : ""}`}
-              >
-                <span className="adminMetricIcon">
-                  <AdminMetricIcon id={metric.id} />
-                </span>
-                <div>
-                  <strong>{formatAdminCount(metric.value)}</strong>
-                  <p>{metric.title}</p>
-                </div>
-              </a>
-            );
-          })}
-        </div>
-      ) : null}
 
       <section className="adminPanel">
         <header className="adminPanelHead">
