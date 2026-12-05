@@ -252,12 +252,12 @@
 .artCardVisual{position:relative;display:block;flex:0 0 56%;width:100%;min-height:0;overflow:hidden;background:#241a12}
 .artCardVisual img{object-fit:cover;object-position:center 48%;transition:transform .7s ease}
 .artCardVisual::after{position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,#160e0bd9);content:""}
-.artCardInfo{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:space-between;gap:5px;padding:10px 12px;background:#fffaf2;color:#674f3b;text-align:left;font:10px/1.4 Arial,sans-serif}
+.artCardInfo{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:space-between;gap:6px;padding:11px 13px;background:#fffaf2;color:#674f3b;text-align:left;font:12px/1.45 Arial,sans-serif}
 .artCardInfo>span:first-child{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4}
 .artCardInfo>span:last-child{display:flex;align-items:center;justify-content:space-between;gap:5px}
-.artCardMeta{color:#9a6d31;font:700 8px/1.35 Arial,sans-serif;letter-spacing:.035em}
-.artCardInfo strong{color:#8b5c1d;font:700 12px/1.2 Arial,sans-serif;white-space:nowrap}
-.artCardInfo b{display:flex;align-items:center;gap:4px;border:1px solid #dfc99f;border-radius:999px;padding:5px 7px;color:#533b26;font:700 9px/1.2 Arial,sans-serif;white-space:nowrap}
+.artCardMeta{color:#9a6d31;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.035em}
+.artCardInfo strong{color:#8b5c1d;font:700 14px/1.2 Arial,sans-serif;white-space:nowrap}
+.artCardInfo b{display:flex;align-items:center;gap:4px;border:1px solid #dfc99f;border-radius:999px;padding:6px 8px;color:#533b26;font:700 10px/1.2 Arial,sans-serif;white-space:nowrap}
 .artCardInfo i{font:15px/1 Georgia,serif}
 .artCardLeft{left:2%;z-index:1;transform:scale(.88);transform-origin:center}
 .artCardRight{right:2%;z-index:1;transform:scale(.88);transform-origin:center}
@@ -268,7 +268,7 @@
 .artControl,.artControlActive{width:7px;height:7px;padding:0;border:1px solid #e8cb8b;border-radius:999px;background:#39261d;cursor:pointer;transition:width .25s ease,background .25s ease}
 .artControlActive{width:21px;background:#dfbd72}
 @media(hover:hover){.artCard:hover img{transform:scale(1.045)}}
-@media(max-width:600px){.section .art{height:clamp(360px,92vw,430px)}.artCard{top:8%;width:45%;height:84%;border-radius:17px}.artCardLeft{left:1%;transform:scale(.9)}.artCardRight{right:1%;transform:scale(.9)}.artCardCenter{top:3%;left:19%;width:62%;height:92%}.artTitle{right:7px;bottom:11px;left:7px;font-size:12px}.artCardInfo{gap:4px;padding:9px 10px;font-size:10px}.artCardInfo strong{font-size:11px}.artCardInfo b{padding:4px 6px;font-size:8px}}
+@media(max-width:600px){.section .art{height:clamp(360px,92vw,430px)}.artCard{top:8%;width:45%;height:84%;border-radius:17px}.artCardLeft{left:1%;transform:scale(.9)}.artCardRight{right:1%;transform:scale(.9)}.artCardCenter{top:3%;left:19%;width:62%;height:92%}.artTitle{right:7px;bottom:11px;left:7px;font-size:14px}.artCardInfo{gap:5px;padding:10px 11px;font-size:11px;line-height:1.4}.artCardMeta{font-size:9px}.artCardInfo strong{font-size:13px}.artCardInfo b{padding:5px 7px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.artCard,.artCard img,.artControl,.artControlActive{transition:none}}
 
 /* Keep the WhatsApp action within the letter and give it its familiar green. */
