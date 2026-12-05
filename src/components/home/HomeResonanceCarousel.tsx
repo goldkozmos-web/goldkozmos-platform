@@ -177,7 +177,6 @@ export default function HomeResonanceCarousel() {
                   <header>
                     <p className={s.eyebrow}>BİREBİR SEÇENEKLER</p>
                     <h3 id="home-work-prices-title">Ücret ve randevu</h3>
-                    <p>İhtiyacına uygun seçeneği belirle; WhatsApp mesajın seçtiğin çalışmayla hazır açılsın.</p>
                   </header>
                   <div className={s.priceOptions}>
                     {detail.prices.map((price) => (
