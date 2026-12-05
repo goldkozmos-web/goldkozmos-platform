@@ -60,6 +60,6 @@ export async function POST(request: Request) {
     supabase,
   );
 
-  if (!isMemberProfileComplete(user)) after(() => sendAdminPush({ title: "Yeni üye", body: "Yeni bir üye kayıt formunu tamamladı.", url: "/admin/kullanicilar" }).then(() => undefined));
+  if (!isSiteAdminEmail(user.email) && !isMemberProfileComplete(user)) after(() => sendAdminPush({ title: "Yeni üye", body: "Yeni bir üye kayıt formunu tamamladı.", url: "/admin/kullanicilar" }).then(() => undefined));
   return NextResponse.json({ ok: true });
 }

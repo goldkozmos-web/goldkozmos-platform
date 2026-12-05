@@ -2,6 +2,7 @@ import type { SupabaseClient, User } from "@supabase/supabase-js";
 
 import { createSupabaseAnonClient } from "../supabase/anon";
 import { profilimUserFromAuth } from "../profilim/userFromAuth";
+import { isSiteAdminEmail } from "./access";
 import { memberVisitorKey } from "./member-keys";
 
 export {
@@ -45,7 +46,7 @@ export async function recordMemberJoin(
   },
   sessionClient?: SupabaseClient | null,
 ) {
-  if (!user) return;
+  if (!user || isSiteAdminEmail(user.email)) return;
   const key = memberVisitorKey(user.id);
   if (!key) return;
 
