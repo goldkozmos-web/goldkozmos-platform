@@ -28,7 +28,7 @@ const workDetails: Record<WorkId, WorkDetail> = {
     prices: [
       { name: "5 Günlük Yoğun Çalışma", price: "9.900 TL", note: "5 gün × 80 dakika · toplam 400 dakika", message: "Aşk Rezonansı 5 Günlük Yoğun Çalışma, 5 gün x 80 dakika, 9.900 TL", href: "https://www.shopier.com/goldkozmos/51495859" },
     ],
-    note: "Tek görüşme, uzun süredir tekrar eden her konuyu ele almak için yeterli olmayabilir. Beş gün boyunca her günün deneyimini değerlendirir, odağı ihtiyacına göre birlikte belirleriz.",
+    note: "Çalışma süreci 5 ile 12 gün arasında değişebilir. Bu süre kişiden kişiye farklılık gösterir; her görüşmede odağı ihtiyacına göre birlikte belirleriz.",
   },
   tarot: {
     title: "Aşk Tarotu",
