@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
@@ -21,6 +21,8 @@ function initialFrom(name: string) {
   return (name.trim().charAt(0) || "G").toUpperCase();
 }
 
+const PRIMARY_ADMIN_HREFS = ["/admin", "/admin/aktivite", "/admin/kullanicilar", "/admin/sohbet"];
+
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
 };
@@ -35,6 +37,11 @@ function AdminChrome({
   const pathname = usePathname();
   const { toast, notifyReady, notifyBusy, notifyMessage, testNotify, toggleNotify, loading, error, refresh } = useAdminLive();
   const [install, setInstall] = useState<BeforeInstallPromptEvent | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const moreCloseRef = useRef<HTMLButtonElement>(null);
+  const moreMenuRef = useRef<HTMLElement>(null);
+  const moreActive = ADMIN_NAV.some((item) => !PRIMARY_ADMIN_HREFS.includes(item.href) && pathname.startsWith(item.href));
 
   useEffect(() => {
     function onPrompt(event: Event) {
@@ -44,6 +51,34 @@ function AdminChrome({
     window.addEventListener("beforeinstallprompt", onPrompt);
     return () => window.removeEventListener("beforeinstallprompt", onPrompt);
   }, []);
+
+  useEffect(() => {
+    if (!moreOpen) return;
+    moreCloseRef.current?.focus();
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMoreOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = moreMenuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)');
+      if (!items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      moreButtonRef.current?.focus();
+    };
+  }, [moreOpen]);
 
   return (
     <div className="adminShell">
@@ -109,11 +144,26 @@ function AdminChrome({
         {!loading && !error ? children : null}
       </div>
 
+      {moreOpen ? (
+        <div className="adminMoreBackdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setMoreOpen(false); }}>
+          <section ref={moreMenuRef} className="adminMoreMenu" role="dialog" aria-modal="true" aria-label="Diğer yönetim bölümleri">
+            <header><strong>Diğer bölümler</strong><button ref={moreCloseRef} type="button" onClick={() => setMoreOpen(false)} aria-label="Menüyü kapat">×</button></header>
+            <nav aria-label="Diğer yönetim sayfaları">
+              {ADMIN_NAV.filter((item) => !PRIMARY_ADMIN_HREFS.includes(item.href)).map((item) => (
+                <Link key={item.href} href={item.href} onClick={() => setMoreOpen(false)} className={pathname.startsWith(item.href) ? "isOn" : undefined}>
+                  <AdminNavIcon href={item.href} /><span>{item.label}</span><b aria-hidden="true">↗</b>
+                </Link>
+              ))}
+            </nav>
+          </section>
+        </div>
+      ) : null}
+
       <nav className="adminNav" aria-label="Yönetim">
-        {ADMIN_NAV.map((item) => {
+        {ADMIN_NAV.filter((item) => PRIMARY_ADMIN_HREFS.includes(item.href)).map((item) => {
           const active =
             item.href === "/admin"
-              ? pathname === "/admin"
+              ? pathname === "/admin" || pathname === "/profilim"
               : pathname.startsWith(item.href);
 
           return (
@@ -129,6 +179,10 @@ function AdminChrome({
             </a>
           );
         })}
+        <button ref={moreButtonRef} type="button" className={`adminNavMore${moreActive || moreOpen ? " isOn" : ""}`} aria-expanded={moreOpen} aria-haspopup="dialog" onClick={() => setMoreOpen((open) => !open)}>
+          <span className="adminNavIcon adminNavMoreDots" aria-hidden="true">•••</span>
+          Diğer
+        </button>
       </nav>
     </div>
   );
