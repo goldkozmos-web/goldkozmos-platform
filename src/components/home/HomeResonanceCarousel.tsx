@@ -88,11 +88,11 @@ const workDetails: Record<WorkId, WorkDetail> = {
 };
 
 const carouselWorks: WorkId[] = ["ask", "tarot", "numeroloji", "sarkac"];
-const homeWorkChoices: Record<WorkId, { meta: string; description: string; price: string }> = {
-  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası yas, özdeğer ve güven konularını; ilişkide tekrar eden bağlanma ve uzaklaşma döngülerini ihtiyacına göre ele alırız.", price: "9.900 TL" },
-  tarot: { meta: "KİŞİYE ÖZEL YORUM · ONLINE SESLİ / GÖRÜNTÜLÜ", description: "İlişki dinamiği, duygular, ayrılık veya yeni bir ilişki hakkındaki sorularını tarot sembolleriyle birlikte yorumlarız.", price: "250 TL’den başlayan" },
-  numeroloji: { meta: "İSİM VE DOĞUM TARİHİ · DİJİTAL ANALİZ", description: "İsim ve doğum tarihinden hazırlanan aşk haritanda ilişki ihtiyaçlarını, iletişim biçimini ve tekrar eden temaları keşfet.", price: "700 TL" },
-  sarkac: { meta: "ONLINE BİREBİR · 30 DAKİKA", description: "Gül kuvars sarkaç eşliğinde aşk alanındaki niyet ve ihtiyaçlarına odaklan; ilişki enerjini ve kalp çakranı ele al.", price: "1.000 TL" },
+const homeWorkChoices: Record<WorkId, { meta: string; description: string; price: string; format: string }> = {
+  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası yas ve aklından çıkmayan bağlardan mevcut ilişkide değer görmeme, duyulmama ve güven ihtiyacına kadar; tekrar eden yakınlaşma ve uzaklaşma döngülerini hikâyene göre ele alırız.", price: "9.900 TL", format: "5 gün · WhatsApp üzerinden görüntülü" },
+  tarot: { meta: "KİŞİYE ÖZEL YORUM · ONLINE SESLİ / GÖRÜNTÜLÜ", description: "İlişkinin bugünkü dinamiğini, karşılıklı duyguları ve iletişimi merak ediyorsan sorularını birlikte açarız. Ayrılık, yeniden yakınlaşma veya yeni bir ilişkiye dair konular tarot sembolleri üzerinden yorumlanır.", price: "250 TL’den başlayan", format: "Online · sesli veya görüntülü" },
+  numeroloji: { meta: "İSİM VE DOĞUM TARİHİ · DİJİTAL ANALİZ", description: "İsim ve doğum tarihinden hazırlanan aşk haritasında ilişki ihtiyaçlarını, iletişim biçimini ve yakınlık beklentilerini keşfet. Tekrar eden ilişki temalarını ve partnerinle sayısal uyum başlıklarını incele.", price: "700 TL", format: "Kişiye özel dijital analiz" },
+  sarkac: { meta: "ONLINE BİREBİR · 30 DAKİKA", description: "Gül kuvars sarkaç eşliğinde aşk alanındaki niyetlerini, beklentilerini ve tereddütlerini ele alırız. İlişki enerjine odaklanıp kalp alanında denge ve farkındalık üzerine çalışırız.", price: "1.000 TL", format: "Online birebir · 30 dakika" },
 };
 
 function bookingHref(message: string) {
@@ -144,7 +144,7 @@ export default function HomeResonanceCarousel() {
           const position = offset === 0 ? s.artCardCenter : offset < 0 ? s.artCardLeft : s.artCardRight;
           return <button key={id} type="button" className={`${s.artCard} ${position}`} onClick={() => { if (!ignoreClick.current) setActiveWork(id); }} aria-label={`${work.title}, ${homeWorkChoices[id].price}; detaylı incele`}>
             <span className={s.artCardVisual}><Image src={work.image} alt={work.alt} fill sizes="(max-width: 650px) 48vw, 300px" /><span className={s.artTitle}>{work.title}</span></span>
-            <span className={s.artCardInfo}><span>{homeWorkChoices[id].description}</span><span><strong>{homeWorkChoices[id].price}</strong><b>Detaylı incele <i aria-hidden="true">↗</i></b></span></span>
+            <span className={s.artCardInfo}><span>{homeWorkChoices[id].description}</span><small className={s.artCardMeta}>{homeWorkChoices[id].format}</small><span><strong>{homeWorkChoices[id].price}</strong><b>Detaylı incele <i aria-hidden="true">↗</i></b></span></span>
           </button>;
         })}
         <div className={s.artControls} role="group" aria-label="Birebir çalışma kartı seç">

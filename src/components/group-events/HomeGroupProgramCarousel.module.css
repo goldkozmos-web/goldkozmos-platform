@@ -7,6 +7,7 @@
 .cardInfo{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:space-between;gap:5px;padding:10px 12px;background:#fffaf2;color:#674f3b;font:10px/1.4 Arial,sans-serif}
 .cardInfo>span:first-child{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4}
 .cardInfo>span:last-child{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.cardMeta{color:#9a6d31;font:700 8px/1.35 Arial,sans-serif;letter-spacing:.035em}
 .cardInfo strong{color:#8b5c1d;font:700 12px/1.2 Arial,sans-serif;white-space:nowrap}
 .cardInfo b{display:flex;align-items:center;gap:4px;border:1px solid #dfc99f;border-radius:999px;padding:5px 7px;color:#533b26;font:700 9px/1.2 Arial,sans-serif;white-space:nowrap}
 .cardInfo i{font:15px/1 Georgia,serif}
