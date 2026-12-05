@@ -72,7 +72,7 @@ export function allWorkCards(): WorkCard[] {
     },
   ];
 
-  birebir.push({ group: "birebir", slug: "5-gunluk-yogun-calisma", title: "5 Günlük Yoğun Çalışma", text: "Aynı konu üzerinde beş gün art arda, her gün birebir çalışarak ilerle. 10.000 TL yerine indirimli fiyat 7.000 TL.", image: "/images/services/bes-gun-kristal-premium-v2.webp", href: "/calismalar/detay/5-gunluk-yogun-calisma", eyebrow: "03 · ART ARDA 5 GÜN", price: "7.000 TL", duration: "5 gün · Günde 80 dk", cta: "Detayları Gör" });
+  birebir.push({ group: "birebir", slug: "5-gunluk-yogun-calisma", title: "5 Günlük Yoğun Çalışma", text: "Aynı konu üzerinde beş gün art arda, her gün birebir çalışarak ilerle. Beş gün boyunca her gün 80 dakikalık çalışma.", image: "/images/services/bes-gun-kristal-premium-v2.webp", href: "/calismalar/detay/5-gunluk-yogun-calisma", eyebrow: "03 · ART ARDA 5 GÜN", price: "9.900 TL", duration: "5 gün · Günde 80 dk", cta: "Detayları Gör" });
   const enerji: WorkCard[] = energyWorks.map((work, index) => ({
     group: "enerji" as const,
     slug: work.slug,

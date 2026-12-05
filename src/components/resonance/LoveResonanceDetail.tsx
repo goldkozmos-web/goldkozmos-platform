@@ -65,7 +65,7 @@ export default function LoveResonanceDetail() {
             <article className={`${s.session} ${s.intensiveSession}`}>
               <div className={s.sessionTopline}>
                 <p className={s.sessionLabel}><span className={s.sessionLabelMark} aria-hidden="true">✦</span> 5 GÜN · AŞK VE İLİŞKİ ODAĞINDA</p>
-                <div className={s.priceTag}><s>10.000 TL</s><small>İNDİRİMLİ FİYAT</small><strong>7.000 <span>TL</span></strong></div>
+                <div className={s.priceTag}><strong>9.900 <span>TL</span></strong></div>
               </div>
               <h3>5 Günlük Yoğun Çalışma</h3>
               <dl className={s.facts}>

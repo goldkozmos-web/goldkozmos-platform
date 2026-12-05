@@ -1,7 +1,7 @@
 export type AppointmentProduct = { id: string; title: string; amountKurus: number };
 
 const knownProducts: Record<string, AppointmentProduct> = {
-  "51495859": { id: "51495859", title: "Aşk Rezonansı · 5 Günlük Yoğun Çalışma", amountKurus: 700_000 },
+  "51495859": { id: "51495859", title: "Aşk Rezonansı · 5 Günlük Yoğun Çalışma", amountKurus: 990_000 },
   "53443323": { id: "53443323", title: "Ayrılık Şifası · Grup Çalışması", amountKurus: 30_000 },
 };
 

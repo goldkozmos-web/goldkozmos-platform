@@ -26,7 +26,7 @@ const workDetails: Record<WorkId, WorkDetail> = {
       ] },
     ],
     prices: [
-      { name: "5 Günlük Yoğun Çalışma", price: "7.000 TL", regularPrice: "10.000 TL", note: "5 gün × 80 dakika · toplam 400 dakika · indirimli fiyat", message: "Aşk Rezonansı 5 Günlük Yoğun Çalışma, 5 gün x 80 dakika, indirimli fiyat 7.000 TL", href: "https://www.shopier.com/goldkozmos/51495859" },
+      { name: "5 Günlük Yoğun Çalışma", price: "9.900 TL", note: "5 gün × 80 dakika · toplam 400 dakika", message: "Aşk Rezonansı 5 Günlük Yoğun Çalışma, 5 gün x 80 dakika, 9.900 TL", href: "https://www.shopier.com/goldkozmos/51495859" },
     ],
     note: "Tek görüşme, uzun süredir tekrar eden her konuyu ele almak için yeterli olmayabilir. Beş gün boyunca her günün deneyimini değerlendirir, odağı ihtiyacına göre birlikte belirleriz.",
   },
@@ -89,7 +89,7 @@ const workDetails: Record<WorkId, WorkDetail> = {
 
 const carouselWorks: WorkId[] = ["ask", "tarot", "numeroloji", "sarkac"];
 const homeWorkChoices: Record<WorkId, { meta: string; description: string; price: string }> = {
-  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası duygular, güven, özdeğer ve tekrar eden ilişki döngülerine ihtiyacına göre birlikte bakıyoruz.", price: "7.000 TL" },
+  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası duygular, güven, özdeğer ve tekrar eden ilişki döngülerine ihtiyacına göre birlikte bakıyoruz.", price: "9.900 TL" },
   tarot: { meta: "KİŞİYE ÖZEL YORUM · ONLINE SESLİ / GÖRÜNTÜLÜ", description: "Aşk hayatındaki sorularını tarot sembolleriyle kişisel bir yorumda ele alıyoruz.", price: "250 TL’den başlayan" },
   numeroloji: { meta: "İSİM VE DOĞUM TARİHİ · DİJİTAL ANALİZ", description: "Aşk ve ilişki sayı haritanda öne çıkan ihtiyaçları ve tekrar eden temaları keşfet.", price: "700 TL" },
   sarkac: { meta: "ONLINE BİREBİR · 30 DAKİKA", description: "Gül kuvars sarkaç eşliğinde aşk alanındaki niyet ve ihtiyaçlarına odaklan.", price: "1.000 TL" },

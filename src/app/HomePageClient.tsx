@@ -60,7 +60,7 @@ const faqs = [
   {
     question: "5 Günlük Yoğun Çalışma neleri kapsıyor?",
     answer:
-      "Aşk Rezonansı beş gün üst üste, her gün 80 dakikalık online birebir çalışma olarak ilerler. Toplam süre 400 dakikadır. Günlük 2.000 TL üzerinden 10.000 TL olan programın indirimli fiyatı 7.000 TL’dir. Her günün odağını birlikte belirleriz.",
+      "Aşk Rezonansı beş gün üst üste, her gün 80 dakikalık online birebir çalışma olarak ilerler. Toplam süre 400 dakikadır ve ücret 9.900 TL’dir. Her günün odağını birlikte belirleriz.",
   },
   {
     question: "Aşk Rezonansı neden 5 günlük?",
