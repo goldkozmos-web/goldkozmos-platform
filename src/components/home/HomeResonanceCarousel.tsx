@@ -88,11 +88,11 @@ const workDetails: Record<WorkId, WorkDetail> = {
 };
 
 const carouselWorks: WorkId[] = ["ask", "tarot", "numeroloji", "sarkac"];
-const homeWorkChoices: Record<WorkId, { meta: string; description: string }> = {
-  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası duygular, güven, özdeğer ve tekrar eden ilişki döngülerine ihtiyacına göre birlikte bakıyoruz." },
-  tarot: { meta: "KİŞİYE ÖZEL YORUM · ONLINE SESLİ / GÖRÜNTÜLÜ", description: "Aşk hayatındaki sorularını tarot sembolleriyle kişisel bir yorumda ele alıyoruz." },
-  numeroloji: { meta: "İSİM VE DOĞUM TARİHİ · DİJİTAL ANALİZ", description: "Aşk ve ilişki sayı haritanda öne çıkan ihtiyaçları ve tekrar eden temaları keşfet." },
-  sarkac: { meta: "ONLINE BİREBİR · 30 DAKİKA", description: "Gül kuvars sarkaç eşliğinde aşk alanındaki niyet ve ihtiyaçlarına odaklan." },
+const homeWorkChoices: Record<WorkId, { meta: string; description: string; price: string }> = {
+  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası duygular, güven, özdeğer ve tekrar eden ilişki döngülerine ihtiyacına göre birlikte bakıyoruz.", price: "7.000 TL" },
+  tarot: { meta: "KİŞİYE ÖZEL YORUM · ONLINE SESLİ / GÖRÜNTÜLÜ", description: "Aşk hayatındaki sorularını tarot sembolleriyle kişisel bir yorumda ele alıyoruz.", price: "250 TL’den başlayan" },
+  numeroloji: { meta: "İSİM VE DOĞUM TARİHİ · DİJİTAL ANALİZ", description: "Aşk ve ilişki sayı haritanda öne çıkan ihtiyaçları ve tekrar eden temaları keşfet.", price: "700 TL" },
+  sarkac: { meta: "ONLINE BİREBİR · 30 DAKİKA", description: "Gül kuvars sarkaç eşliğinde aşk alanındaki niyet ve ihtiyaçlarına odaklan.", price: "1.000 TL" },
 };
 
 function bookingHref(message: string) {
@@ -142,9 +142,9 @@ export default function HomeResonanceCarousel() {
           const id = carouselWorks[index];
           const work = workDetails[id];
           const position = offset === 0 ? s.artCardCenter : offset < 0 ? s.artCardLeft : s.artCardRight;
-          return <button key={id} type="button" className={`${s.artCard} ${position}`} onClick={() => { if (!ignoreClick.current) setActiveWork(id); }} aria-label={`${work.title} çalışma bilgilerini aç`}>
-            <Image src={work.image} alt={work.alt} fill sizes="(max-width: 650px) 48vw, 300px" />
-            <span className={s.artTitle}>{work.title}</span>
+          return <button key={id} type="button" className={`${s.artCard} ${position}`} onClick={() => { if (!ignoreClick.current) setActiveWork(id); }} aria-label={`${work.title}, ${homeWorkChoices[id].price}; detaylı incele`}>
+            <span className={s.artCardVisual}><Image src={work.image} alt={work.alt} fill sizes="(max-width: 650px) 48vw, 300px" /><span className={s.artTitle}>{work.title}</span></span>
+            <span className={s.artCardInfo}><span>{homeWorkChoices[id].description}</span><span><strong>{homeWorkChoices[id].price}</strong><b>Detaylı incele <i aria-hidden="true">↗</i></b></span></span>
           </button>;
         })}
         <div className={s.artControls} role="group" aria-label="Birebir çalışma kartı seç">

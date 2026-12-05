@@ -246,11 +246,18 @@
 }
 
 /* Compact three-card fan carousel for the homepage one-to-one work section. */
-.section .art{height:clamp(280px,67vw,350px);min-height:0;aspect-ratio:auto;overflow:visible;background:transparent}
+.section .art{height:clamp(350px,76vw,430px);min-height:0;aspect-ratio:auto;overflow:visible;background:transparent}
 .section .art::after{display:none}
-.artCard{position:absolute;top:10%;display:block;width:43%;height:77%;padding:0;overflow:hidden;border:1px solid #d5b777;border-radius:20px;background:#241a12;box-shadow:0 12px 32px #20140f3d;cursor:pointer;transition:left .7s cubic-bezier(.2,.75,.2,1),right .7s cubic-bezier(.2,.75,.2,1),top .7s cubic-bezier(.2,.75,.2,1),width .7s cubic-bezier(.2,.75,.2,1),height .7s cubic-bezier(.2,.75,.2,1),transform .7s cubic-bezier(.2,.75,.2,1),opacity .7s ease,box-shadow .7s ease}
-.artCard img{object-fit:cover;object-position:center 48%;transition:transform .7s ease}
-.artCard::after{position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,#160e0bd9);content:""}
+.artCard{position:absolute;top:7%;display:flex;flex-direction:column;width:43%;height:85%;padding:0;overflow:hidden;border:1px solid #d5b777;border-radius:20px;background:#fffaf2;color:#493427;box-shadow:0 12px 32px #20140f3d;cursor:pointer;transition:left .7s cubic-bezier(.2,.75,.2,1),right .7s cubic-bezier(.2,.75,.2,1),top .7s cubic-bezier(.2,.75,.2,1),width .7s cubic-bezier(.2,.75,.2,1),height .7s cubic-bezier(.2,.75,.2,1),transform .7s cubic-bezier(.2,.75,.2,1),opacity .7s ease,box-shadow .7s ease}
+.artCardVisual{position:relative;display:block;flex:0 0 56%;width:100%;min-height:0;overflow:hidden;background:#241a12}
+.artCardVisual img{object-fit:cover;object-position:center 48%;transition:transform .7s ease}
+.artCardVisual::after{position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,#160e0bd9);content:""}
+.artCardInfo{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:space-between;gap:5px;padding:10px 12px;background:#fffaf2;color:#674f3b;text-align:left;font:10px/1.4 Arial,sans-serif}
+.artCardInfo>span:first-child{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.artCardInfo>span:last-child{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.artCardInfo strong{color:#8b5c1d;font:700 12px/1.2 Arial,sans-serif;white-space:nowrap}
+.artCardInfo b{display:flex;align-items:center;gap:4px;border:1px solid #dfc99f;border-radius:999px;padding:5px 7px;color:#533b26;font:700 9px/1.2 Arial,sans-serif;white-space:nowrap}
+.artCardInfo i{font:15px/1 Georgia,serif}
 .artCardLeft{left:2%;z-index:1;transform:scale(.88);transform-origin:center}
 .artCardRight{right:2%;z-index:1;transform:scale(.88);transform-origin:center}
 .artCardCenter{top:3%;left:22%;z-index:2;width:56%;height:85%;transform:scale(1);box-shadow:0 20px 46px #20140f55}
@@ -260,7 +267,7 @@
 .artControl,.artControlActive{width:7px;height:7px;padding:0;border:1px solid #e8cb8b;border-radius:999px;background:#39261d;cursor:pointer;transition:width .25s ease,background .25s ease}
 .artControlActive{width:21px;background:#dfbd72}
 @media(hover:hover){.artCard:hover img{transform:scale(1.045)}}
-@media(max-width:600px){.section .art{height:clamp(270px,72vw,330px)}.artCard{top:11%;width:45%;height:76%;border-radius:17px}.artCardLeft{left:1%;transform:scale(.9)}.artCardRight{right:1%;transform:scale(.9)}.artCardCenter{top:4%;left:21%;width:58%;height:84%}.artTitle{right:7px;bottom:11px;left:7px;font-size:12px}}
+@media(max-width:600px){.section .art{height:clamp(340px,88vw,410px)}.artCard{top:9%;width:45%;height:81%;border-radius:17px}.artCardLeft{left:1%;transform:scale(.9)}.artCardRight{right:1%;transform:scale(.9)}.artCardCenter{top:4%;left:21%;width:58%;height:88%}.artTitle{right:7px;bottom:11px;left:7px;font-size:12px}.artCardInfo{gap:4px;padding:8px 9px;font-size:9px}.artCardInfo strong{font-size:11px}.artCardInfo b{padding:4px 6px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.artCard,.artCard img,.artControl,.artControlActive{transition:none}}
 
 /* Keep the WhatsApp action within the letter and give it its familiar green. */

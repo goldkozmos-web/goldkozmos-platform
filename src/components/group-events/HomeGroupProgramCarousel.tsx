@@ -4,6 +4,7 @@ import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { GOLDKOZMOS_WHATSAPP_CHAT } from "../../lib/appointments";
+import { groupEventPrice } from "../../data/groupEvents";
 import { recurringGroupPrograms } from "./RecurringGroupProgramCatalog";
 import s from "./HomeGroupProgramCarousel.module.css";
 
@@ -50,8 +51,8 @@ export default function HomeGroupProgramCarousel() {
       const program = recurringGroupPrograms[index];
       const position = offset === 0 ? s.center : offset < 0 ? s.left : s.right;
       return <button key={program.title} type="button" ref={offset === 0 ? openerRef : undefined} className={`${s.card} ${position}`} aria-label={`${program.title} grup çalışması hakkında bilgi al`} onClick={(event) => { if (!ignoreClick.current) { openerRef.current = event.currentTarget; setActiveProgram(program); } }}>
-        <Image src={program.image} alt={program.alt} fill sizes="(max-width: 650px) 44vw, 260px" />
-        <span>{program.title}</span>
+        <span className={s.cardVisual}><Image src={program.image} alt={program.alt} fill sizes="(max-width: 650px) 44vw, 260px" /><span>{program.title}</span></span>
+        <span className={s.cardInfo}><span>{program.description}</span><span><strong>{new Intl.NumberFormat("tr-TR").format(groupEventPrice(1).totalKurus / 100)} TL</strong><b>Devamını gör <i aria-hidden="true">↗</i></b></span></span>
       </button>;
     })}
     <div className={s.controls} role="group" aria-label="Grup çalışması görselini seç">
