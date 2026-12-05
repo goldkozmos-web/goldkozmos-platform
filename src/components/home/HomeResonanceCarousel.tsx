@@ -89,10 +89,10 @@ const workDetails: Record<WorkId, WorkDetail> = {
 
 const carouselWorks: WorkId[] = ["ask", "tarot", "numeroloji", "sarkac"];
 const homeWorkChoices: Record<WorkId, { meta: string; description: string; price: string }> = {
-  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası duygular, güven, özdeğer ve tekrar eden ilişki döngülerine ihtiyacına göre birlikte bakıyoruz.", price: "9.900 TL" },
-  tarot: { meta: "KİŞİYE ÖZEL YORUM · ONLINE SESLİ / GÖRÜNTÜLÜ", description: "Aşk hayatındaki sorularını tarot sembolleriyle kişisel bir yorumda ele alıyoruz.", price: "250 TL’den başlayan" },
-  numeroloji: { meta: "İSİM VE DOĞUM TARİHİ · DİJİTAL ANALİZ", description: "Aşk ve ilişki sayı haritanda öne çıkan ihtiyaçları ve tekrar eden temaları keşfet.", price: "700 TL" },
-  sarkac: { meta: "ONLINE BİREBİR · 30 DAKİKA", description: "Gül kuvars sarkaç eşliğinde aşk alanındaki niyet ve ihtiyaçlarına odaklan.", price: "1.000 TL" },
+  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası yas, özdeğer ve güven konularını; ilişkide tekrar eden bağlanma ve uzaklaşma döngülerini ihtiyacına göre ele alırız.", price: "9.900 TL" },
+  tarot: { meta: "KİŞİYE ÖZEL YORUM · ONLINE SESLİ / GÖRÜNTÜLÜ", description: "İlişki dinamiği, duygular, ayrılık veya yeni bir ilişki hakkındaki sorularını tarot sembolleriyle birlikte yorumlarız.", price: "250 TL’den başlayan" },
+  numeroloji: { meta: "İSİM VE DOĞUM TARİHİ · DİJİTAL ANALİZ", description: "İsim ve doğum tarihinden hazırlanan aşk haritanda ilişki ihtiyaçlarını, iletişim biçimini ve tekrar eden temaları keşfet.", price: "700 TL" },
+  sarkac: { meta: "ONLINE BİREBİR · 30 DAKİKA", description: "Gül kuvars sarkaç eşliğinde aşk alanındaki niyet ve ihtiyaçlarına odaklan; ilişki enerjini ve kalp çakranı ele al.", price: "1.000 TL" },
 };
 
 function bookingHref(message: string) {

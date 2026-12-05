@@ -1,23 +1,23 @@
-.carousel{position:relative;width:min(100%,860px);height:clamp(350px,42vw,420px);margin:0 auto 20px;overflow:hidden;border-radius:21px;isolation:isolate;touch-action:pan-y}
+.carousel{position:relative;width:min(100%,860px);height:clamp(370px,44vw,440px);margin:0 auto 20px;overflow:hidden;border-radius:21px;isolation:isolate;touch-action:pan-y}
 .card{position:absolute;top:8%;display:flex;flex-direction:column;width:44%;height:84%;padding:0;overflow:hidden;border:1px solid #d7b876;border-radius:18px;background:#fffaf2;color:#493427;box-shadow:0 10px 30px #100a064d;text-decoration:none;font:inherit;text-align:left;cursor:pointer;transition:left .7s cubic-bezier(.2,.75,.2,1),right .7s cubic-bezier(.2,.75,.2,1),top .7s cubic-bezier(.2,.75,.2,1),width .7s cubic-bezier(.2,.75,.2,1),height .7s cubic-bezier(.2,.75,.2,1),transform .7s cubic-bezier(.2,.75,.2,1),box-shadow .7s ease}
 .cardVisual{position:relative;display:block;flex:0 0 56%;width:100%;min-height:0;overflow:hidden;background:#261a12}
 .cardVisual img{object-fit:cover;object-position:center 46%;transition:transform .7s ease}
 .cardVisual::after{position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,#160e0be8);content:""}
 .cardVisual>span{position:absolute;z-index:1;right:10px;bottom:12px;left:10px;color:#fff2dd;text-align:center;text-shadow:0 2px 9px #160c08;font:700 clamp(18px,2.8vw,20px)/1.2 Georgia,serif}
 .cardInfo{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:space-between;gap:5px;padding:10px 12px;background:#fffaf2;color:#674f3b;font:10px/1.4 Arial,sans-serif}
-.cardInfo>span:first-child{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.cardInfo>span:first-child{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4}
 .cardInfo>span:last-child{display:flex;align-items:center;justify-content:space-between;gap:5px}
 .cardInfo strong{color:#8b5c1d;font:700 12px/1.2 Arial,sans-serif;white-space:nowrap}
 .cardInfo b{display:flex;align-items:center;gap:4px;border:1px solid #dfc99f;border-radius:999px;padding:5px 7px;color:#533b26;font:700 9px/1.2 Arial,sans-serif;white-space:nowrap}
 .cardInfo i{font:15px/1 Georgia,serif}
 .left{left:1%;z-index:1;transform:scale(.88)}
 .right{right:1%;z-index:1;transform:scale(.88)}
-.center{top:4%;left:20%;z-index:2;width:60%;height:85%;transform:scale(1);box-shadow:0 18px 42px #100a0670}
+.center{top:3%;left:18%;z-index:2;width:64%;height:90%;transform:scale(1);box-shadow:0 18px 42px #100a0670}
 .controls{position:absolute;z-index:4;right:0;bottom:5px;left:0;display:flex;justify-content:center;gap:7px}
 .dot,.activeDot{width:7px;height:7px;padding:0;border:1px solid #e8cb8b;border-radius:999px;background:#39261d;cursor:pointer;transition:width .25s ease,background .25s ease}
 .activeDot{width:21px;background:#dfbd72}
 .card:focus-visible,.controls button:focus-visible{outline:3px solid #e4c47b;outline-offset:3px}
-@media(max-width:600px){.carousel{height:clamp(340px,88vw,410px);margin-bottom:16px;border-radius:17px}.card{top:9%;width:47%;height:81%;border-radius:15px}.left{left:0;transform:scale(.9)}.right{right:0;transform:scale(.9)}.center{top:4%;left:19%;width:62%;height:88%}.cardVisual>span{right:7px;bottom:10px;left:7px;font-size:clamp(17px,4.5vw,20px)}.cardInfo{gap:4px;padding:8px 9px;font-size:9px}.cardInfo strong{font-size:11px}.cardInfo b{padding:4px 6px;font-size:8px}}
+@media(max-width:600px){.carousel{height:clamp(360px,92vw,430px);margin-bottom:16px;border-radius:17px}.card{top:8%;width:47%;height:84%;border-radius:15px}.left{left:0;transform:scale(.9)}.right{right:0;transform:scale(.9)}.center{top:3%;left:17%;width:66%;height:92%}.cardVisual>span{right:7px;bottom:10px;left:7px;font-size:clamp(17px,4.5vw,20px)}.cardInfo{gap:4px;padding:9px 10px;font-size:10px}.cardInfo strong{font-size:11px}.cardInfo b{padding:4px 6px;font-size:8px}}
 @media(hover:hover){.cardVisual img{transition:transform .7s ease}.card:hover .cardVisual img{transform:scale(1.045)}}
 @media(prefers-reduced-motion:reduce){.card,.card img,.dot,.activeDot{transition:none}}
 
