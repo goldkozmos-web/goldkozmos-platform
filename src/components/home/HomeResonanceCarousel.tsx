@@ -21,7 +21,7 @@ const workDetails: Record<WorkId, WorkDetail> = {
       { title: "Bu çalışmada neleri ele alıyoruz?", body: "Önce seni ve yaşadığın ilişki deneyimini dinlerim. Bugün en çok hangi konunun ağır geldiğini birlikte netleştirir, çalışmanın odağını buna göre belirleriz. Görüşme boyunca seni zorlayan örüntüleri konuşur; ardından seçtiğimiz niyet doğrultusunda kozmik enerji çalışmasına geçeriz.", points: [
         "Ayrılık sonrası yas ve geçmiş bağlar: özlem, öfke, kırgınlık ve tamamlanmamışlık hissi",
         "Özdeğer, ihtiyaçlar ve sınırlar: kendi isteklerini dile getirmek ve ilişkide kendine yer açmak",
-        "Güven, yakınlık ve sevgi alışverişi: incinme korkusu, güven ve karşılıklılık",
+        "Aldatılma, geçmiş ilişkilerden kalan güven yaraları ve tamamlanmamış yasın bugünkü ilişkide kıskançlık, kontrol etme ihtiyacı veya güven kurmakta zorlanma olarak nasıl yansıyabildiğini fark etme",
         "Dişil-eril denge ve kalp alanı: alma-verme, kabul etme ve duygusal açıklık",
       ] },
     ],
