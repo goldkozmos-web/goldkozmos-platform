@@ -11,7 +11,7 @@ async function readJson(response: Response) {
   return data;
 }
 
-export default function AdminChatDesk() {
+export default function AdminChatDesk({ embedded = false }: { embedded?: boolean }) {
   const [threads, setThreads] = useState<ChatThread[]>([]);
   const [selected, setSelected] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -74,8 +74,8 @@ export default function AdminChatDesk() {
 
   const filteredThreads = threads.filter((thread) => thread.name.toLocaleLowerCase("tr").includes(search.toLocaleLowerCase("tr")) || thread.last_message?.toLocaleLowerCase("tr").includes(search.toLocaleLowerCase("tr")));
 
-  return <section className="adminChatDesk adminInbox">
-    <header className="adminInboxHeading"><p className="adminSectionLabel">CANLI SOHBET</p><h2>Gelen kutusu</h2><p className="adminHint">Ziyaretçilerinin mesajlarını yanıtla.</p></header>
+  return <section className={`adminChatDesk adminInbox${embedded ? " adminInboxEmbedded" : ""}`}>
+    {!embedded && <header className="adminInboxHeading"><p className="adminSectionLabel">CANLI SOHBET</p><h2>Gelen kutusu</h2><p className="adminHint">Ziyaretçilerinin mesajlarını yanıtla.</p></header>}
     <div className={`adminChatLayout adminInboxLayout ${selected ? "hasSelection" : ""}`}>
       <aside className="adminInboxList" aria-label="Sohbet listesi">
         <div className="adminInboxListHeading"><div><strong>Mesajlar</strong><span>{threads.length} sohbet</span></div><span className="adminInboxLive"><i/> Canlı</span></div>

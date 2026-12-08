@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import AdminChatDesk from "@/components/admin/AdminChatDesk";
 import type { ChatMessage } from "@/lib/chat/types";
 import { chatDayKey, formatChatDay, formatChatTime } from "@/lib/chat/format";
 import "@/styles/site-chat.css";
@@ -9,6 +10,8 @@ import "@/styles/site-chat.css";
 export default function SiteChat() {
  const pathname = usePathname();
  const [open,setOpen] = useState(false);
+ const [isAdmin,setIsAdmin] = useState(false);
+ const [adminResolved,setAdminResolved] = useState(false);
  const [messages,setMessages] = useState<ChatMessage[]>([]);
  const [body,setBody] = useState("");
  const [name,setName] = useState("");
@@ -89,6 +92,23 @@ export default function SiteChat() {
  useEffect(() => {
   if (!open || !allowed) return;
   const controller = new AbortController();
+  setAdminResolved(false);
+  async function resolveAdmin() {
+   try {
+    const response = await fetch("/api/admin/chat", { signal: controller.signal, cache: "no-store" });
+    setIsAdmin(response.ok);
+   } catch {
+    if (!controller.signal.aborted) setIsAdmin(false);
+   } finally {
+    if (!controller.signal.aborted) setAdminResolved(true);
+   }
+  }
+  void resolveAdmin();
+  return () => controller.abort();
+ },[open,allowed]);
+ useEffect(() => {
+  if (!open || !allowed || !adminResolved || isAdmin) return;
+  const controller = new AbortController();
   let inFlight = false;
   async function refresh() {
    if (document.visibilityState !== "visible" || inFlight || sending.current) return;
@@ -106,7 +126,7 @@ export default function SiteChat() {
   const timer = setInterval(()=>void refresh(),4000);
   document.addEventListener("visibilitychange",refresh);
   return () => { controller.abort();clearInterval(timer);document.removeEventListener("visibilitychange",refresh); };
- },[open,allowed]);
+ },[open,allowed,adminResolved,isAdmin]);
  const lastMessageId=messages.at(-1)?.id;
  useEffect(()=>{ if(open) bottom.current?.scrollIntoView({block:"nearest"}); },[lastMessageId,open]);
  async function send(event:React.FormEvent) {
@@ -124,8 +144,9 @@ export default function SiteChat() {
  function close(){setOpen(false);setSent(false);setSound(false);trigger.current?.focus();}
  return <>
   <button className="siteChatTrigger" ref={trigger} type="button" onClick={()=>setOpen(true)} aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 0 1 18 0Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor"/><circle cx="11.5" cy="11.5" r="1" fill="currentColor"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/></svg><span>Canlı sohbet</span><span className="siteChatSpark" aria-hidden="true"><i/><i/><i/></span></button>
-  <dialog ref={dialog} className="siteChatDialog" aria-labelledby="site-chat-title" onCancel={close} onClose={()=>{setOpen(false);setSound(false);}}>
+  <dialog ref={dialog} className={`siteChatDialog${isAdmin ? " siteChatDialogAdmin" : ""}`} aria-labelledby="site-chat-title" onCancel={close} onClose={()=>{setOpen(false);setSound(false);}}>
    <header><div className="siteChatCosmos" aria-hidden="true"/><div className="siteChatIdentity"><div className="siteChatPortrait"><Image src="/images/basla/ozge-portre.webp" alt="Özge Batıgün" width={80} height={80} sizes="80px"/><span className="siteChatAvailable" role="img" aria-label="Sohbet mesaj kabul ediyor" title="Sohbet mesaj kabul ediyor"/></div><div><small>GOLDKOZMOS · SANA ÖZEL BİR ALAN</small><h2 id="site-chat-title">Birlikte konuşalım.</h2><p>Özge Batıgün <span>·</span> Site sohbeti</p></div></div><button type="button" onClick={close} aria-label="Sohbeti kapat">×</button><button className="siteChatSound" type="button" aria-pressed={sound} onClick={()=>void toggleSound()} aria-label={sound?"Kozmik sesi kapat":"Kozmik sesi aç"}><span aria-hidden="true">{sound?"♫":"♪"}</span> Kozmik ses {sound?"açık":"kapalı"}</button></header>
+   {isAdmin ? <div className="siteChatAdminBody"><AdminChatDesk embedded /></div> : !adminResolved ? <p className="siteChatAdminLoading" role="status">Sohbet açılıyor…</p> : <>
    <p className="siteChatIntro">Çalışmalar ve randevu hakkında yazabilirsin. Özge uygun olduğunda buradan yanıtlayacak.</p>
    <div className="siteChatMessages" role="log" aria-label="Sohbet mesajları" aria-live="polite">
     {!messages.length&&<div className="siteChatWelcome"><span className="siteChatWelcomeMark" aria-hidden="true">✦</span><small>İLK ADIM BİR MERHABA</small><h3>Hoş geldin.</h3><p>Aklındaki soruyu paylaş. Sana uygun çalışmayı birlikte bulalım.</p><span className="siteChatWelcomeNote">Yanıtım geldiğinde burada göreceksin.</span></div>}
@@ -138,6 +159,7 @@ export default function SiteChat() {
     <div className="siteChatSend"><small>Aynı tarayıcıdan sohbetine dönebilirsin.</small><button type="submit" disabled={busy||!ready||!body.trim()}>{busy?"Gönderiliyor…":"Gönder ↗"}</button></div>
     {error&&<p role="alert" className="siteChatError">{error}</p>}
    </form>
+   </>}
   </dialog>
  </>;
 }
