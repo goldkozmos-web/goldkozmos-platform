@@ -20,8 +20,12 @@ export default function AdminChatDesk({ embedded = false }: { embedded?: boolean
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [deleting, setDeleting] = useState("");
+  const [filter, setFilter] = useState<"all" | "unread" | "important">("all");
+  const [menu, setMenu] = useState<{ kind: "thread" | "message"; id: string; thread: string; x: number; y: number } | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const requestId = useRef<string | null>(null);
+  const pressTimer = useRef<number | null>(null);
+  const suppressClickUntil = useRef(0);
   const activeThread = threads.find((thread) => thread.id === selected);
 
   const refresh = useCallback(async (signal?: AbortSignal) => {
@@ -72,27 +76,101 @@ export default function AdminChatDesk({ embedded = false }: { embedded?: boolean
     finally { setDeleting(""); }
   }
 
-  const filteredThreads = threads.filter((thread) => thread.name.toLocaleLowerCase("tr").includes(search.toLocaleLowerCase("tr")) || thread.last_message?.toLocaleLowerCase("tr").includes(search.toLocaleLowerCase("tr")));
+  function showMenu(kind: "thread" | "message", id: string, thread: string, x: number, y: number) {
+    const menuWidth = 210;
+    const menuHeight = kind === "thread" ? 154 : 92;
+    setMenu({ kind, id, thread, x: Math.max(12, Math.min(x, window.innerWidth - menuWidth - 12)), y: Math.max(12, Math.min(y > window.innerHeight - menuHeight - 16 ? y - menuHeight : y, window.innerHeight - menuHeight - 12)) });
+  }
+
+  function startPress(event: React.PointerEvent<HTMLElement>, kind: "thread" | "message", id: string, thread: string) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    clearPress();
+    const { clientX, clientY } = event;
+    pressTimer.current = window.setTimeout(() => {
+      suppressClickUntil.current = Date.now() + 700;
+      showMenu(kind, id, thread, clientX, clientY);
+      if ("vibrate" in navigator) navigator.vibrate?.(12);
+    }, 520);
+  }
+
+  function clearPress() {
+    if (pressTimer.current !== null) window.clearTimeout(pressTimer.current);
+    pressTimer.current = null;
+  }
+
+  useEffect(() => {
+    if (!menu) return;
+    const close = (event: PointerEvent) => {
+      if (!(event.target instanceof Element) || !event.target.closest(".adminInboxActionMenu")) setMenu(null);
+    };
+    const key = (event: KeyboardEvent) => { if (event.key === "Escape") setMenu(null); };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", key); };
+  }, [menu]);
+
+  async function setThreadUnread(thread: ChatThread) {
+    setMenu(null);
+    setError("");
+    try {
+      await readJson(await fetch("/api/admin/chat", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "unread", thread: thread.id }) }));
+      setThreads((current) => current.map((item) => item.id === thread.id ? { ...item, unread: Math.max(1, item.unread) } : item));
+      if (selected === thread.id) { setSelected(""); setMessages([]); setBody(""); }
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Sohbet okunmadı olarak işaretlenemedi."); }
+  }
+
+  async function toggleImportant(thread: ChatThread) {
+    setMenu(null);
+    setError("");
+    const next = !thread.is_important;
+    try {
+      await readJson(await fetch("/api/admin/chat", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "important", thread: thread.id, important: next }) }));
+      setThreads((current) => current.map((item) => item.id === thread.id ? { ...item, is_important: next } : item));
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Sohbet güncellenemedi."); }
+  }
+
+  async function deleteThread(thread: ChatThread) {
+    setMenu(null);
+    if (!window.confirm(`${thread.name || "Bu kişi"} ile tüm sohbeti iki taraftan kalıcı olarak silmek istiyor musun?`)) return;
+    setDeleting(thread.id); setError("");
+    try {
+      await readJson(await fetch("/api/admin/chat", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ thread: thread.id }) }));
+      setThreads((current) => current.filter((item) => item.id !== thread.id));
+      if (selected === thread.id) { setSelected(""); setMessages([]); setBody(""); }
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Sohbet silinemedi."); }
+    finally { setDeleting(""); }
+  }
+
+  const filteredThreads = threads.filter((thread) => (filter === "all" || (filter === "unread" ? thread.unread > 0 : thread.is_important)) && (thread.name.toLocaleLowerCase("tr").includes(search.toLocaleLowerCase("tr")) || thread.last_message?.toLocaleLowerCase("tr").includes(search.toLocaleLowerCase("tr"))));
 
   return <section className={`adminChatDesk adminInbox${embedded ? " adminInboxEmbedded" : ""}`}>
     {!embedded && <header className="adminInboxHeading"><p className="adminSectionLabel">CANLI SOHBET</p><h2>Gelen kutusu</h2><p className="adminHint">Ziyaretçilerinin mesajlarını yanıtla.</p></header>}
     <div className={`adminChatLayout adminInboxLayout ${selected ? "hasSelection" : ""}`}>
       <aside className="adminInboxList" aria-label="Sohbet listesi">
         <div className="adminInboxListHeading"><div><strong>Mesajlar</strong><span>{threads.length} sohbet</span></div><span className="adminInboxLive"><i/> Canlı</span></div>
+        <div className="adminInboxFilters" role="group" aria-label="Sohbet filtreleri">
+          <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>Tümü <span>{threads.length}</span></button>
+          <button type="button" aria-pressed={filter === "unread"} onClick={() => setFilter("unread")}>Okunmamış <span>{threads.filter((thread) => thread.unread > 0).length}</span></button>
+          <button type="button" aria-pressed={filter === "important"} onClick={() => setFilter("important")}>Önemli <span>{threads.filter((thread) => thread.is_important).length}</span></button>
+        </div>
         <label className="adminInboxSearch"><span aria-hidden="true">⌕</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Sohbetlerde ara" aria-label="Sohbetlerde ara"/></label>
         <div className="adminInboxThreads">
           {!filteredThreads.length && <p className="adminInboxEmpty">{threads.length ? "Eşleşen sohbet bulunamadı." : "Henüz mesaj yok."}</p>}
-          {filteredThreads.map((thread) => <button className="adminInboxThread" type="button" key={thread.id} disabled={busy || Boolean(deleting)} aria-pressed={selected === thread.id} onClick={() => { setSelected(thread.id); setMessages([]); setBody(""); setError(""); requestId.current = null; }}>
-            <span className="adminInboxAvatar" aria-hidden="true">{thread.name.trim().slice(0, 1).toLocaleUpperCase("tr") || "Z"}</span>
-            <span className="adminInboxThreadCopy"><span className="adminInboxThreadTop"><strong>{thread.name || "Ziyaretçi"}</strong><time dateTime={thread.last_message_at || thread.updated_at}>{formatChatListDate(thread.last_message_at || thread.updated_at)}</time></span><span className="adminInboxPreview">{thread.last_sender === "admin" ? "Sen: " : ""}{thread.last_message || "Henüz mesaj yok"}</span></span>
-            {thread.unread > 0 && <span className="adminInboxUnread" aria-label={`${thread.unread} okunmamış mesaj`}>{thread.unread > 99 ? "99+" : thread.unread}</span>}
-          </button>)}
+          {filteredThreads.map((thread) => <div className={`adminInboxThread${thread.unread ? " isUnread" : ""}${thread.is_important ? " isImportant" : ""}`} key={thread.id} onPointerDown={(event) => startPress(event, "thread", thread.id, thread.id)} onPointerUp={clearPress} onPointerCancel={clearPress} onPointerLeave={clearPress} onContextMenu={(event) => { event.preventDefault(); showMenu("thread", thread.id, thread.id, event.clientX, event.clientY); }}>
+            <button className="adminInboxThreadSelect" type="button" disabled={busy || Boolean(deleting)} aria-pressed={selected === thread.id} onClick={() => { if (Date.now() < suppressClickUntil.current) return; setMenu(null); setSelected(thread.id); setMessages([]); setBody(""); setError(""); requestId.current = null; }}>
+              <span className="adminInboxAvatar" aria-hidden="true">{thread.name.trim().slice(0, 1).toLocaleUpperCase("tr") || "Z"}</span>
+              <span className="adminInboxThreadCopy"><span className="adminInboxThreadTop"><strong>{thread.name || "Ziyaretçi"}</strong><time dateTime={thread.last_message_at || thread.updated_at}>{formatChatListDate(thread.last_message_at || thread.updated_at)}</time></span><span className="adminInboxPreview">{thread.last_sender === "admin" ? "Sen: " : ""}{thread.last_message || "Henüz mesaj yok"}</span></span>
+              {thread.is_important && <span className="adminInboxImportantMark" aria-label="Önemli sohbet">★</span>}
+              {thread.unread > 0 && <span className="adminInboxUnread" aria-label={`${thread.unread} okunmamış mesaj`}>{thread.unread > 99 ? "99+" : thread.unread}</span>}
+            </button>
+            <button className="adminInboxThreadMore" type="button" aria-label={`${thread.name || "Sohbet"} seçenekleri`} aria-haspopup="menu" onClick={(event) => { const rect = event.currentTarget.getBoundingClientRect(); showMenu("thread", thread.id, thread.id, rect.right, rect.bottom); }}><span aria-hidden="true">•••</span></button>
+          </div>)}
         </div>
       </aside>
 
       <main className="adminInboxConversation" aria-label={activeThread ? `${activeThread.name} ile sohbet` : "Sohbet ayrıntısı"}>
         {activeThread ? <>
-          <div className="adminInboxConversationHead"><button className="adminInboxBack" type="button" onClick={() => { setSelected(""); setMessages([]); setError(""); }} aria-label="Gelen kutusuna dön">‹ <span>Gelen kutusu</span></button><span className="adminInboxAvatar" aria-hidden="true">{activeThread.name.trim().slice(0, 1).toLocaleUpperCase("tr") || "Z"}</span><div><strong>{activeThread.name || "Ziyaretçi"}</strong><small>Canlı sohbet · İstanbul saati</small></div><i className="adminInboxLiveDot" aria-label="Sohbet güncel"/></div>
+          <div className="adminInboxConversationHead"><button className="adminInboxBack" type="button" onClick={() => { setSelected(""); setMessages([]); setError(""); }} aria-label="Gelen kutusuna dön">‹ <span>Gelen kutusu</span></button><span className="adminInboxAvatar" aria-hidden="true">{activeThread.name.trim().slice(0, 1).toLocaleUpperCase("tr") || "Z"}</span><div><strong>{activeThread.name || "Ziyaretçi"}</strong><small>Canlı sohbet · İstanbul saati</small></div><button className={`adminInboxImportantToggle${activeThread.is_important ? " active" : ""}`} type="button" onClick={() => void toggleImportant(activeThread)} aria-pressed={Boolean(activeThread.is_important)}>{activeThread.is_important ? "★ Önemli" : "☆ Önemli yap"}</button><i className="adminInboxLiveDot" aria-label="Sohbet güncel"/></div>
           <div className="adminInboxMessages siteChatMessages" role="log" aria-live="polite" aria-label={`${activeThread.name} mesajları`}>
             {!messages.length && <p className="adminInboxEmpty">Bu sohbette henüz mesaj yok.</p>}
             {messages.map((message, index) => {
@@ -100,7 +178,7 @@ export default function AdminChatDesk({ embedded = false }: { embedded?: boolean
               const showDay = !previous || chatDayKey(previous.created_at) !== chatDayKey(message.created_at);
               return <div className="adminInboxMessageWrap" key={message.id}>
                 {showDay && <div className="adminInboxDay"><span>{formatChatDay(message.created_at)}</span></div>}
-                <article className={`siteChatBubble ${message.sender === "admin" ? "visitor" : "admin"} adminInboxBubble`}>
+                <article className={`siteChatBubble ${message.sender === "admin" ? "visitor" : "admin"} adminInboxBubble`} onPointerDown={(event) => startPress(event, "message", message.id, selected)} onPointerUp={clearPress} onPointerCancel={clearPress} onPointerLeave={clearPress} onContextMenu={(event) => { event.preventDefault(); showMenu("message", message.id, selected, event.clientX, event.clientY); }}>
                   <small>{message.sender === "admin" ? "Sen" : activeThread.name || "Ziyaretçi"}</small><p>{message.body}</p>
                   <div className="adminInboxMessageMeta"><time dateTime={message.created_at}>{formatChatTime(message.created_at)}</time>{message.sender === "admin" && <span className={message.read_at ? "isRead" : ""}>{message.read_at ? "Okundu" : "Gönderildi"}</span>}<button type="button" aria-label="Mesajı iki taraftan sil" title="İki taraftan sil" disabled={Boolean(deleting)} onClick={() => void deleteMessage(message)}>{deleting === message.id ? "…" : "Sil"}</button></div>
                 </article>
@@ -111,6 +189,14 @@ export default function AdminChatDesk({ embedded = false }: { embedded?: boolean
         </> : <div className="adminInboxNoSelection"><span aria-hidden="true">✦</span><h3>Sohbeti seç</h3><p>Gelen kutusundan bir kişiyi seçerek konuşmayı aç.</p></div>}
       </main>
     </div>
+    {menu && <div className="adminInboxActionMenu" role="menu" style={{ left: menu.x, top: menu.y }} onPointerDown={(event) => event.stopPropagation()}>
+      {menu.kind === "thread" ? (() => { const thread = threads.find((item) => item.id === menu.thread); if (!thread) return null; return <>
+        <button type="button" role="menuitem" onClick={() => void setThreadUnread(thread)}>{thread.unread ? "Okunmadı olarak tut" : "Okunmadı olarak işaretle"}</button>
+        <button type="button" role="menuitem" onClick={() => void toggleImportant(thread)}>{thread.is_important ? "Önemli işaretini kaldır" : "Önemli olarak işaretle"}</button>
+        <button className="isDanger" type="button" role="menuitem" disabled={Boolean(deleting)} onClick={() => void deleteThread(thread)}>{deleting === thread.id ? "Siliniyor…" : "Sohbeti sil"}</button>
+      </>; })() : <button className="isDanger" type="button" role="menuitem" disabled={Boolean(deleting)} onClick={() => { const message = messages.find((item) => item.id === menu.id); setMenu(null); if (message) void deleteMessage(message); }}>{deleting === menu.id ? "Siliniyor…" : "Mesajı iki taraftan sil"}</button>}
+    </div>}
     {error && <p role="alert" className="siteChatError adminInboxError">{error}</p>}
   </section>;
 }
+

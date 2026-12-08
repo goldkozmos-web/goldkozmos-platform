@@ -80,3 +80,57 @@
 .adminInboxEmbedded .adminInboxReply>div button{padding:10px 12px;font-size:11px}
 .siteChatAdminLoading{margin:0;padding:24px;color:#80694e;font:13px Arial,sans-serif}
 @media(max-width:700px){.siteChatDialogAdmin{height:min(820px,calc(100dvh - 24px));max-height:calc(100dvh - 24px)}.adminInboxEmbedded .adminInboxLayout{height:100%;min-height:0}.adminInboxEmbedded .adminInboxThreadTop{align-items:center;flex-direction:row;gap:6px}.adminInboxEmbedded .adminInboxThreadTop strong{font-size:12px}.adminInboxEmbedded .adminInboxBack span{font-size:10px}.adminInboxEmbedded .adminInboxConversationHead{gap:8px}.adminInboxEmbedded .adminInboxConversationHead>div strong{font-size:13px}.adminInboxEmbedded .adminInboxReply textarea{font-size:16px}}
+
+/* Refined inbox controls: readable hierarchy, persistent filters, and touch-friendly actions. */
+.adminInboxEmbedded .adminInboxLayout{grid-template-columns:minmax(170px,38%) minmax(0,1fr);background:#fffaf2}
+.adminInboxEmbedded .adminInboxList{background:linear-gradient(180deg,#fffdf9,#f7efe1)}
+.adminInboxEmbedded .adminInboxListHeading{padding:17px 13px 11px}
+.adminInboxEmbedded .adminInboxListHeading strong{font:600 17px/1.2 Arial,sans-serif;letter-spacing:-.2px}
+.adminInboxEmbedded .adminInboxListHeading>div span{font-size:10px}
+.adminInboxFilters{display:flex;gap:4px;margin:0 9px 10px;padding:4px;border:1px solid #e6d8bf;border-radius:13px;background:#f5edde}
+.adminInboxFilters button{display:flex;flex:1;align-items:center;justify-content:center;gap:4px;min-width:0;padding:7px 4px;border:0;border-radius:9px;background:transparent;color:#806c50;font:600 9px Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.adminInboxFilters button[aria-pressed=true]{background:#fffaf1;color:#563919;box-shadow:0 2px 7px #50371b14}
+.adminInboxFilters button span{display:inline-grid;min-width:15px;height:15px;place-items:center;border-radius:9px;background:#eee1c9;color:#997238;font-size:8px}
+.adminInboxEmbedded .adminInboxSearch{height:38px;margin-bottom:9px;border-color:#e7dac5;background:#fffdfa;box-shadow:0 2px 8px #51381c08}
+.adminInboxThreads{padding-right:7px;padding-left:7px}
+.adminInboxThread{gap:0;padding:0;margin:3px 0;overflow:visible;border:1px solid transparent;border-radius:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.adminInboxThread:hover{background:#f1e6d3}
+.adminInboxThread.isUnread{background:#fffaf0;border-color:#e8d4ad}
+.adminInboxThread.isUnread .adminInboxThreadTop strong{font-weight:700;color:#342419}
+.adminInboxThread.isUnread .adminInboxPreview{color:#62492c;font-weight:600}
+.adminInboxThreadSelect{display:flex;flex:1;min-width:0;align-items:center;gap:8px;padding:10px 4px 10px 8px;border:0;border-radius:13px;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.adminInboxThreadSelect[aria-pressed=true]{background:#efe1c8}
+.adminInboxThreadSelect .adminInboxAvatar{flex-basis:36px;width:36px;height:36px;font-size:15px}
+.adminInboxThreadCopy{gap:5px}
+.adminInboxThreadTop strong{font-size:12px}
+.adminInboxThreadTop time{font-size:9px}
+.adminInboxPreview{font-size:10px;line-height:1.4}
+.adminInboxUnread{flex:0 0 19px;width:19px;height:19px;margin-left:2px;background:linear-gradient(135deg,#c49a52,#9b6b2d);font-size:9px;box-shadow:0 2px 6px #ae823433}
+.adminInboxImportantMark{flex:0 0 auto;margin-left:3px;color:#b4812e;font:13px Arial,sans-serif}
+.adminInboxThreadMore{display:grid;flex:0 0 30px;width:30px;height:34px;place-items:center;margin:0 4px 0 1px;border:0;border-radius:9px;background:transparent;color:#927044;font:13px Arial,sans-serif;letter-spacing:1px;cursor:pointer;opacity:.72}
+.adminInboxThreadMore:hover,.adminInboxThreadMore:focus-visible{background:#ead9b9;opacity:1}
+.adminInboxConversationHead{background:linear-gradient(180deg,#fffdf9,#fffaf2)}
+.adminInboxImportantToggle{margin-left:auto;padding:7px 9px;border:1px solid #e5d3b1;border-radius:20px;background:#fffaf2;color:#876633;font:10px Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.adminInboxImportantToggle.active{border-color:#d2ad68;background:#f7e9ca;color:#77531d}
+.adminInboxConversationHead .adminInboxLiveDot{margin-left:2px}
+.adminInboxMessages.siteChatMessages{gap:10px;background-color:#faf6ee;background-image:radial-gradient(#dfd1b81c .7px,transparent .7px);background-size:12px 12px}
+.adminInboxBubble{border-color:#e9ddc9;box-shadow:0 6px 18px #51391a0b}
+.adminInboxBubble.visitor{background:linear-gradient(145deg,#4b3523,#2b1e15);box-shadow:0 7px 20px #29190f1b}
+.adminInboxBubble p{font-size:14px;line-height:1.65}
+.adminInboxMessageMeta{font-size:10px}
+.adminInboxMessageMeta button{min-width:25px;min-height:24px;padding:4px 7px;border:1px solid #d7c29f;border-radius:20px;background:#fffaf1;color:#835d27;font-size:9px;opacity:1}
+.adminInboxBubble.visitor .adminInboxMessageMeta button{border-color:#a7895d;background:#3b2b1e;color:#f0d08a}
+.adminInboxActionMenu{position:fixed;z-index:10001;display:grid;min-width:190px;gap:3px;padding:6px;border:1px solid #d5bd91;border-radius:15px;background:#fffaf2;box-shadow:0 15px 45px #25180e38;animation:adminInboxMenuIn .14s ease-out both}
+.adminInboxActionMenu button{width:100%;min-height:40px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#4b3522;text-align:left;font:600 12px Arial,sans-serif;cursor:pointer}
+.adminInboxActionMenu button:hover,.adminInboxActionMenu button:focus-visible{background:#f1e5cf}
+.adminInboxActionMenu button.isDanger{color:#a13d2e}
+.adminInboxActionMenu button.isDanger:hover{background:#f8e9e3}
+.adminInboxActionMenu button:disabled{opacity:.6;cursor:wait}
+.siteChatDialogAdmin{overflow:visible}
+.siteChatDialogAdmin[open]{animation:none;transform:none}
+.siteChatDialogAdmin header{border-radius:25px 25px 0 0}
+.siteChatDialogAdmin .siteChatAdminBody{overflow:visible}
+@keyframes adminInboxMenuIn{from{opacity:0;transform:translateY(5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){.adminInboxThreadMore{flex-basis:34px;width:34px;height:40px;opacity:1}.adminInboxFilters{margin-right:7px;margin-left:7px}.adminInboxFilters button{font-size:8px}.adminInboxEmbedded .adminInboxImportantToggle{padding:6px 7px;font-size:9px}.adminInboxBubble p{font-size:14px}.adminInboxActionMenu{min-width:210px}.adminInboxActionMenu button{min-height:46px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.adminInboxActionMenu{animation:none}}
+
