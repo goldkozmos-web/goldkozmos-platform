@@ -65,6 +65,7 @@ function AdminChrome({
           <a className="adminSiteJump" href="/">
             Siteye dön
           </a>
+          <a className="adminSiteJump" href="/admin/sohbet">Canlı sohbet</a>
           <button
             type="button"
             className={`adminNotifyBtn${notifyReady ? " isOn" : " isOff"}`}

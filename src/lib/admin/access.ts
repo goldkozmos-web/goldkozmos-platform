@@ -19,6 +19,7 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { href: "/admin", label: "Özet" },
   { href: "/admin/kullanicilar", label: "Üyeler" },
   { href: "/admin/mesajlar", label: "Mesajlar" },
+  { href: "/admin/sohbet", label: "Canlı sohbet" },
   { href: "/admin/aktivite", label: "Hareket" },
   { href: "/admin/randevular", label: "Randevu" },
   { href: "/admin/satin-almalar", label: "Satış" },

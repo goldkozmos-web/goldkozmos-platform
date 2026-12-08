@@ -3,7 +3,8 @@ import type { Metadata, Viewport } from "next";
 import GlobalContactDock from "../components/GlobalContactDock";
 import MobileBottomBar from "../components/MobileBottomBar";
 import SiteDrawerHost from "../components/SiteDrawerHost";
-import PlatformFlowRoot from "../components/platform/PlatformFlowRoot";
+
+import SiteChat from "../components/SiteChat";import PlatformFlowRoot from "../components/platform/PlatformFlowRoot";
 import "../styles/daily-practice.css";
 import PresenceTracker from "../components/presence/PresenceTracker";
 import ServiceWorkerRegister from "../components/ServiceWorkerRegister";
@@ -91,6 +92,7 @@ export default function RootLayout({
           <GlobalContactDock />
           <MobileBottomBar />
           <SiteDrawerHost />
+        <SiteChat />
         </PlatformFlowRoot>
       </body>
     </html>
