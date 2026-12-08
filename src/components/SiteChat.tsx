@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import type { ChatMessage } from "@/lib/chat/types";
+import { chatDayKey, formatChatDay, formatChatTime } from "@/lib/chat/format";
 import "@/styles/site-chat.css";
 
 export default function SiteChat() {
@@ -128,7 +129,7 @@ export default function SiteChat() {
    <p className="siteChatIntro">Çalışmalar ve randevu hakkında yazabilirsin. Özge uygun olduğunda buradan yanıtlayacak.</p>
    <div className="siteChatMessages" role="log" aria-label="Sohbet mesajları" aria-live="polite">
     {!messages.length&&<div className="siteChatWelcome"><span className="siteChatWelcomeMark" aria-hidden="true">✦</span><small>İLK ADIM BİR MERHABA</small><h3>Hoş geldin.</h3><p>Aklındaki soruyu paylaş. Sana uygun çalışmayı birlikte bulalım.</p><span className="siteChatWelcomeNote">Yanıtım geldiğinde burada göreceksin.</span></div>}
-    {messages.map(m=><article key={m.id} className={`siteChatBubble ${m.sender}`}><small>{m.sender==="admin"?"Özge · Goldkozmos":"Sen"}</small><p>{m.body}</p><time dateTime={m.created_at}>{new Date(m.created_at).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}</time></article>)}<div ref={bottom}/>
+    {messages.map((m,index)=>{const previous=messages[index-1];const showDay=!previous||chatDayKey(previous.created_at)!==chatDayKey(m.created_at);return <div className="siteChatMessageWrap" key={m.id}>{showDay&&<div className="siteChatDay"><span>{formatChatDay(m.created_at)}</span></div>}<article className={`siteChatBubble ${m.sender}`}><small>{m.sender==="admin"?"Özge · Goldkozmos":"Sen"}</small><p>{m.body}</p><div className="siteChatMessageMeta"><time dateTime={m.created_at}>{formatChatTime(m.created_at)}</time>{m.sender==="visitor"&&<span aria-label={m.read_at?"Özge mesajını okudu":"Mesaj gönderildi"}>{m.read_at?"Okundu":"Gönderildi"}{m.read_at?" ✓✓":" ✓"}</span>}</div></article></div>})}<div ref={bottom}/>
    </div>
    <form onSubmit={send}>
     {sent&&<div className="siteChatDelivery" role="status" onAnimationEnd={e=>{if(e.target===e.currentTarget)setSent(false);}}><div className="siteChatEnvelope" aria-hidden="true"><svg viewBox="0 0 80 60" fill="none"><defs><linearGradient id="chat-envelope-gold" x1="0" y1="0" x2="80" y2="60" gradientUnits="userSpaceOnUse"><stop stopColor="#fff0bf"/><stop offset=".5" stopColor="#d9b56b"/><stop offset="1" stopColor="#987039"/></linearGradient></defs><rect x="5" y="9" width="70" height="46" rx="7" fill="url(#chat-envelope-gold)" stroke="#f7e2ae"/><path d="m7 13 29 24a7 7 0 0 0 8 0l29-24M7 52l22-20m44 20L51 32" stroke="#876431" strokeWidth="1.4"/><path d="m8 13 28 22a7 7 0 0 0 8 0l28-22" stroke="#fff3cc" strokeWidth="1.4"/></svg><span>✦</span></div><span className="siteChatDeliveryText">Mesajın ulaştı <b aria-hidden="true">✓</b></span></div>}
