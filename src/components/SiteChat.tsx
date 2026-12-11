@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import AdminChatDesk from "@/components/admin/AdminChatDesk";
+import { fetchAdminChat } from "@/lib/chat/adminFetch";
 import type { ChatMessage } from "@/lib/chat/types";
 import { chatDayKey, formatChatDay, formatChatTime } from "@/lib/chat/format";
 import "@/styles/site-chat.css";
@@ -95,7 +96,7 @@ export default function SiteChat() {
   setAdminResolved(false);
   async function resolveAdmin() {
    try {
-    const response = await fetch("/api/admin/chat", { signal: controller.signal, cache: "no-store" });
+    const response = await fetchAdminChat("/api/admin/chat", { signal: controller.signal, cache: "no-store" });
     setIsAdmin(response.ok);
    } catch {
     if (!controller.signal.aborted) setIsAdmin(false);
