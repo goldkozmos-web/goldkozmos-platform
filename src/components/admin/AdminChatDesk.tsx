@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { fetchAdminChat } from "@/lib/chat/adminFetch";
 import type { ChatMessage, ChatThread } from "@/lib/chat/types";
 import { chatDayKey, formatChatDay, formatChatListDate, formatChatTime } from "@/lib/chat/format";
 import "@/styles/site-chat.css";
@@ -29,10 +30,10 @@ export default function AdminChatDesk({ embedded = false }: { embedded?: boolean
   const activeThread = threads.find((thread) => thread.id === selected);
 
   const refresh = useCallback(async (signal?: AbortSignal) => {
-    const list = await readJson(await fetch("/api/admin/chat", { signal, cache: "no-store" }));
+    const list = await readJson(await fetchAdminChat("/api/admin/chat", { signal, cache: "no-store" }));
     setThreads(list.threads ?? []);
     if (!selected) return;
-    const detail = await readJson(await fetch(`/api/admin/chat?thread=${selected}`, { signal, cache: "no-store" }));
+    const detail = await readJson(await fetchAdminChat(`/api/admin/chat?thread=${selected}`, { signal, cache: "no-store" }));
     setMessages(detail.messages ?? []);
   }, [selected]);
 
@@ -60,7 +61,7 @@ export default function AdminChatDesk({ embedded = false }: { embedded?: boolean
     if (busy || !selected || !body.trim()) return;
     setBusy(true); setError(""); requestId.current ??= crypto.randomUUID();
     try {
-      await readJson(await fetch("/api/admin/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ thread: selected, body, requestId: requestId.current }) }));
+      await readJson(await fetchAdminChat("/api/admin/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ thread: selected, body, requestId: requestId.current }) }));
       setBody(""); requestId.current = null; await refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Yanıt gönderilemedi."); }
     finally { setBusy(false); }
@@ -70,7 +71,7 @@ export default function AdminChatDesk({ embedded = false }: { embedded?: boolean
     if (!selected || deleting || !window.confirm("Bu mesajı senden ve ziyaretçiden kalıcı olarak silmek istiyor musun?")) return;
     setDeleting(message.id); setError("");
     try {
-      await readJson(await fetch("/api/admin/chat", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ thread: selected, message: message.id }) }));
+      await readJson(await fetchAdminChat("/api/admin/chat", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ thread: selected, message: message.id }) }));
       await refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Mesaj silinemedi."); }
     finally { setDeleting(""); }
@@ -113,7 +114,7 @@ export default function AdminChatDesk({ embedded = false }: { embedded?: boolean
     setMenu(null);
     setError("");
     try {
-      await readJson(await fetch("/api/admin/chat", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "unread", thread: thread.id }) }));
+      await readJson(await fetchAdminChat("/api/admin/chat", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "unread", thread: thread.id }) }));
       setThreads((current) => current.map((item) => item.id === thread.id ? { ...item, unread: Math.max(1, item.unread) } : item));
       if (selected === thread.id) { setSelected(""); setMessages([]); setBody(""); }
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Sohbet okunmadı olarak işaretlenemedi."); }
@@ -124,7 +125,7 @@ export default function AdminChatDesk({ embedded = false }: { embedded?: boolean
     setError("");
     const next = !thread.is_important;
     try {
-      await readJson(await fetch("/api/admin/chat", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "important", thread: thread.id, important: next }) }));
+      await readJson(await fetchAdminChat("/api/admin/chat", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "important", thread: thread.id, important: next }) }));
       setThreads((current) => current.map((item) => item.id === thread.id ? { ...item, is_important: next } : item));
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Sohbet güncellenemedi."); }
   }
@@ -134,7 +135,7 @@ export default function AdminChatDesk({ embedded = false }: { embedded?: boolean
     if (!window.confirm(`${thread.name || "Bu kişi"} ile tüm sohbeti iki taraftan kalıcı olarak silmek istiyor musun?`)) return;
     setDeleting(thread.id); setError("");
     try {
-      await readJson(await fetch("/api/admin/chat", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ thread: thread.id }) }));
+      await readJson(await fetchAdminChat("/api/admin/chat", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ thread: thread.id }) }));
       setThreads((current) => current.filter((item) => item.id !== thread.id));
       if (selected === thread.id) { setSelected(""); setMessages([]); setBody(""); }
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Sohbet silinemedi."); }
