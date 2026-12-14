@@ -29,7 +29,7 @@ const books = [
   {
     title: "Aşk Manifestosu",
     text: "İlişkiler, seçimler ve sevgiyle kurduğumuz bağ üzerine bir GoldBook çalışması.",
-    image: "/goldbook/ask-manifestosu-gold.webp",
+    image: "/goldbook/ask-manifestosu-gold-v2.webp",
     price: "300 TL",
     href: "https://www.shopier.com/goldkozmos/47631093",
   },
