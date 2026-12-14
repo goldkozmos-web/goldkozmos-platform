@@ -1,3 +1,4 @@
+import GiaAssistant from "../components/GiaAssistant";
 import type { Metadata, Viewport } from "next";
 
 import GlobalContactDock from "../components/GlobalContactDock";
@@ -85,6 +86,7 @@ export default function RootLayout({
           }}
         />
         <PlatformFlowRoot>
+          <GiaAssistant />
           <PresenceTracker />
           <ServiceWorkerRegister />
           <RouteFade>{children}</RouteFade>

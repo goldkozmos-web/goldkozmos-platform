@@ -116,6 +116,14 @@ export default function PrivacyPolicyPage() {
           </p>
 
           <p>
+            GİA yapay zekâ asistanına yazdığın mesajlar yanıt oluşturulması
+            amacıyla yapılandırılmış yapay zekâ sağlayıcısına iletilir. Bu
+            sohbet geçmişi Goldkozmos sitesinde kalıcı olarak saklanmaz; mesaj
+            içeriğinin sağlayıcı tarafından işlenmesi ve saklanması ilgili
+            sağlayıcının gizlilik koşullarına tabidir. GİA’ya özel sağlık,
+            ödeme veya kimlik bilgileri yazmamanı öneririz.
+          </p>
+          <p>
             Başka bir platforma yönlendirildiğinde ilgili platformun gizlilik
             koşullarını ayrıca incelemen önerilir.
           </p>
