@@ -128,6 +128,10 @@ export async function POST(request: Request) {
       cache: "no-store",
     });
     if (!response.ok) {
+      console.error("GIA provider request failed", {
+        status: response.status,
+        requestId: response.headers.get("x-request-id") || response.headers.get("x-vercel-ai-gateway-request-id"),
+      });
       return NextResponse.json({ error: "GİA şu anda yanıt veremiyor. Birazdan yeniden deneyebilirsin." }, { status: 502 });
     }
     const payload = (await response.json()) as { choices?: { message?: { content?: string } }[] };
