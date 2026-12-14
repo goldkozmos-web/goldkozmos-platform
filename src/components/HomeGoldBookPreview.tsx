@@ -42,13 +42,13 @@ export default function HomeGoldBookPreview({ children }: { children: ReactNode 
         <div className={s.content}>
           <section className={s.about} aria-label="Kitap hakkında">
             <div className={s.aboutImage}>
-              <Image src="/goldbook/ask-manifestosu-gold.webp" alt="Aşk Manifestosu GoldBook kapağı" fill sizes="(max-width: 650px) 110px, 150px" />
+              <Image src="/goldbook/ask-manifestosu-gold-v2.webp" alt="Aşk Manifestosu GoldBook kapağı" fill sizes="(max-width: 650px) 110px, 150px" />
             </div>
             <div className={s.aboutCopy}>
               <p className={s.kicker}>KİTAP HAKKINDA</p>
               <p>Geçmiş ilişkiler, tekrar eden senaryolar, sınırlar ve flört dinamiklerini ele alan; aşkta kendi merkezine dönmen için hazırlanmış dijital GoldBook.</p>
               <div className={s.facts}>
-                <span>104 sayfa</span><span>20 bölüm</span><span>6 kısım</span><span>Dijital PDF</span>
+                <span>150 sayfa</span><span>20 bölüm</span><span>6 kısım</span><span>Dijital PDF</span>
               </div>
             </div>
           </section>
@@ -63,8 +63,8 @@ export default function HomeGoldBookPreview({ children }: { children: ReactNode 
             {previewPages.map((page) => (
               <figure className={s.page} key={page}>
                 <figcaption><span>ÖNİZLEME {String(page).padStart(2, "0")}</span><span>{page} / 5</span></figcaption>
-                <a href={`/goldbook/previews/ask-manifestosu/page-${page}.webp`} target="_blank" rel="noreferrer" aria-label={`${page}. sayfayı büyüt`}>
-                  <Image src={`/goldbook/previews/ask-manifestosu/page-${page}.webp`} alt={`Aşk Manifestosu, ilk beş sayfanın ${page}. sayfası`} width={986} height={1400} sizes="(max-width: 800px) 94vw, 760px" preload={page === 1} />
+                <a href={`/goldbook/previews/ask-manifestosu/page-${page}-v2.webp`} target="_blank" rel="noreferrer" aria-label={`${page}. sayfayı büyüt`}>
+                  <Image src={`/goldbook/previews/ask-manifestosu/page-${page}-v2.webp`} alt={`Aşk Manifestosu, ilk beş sayfanın ${page}. sayfası`} width={986} height={1400} sizes="(max-width: 800px) 94vw, 760px" preload={page === 1} />
                 </a>
               </figure>
             ))}
