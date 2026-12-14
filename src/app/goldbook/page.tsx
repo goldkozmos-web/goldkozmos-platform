@@ -10,7 +10,7 @@ const books = [
     title: "Aşk Manifestosu",
     description:
       "Geçmiş ilişkiler, tekrar eden senaryolar, sınırlar, flört dinamikleri ve doğru ilişkiyi seçme üzerine hazırlanmış dijital GoldBook.",
-    image: "/goldbook/ask-manifestosu-gold.webp",
+    image: "/goldbook/ask-manifestosu-gold-v2.webp",
     price: "300 TL",
     shopier:
       "https://www.shopier.com/goldkozmos/47631093",
@@ -21,7 +21,7 @@ const books = [
       "Gerçek ilgiyi ayırt etmek",
     ],
     info: [
-      "104 sayfa · 20 bölüm",
+      "150 sayfa · 20 bölüm",
       "6 ana kısım",
       "Dijital kitap (PDF)",
       "Özge Batıgün imzalı",
