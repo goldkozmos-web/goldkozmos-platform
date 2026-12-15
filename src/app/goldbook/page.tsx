@@ -10,7 +10,7 @@ const books = [
     title: "Aşk Manifestosu",
     description:
       "Geçmiş ilişkiler, tekrar eden senaryolar, sınırlar, flört dinamikleri ve doğru ilişkiyi seçme üzerine hazırlanmış dijital GoldBook.",
-    image: "/goldbook/ask-manifestosu-gold-v2.webp",
+    image: "/goldbook/ask-manifestosu-gold.webp",
     price: "300 TL",
     shopier:
       "https://www.shopier.com/goldkozmos/47631093",
