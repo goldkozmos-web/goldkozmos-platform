@@ -124,7 +124,7 @@ export default function GroupEvents({ enabledSelections, bankEnabled, manualChec
       setStatus({ paymentStatus: "pending", approved: false, invites: [], whatsappRequest: pack.whatsappRequest });
       try { localStorage.setItem(GROUP_TRACKING_STORAGE, pack.registrationId); }
       catch { return; } // Keep the current registration result visible if browser storage is unavailable.
-      if (paymentMethod === "shopier") window.dispatchEvent(new CustomEvent("goldkozmos:shopier-checkout", { detail: { href: pack.checkoutUrl, title: pack.eventTitle, price: formatGroupPrice(pack.amountKurus) } }));
+      if (paymentMethod === "shopier") window.dispatchEvent(new CustomEvent("goldkozmos:shopier-checkout", { detail: { href: pack.checkoutUrl, title: pack.eventTitle, price: formatGroupPrice(pack.amountKurus), context: "group" } }));
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Başvuru kaydedilemedi."); }
     finally { setBusy(false); }
   }
@@ -152,7 +152,7 @@ export default function GroupEvents({ enabledSelections, bankEnabled, manualChec
       <div className={s.registrationAction}>
         <button type="button" className={`${s.eventInfo} ${s.infoSummary}`} aria-haspopup="dialog" aria-label={`${item.title} — çalışma hakkında`} onClick={e => showInfo(item.id, e.currentTarget)}>{goldlink ? "Çalışmayı incele" : "Çalışma hakkında"} <span className={s.infoToggle} aria-hidden="true">+</span></button>
         {goldlink && item.shopierUrl && Date.parse(item.startsAt) > now
-          ? <a className={`${s.button} ${s.registerButton}`} href={item.shopierUrl} target="_blank" rel="noopener noreferrer">{item.id === "ayrilik-sifasi-20261128" ? "Hemen kayıt ol" : "Shopier’de satın al"} <span aria-hidden="true">↗</span></a>
+          ? <a className={`${s.button} ${s.registerButton}`} href={item.shopierUrl} target="_blank" rel="noopener noreferrer" data-shopier-context="group">{item.id === "ayrilik-sifasi-20261128" ? "Hemen kayıt ol" : "Shopier’de satın al"} <span aria-hidden="true">↗</span></a>
           : <button type="button" className={`${s.button} ${s.registerButton}`} onClick={e => open(item.id, e.currentTarget)} disabled={Date.parse(item.startsAt) <= now}>{Date.parse(item.startsAt) <= now ? "Kayıt kapandı" : (carousel || goldlink) ? "Kayıt Ol" : "Çalışmaya Kayıt Ol"} <span aria-hidden="true">↗</span></button>}
       </div>
     </article>)}</div>
@@ -224,7 +224,7 @@ export default function GroupEvents({ enabledSelections, bankEnabled, manualChec
           </dl>
         </div>
         {goldlink && infoEvent.shopierUrl && Date.parse(infoEvent.startsAt) > now
-          ? <a className={`${s.button} ${s.registerButton} ${s.infoRegister}`} href={infoEvent.shopierUrl} target="_blank" rel="noopener noreferrer">{infoEvent.id === "ayrilik-sifasi-20261128" ? "Hemen kayıt ol" : "Shopier’de yerini ayır"} · {formatGroupPrice(groupEventAmountKurus(infoEvent))} <span aria-hidden="true">↗</span></a>
+          ? <a className={`${s.button} ${s.registerButton} ${s.infoRegister}`} href={infoEvent.shopierUrl} target="_blank" rel="noopener noreferrer" data-shopier-context="group">{infoEvent.id === "ayrilik-sifasi-20261128" ? "Hemen kayıt ol" : "Shopier’de yerini ayır"} · {formatGroupPrice(groupEventAmountKurus(infoEvent))} <span aria-hidden="true">↗</span></a>
           : <button type="button" className={`${s.button} ${s.registerButton} ${s.infoRegister}`} onClick={registerFromInfo} disabled={Date.parse(infoEvent.startsAt) <= now}>Kayıt Ol <span aria-hidden="true">↗</span></button>}
       </div> : null}
     </dialog>
