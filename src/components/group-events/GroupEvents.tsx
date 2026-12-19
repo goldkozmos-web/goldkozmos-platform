@@ -33,7 +33,8 @@ export default function GroupEvents({ enabledSelections, bankEnabled, manualChec
   const selectedEvents = groupEvents.filter(item => selectedIds.includes(item.id));
   const selection = selectedEvents.length ? groupEventSelection(selectedIds) : null;
   const price = selection ?? groupEventPrice(0);
-  const calendarMonth = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", month: "long", year: "numeric" }).format(new Date(groupEvents[0].startsAt));
+  const calendarAnchor = groupEvents.find(event => Date.parse(event.startsAt) > now)?.startsAt ?? groupEvents[0].startsAt;
+  const calendarMonth = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", month: "long", year: "numeric" }).format(new Date(calendarAnchor));
   const upcomingEvents = groupEvents.filter(event => Date.parse(event.startsAt) > now).sort((a,b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
   const displayedEvents = goldlink ? upcomingEvents.slice(0,1) : groupEvents;
   const approved = status?.paymentStatus === "paid" && status.approved;
