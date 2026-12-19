@@ -65,6 +65,26 @@ export const groupEvents: readonly GroupEvent[] = [
     spiritualPurpose: "Bir ilişkinin bitişinden sonra yaşanan özlem, kırgınlık ve belirsizlikle baş etmekte zorlanıyorsan, bu grup çalışması duygularına yargısızca alan açman için tasarlanmıştır. Amaç yaşadıklarını yok saymak değil; onları fark ederken kendi ihtiyaçlarını da duyabilmektir.\n\nBuluşmada kalp çakrası odağında ortak bir niyet belirliyor; geçmiş bağların sende bıraktığı duyguları, kendini koruma biçimlerini ve yeniden güvenli bir alan kurma ihtiyacını spiritüel farkındalık çerçevesinde ele alıyoruz. Duygularını paylaşmak zorunda değilsin; çalışma boyunca kendi sınırlarını gözetebilirsin.\n\nBu çalışma ayrılık acısının hemen geçeceğini veya belirli bir sonucu garanti etmez. Kendine zaman tanırken, sana iyi gelen destek ve seçimleri fark etmene eşlik eder.",
     scope: ["Kalp çakrası odağında niyet ve uyumlama", "Ayrılık sonrası duygulara alan açma", "Kendine ve kişisel sınırlarına yeniden yaklaşma", "Kapanış ve bütünlenme"],
     suitableFor: "Ayrılık sürecindeysen veya geçmiş ilişkinden kalan duygularla baş etmekte zorlanıyorsan, bu buluşmada kendine zaman ayırabilirsin.",
+  },,
+  {
+    id: "ayrilik-sifasi-20261227", title: "Ayrılık Şifası",
+    cover: { src: "/images/group-events/ayrilik-sifasi-gold-v2.png", alt: "Ayrılık sonrası iyileşmeyi simgeleyen altın ışıklı grup çalışması görseli" },
+    startsAt: "2026-12-27T20:30:00+03:00", productEnv: "SHOPIER_EVENT_AYRILIK_20261227_PRODUCT_ID",
+    priceKurus: 45_000, durationRangeMinutes: { min: 60, max: 80 },
+    purpose: "Ayrılık sonrasında yaşadığın duygulara alan açmak ve kendine dönme sürecini desteklemek.",
+    spiritualPurpose: "Bitmiş bir ilişkinin ardından özlem, kırgınlık ve yarım kalmışlık hissi devam edebilir. Bu buluşmada geçmiş ilişkiden kalan duygulara yargısızca alan açıyor, bugününü etkileyen bağları birlikte fark ediyoruz.\n\nAnlatımı dinlerken kendi hikâyenden parçalar bulabilir, benzer duyguları taşıyan kişilerle aynı alanda olmanın desteğini hissedebilirsin. Paylaşım yapmak zorunda değilsin; kendi sınırlarını gözeterek çalışmaya katılabilirsin.\n\nKalpte biriken yükleri hafifletmeye, geçmişten taşıdığın enerjiyi kendine geri çağırmaya ve kapanışı kendi içinde tamamlayarak yeni bir sayfaya hazırlanmaya niyet ediyoruz.",
+    scope: ["Ayrılığın enerji bedeninde bıraktığı izleri fark etme", "Geride kalan kişiyle süren enerji bağını arındırmaya niyet etme", "Kırgınlık, özlem ve yarım kalmışlık hissine alan açma", "Kendine ait enerjiyi geri çağırmaya odaklanma", "Kozmik enerjiyle grup arınması", "Kapanış ve yeni bir sayfaya hazırlanma"],
+    suitableFor: "Ayrılık sürecindeysen veya geçmiş ilişkinden kalan duygular zihninde sık sık yeniden beliriyorsa, bu buluşmada kendine zaman ayırabilirsin.",
+  },
+  {
+    id: "kalbini-aska-ac-20270103", title: "Kalbini Aşka Aç",
+    cover: { src: "/images/group-events/group-kalbini-aska-ac.webp", alt: "Kalp alanında altın ışığı hisseden kadın ve ay sembolleri" },
+    startsAt: "2027-01-03T20:30:00+03:00", productEnv: "SHOPIER_EVENT_KALBINI_ASKA_AC_20270103_PRODUCT_ID",
+    priceKurus: 45_000, durationRangeMinutes: { min: 60, max: 80 },
+    purpose: "Kalbini korumak için geliştirdiğin tepkileri fark etmek ve sevgiye daha açık yaklaşmaya niyet etmek.",
+    spiritualPurpose: "Bazen kalp, bir daha incinmemek için kendini kapatır. Dışarıdan güçlü görünsen de aşkın içeri girmekte zorlandığını hissedebilirsin. Bu grup çalışmasında kalbinin etrafına ördüğün duvarları birlikte yumuşatıyor ve sevgiye yeniden alan açmaya niyet ediyoruz.\n\nAnlatımı dinlerken kendi kalbinden parçalar bulabilir, aynı niyetle bir araya gelen kişilerin ortak alanından destek alabilirsin. Paylaşım yapmak zorunda değilsin; süreçte kendi sınırların ve ihtiyaçların gözetilir.\n\nKalp alanındaki eski kırgınlıkları ve korkuları fark etmeye, kendine duyduğun sevgiyi hatırlamaya, sevmeye ve sevilmeye izin verme hâlini güçlendirmeye odaklanıyoruz.",
+    scope: ["Kalp çakrasında biriken blokajları fark etme", "Kalbi kapatan kırgınlık ve korkulara alan açma", "Kendini korumak için örülen enerji duvarlarını yumuşatmaya niyet etme", "Kendine duyulan sevgiyi hatırlama", "Kozmik enerjiyle kalp alanında arınma ve açılma", "Sevmeye ve sevilmeye izin verme hâlini destekleme"],
+    suitableFor: "Yeni bir ilişkiye açık olmak, mevcut ilişkisinde daha güvende hissetmek veya kalbini koruma biçimini anlamak isteyenler katılabilir.",
   },
 ];
 
