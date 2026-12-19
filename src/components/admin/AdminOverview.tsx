@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import AdminVisitorDuration from "./AdminVisitorDuration";
 
 import { formatAdminCount } from "../../lib/admin/access";
@@ -13,6 +14,7 @@ export default function AdminOverview({
   metrics: AdminOverviewMetric[];
 }) {
   const { live } = useAdminLive();
+  const [historyOpen, setHistoryOpen] = useState(false);
   const rows = live?.metrics ?? metrics;
   const liveNow = (live?.visitors ?? []).filter((visitor) => visitor.live);
   const quickLinks = [
@@ -51,15 +53,16 @@ export default function AdminOverview({
             <h2>Şu an sitede</h2>
             <p className="adminSectionLabel">{liveNow.filter((person) => person.isMember).length} aktif üye · {liveNow.filter((person) => !person.isMember).length} ziyaretçi</p>
           </div>
-          <span className={`adminBadge${liveNow.length ? " isLive" : ""}`}>
-            {formatAdminCount(liveNow.length)}
-          </span>
+          <div className="adminOverviewHistoryActions">
+            <span className={`adminBadge${liveNow.length ? " isLive" : ""}`}>{formatAdminCount(liveNow.length)}</span>
+            {liveNow.length > 0 ? <button type="button" className="adminQuietButton" aria-expanded={historyOpen} aria-controls="admin-visit-history" onClick={() => setHistoryOpen((open) => !open)}>{historyOpen ? "Geçmişi kapat" : "Geçmiş hareketler"}</button> : null}
+          </div>
         </header>
         {liveNow.length === 0 ? (
-          <div className="adminQuiet">
+          <button type="button" className="adminQuiet adminQuietButton adminOverviewHistoryTrigger" aria-expanded={historyOpen} aria-controls="admin-visit-history" onClick={() => setHistoryOpen((open) => !open)}>
             <strong>Şu anda aktif ziyaretçi yok</strong>
-            <span>Üye veya ziyaretçi siteyi kullandığında burada görünür.</span>
-          </div>
+            <span>{historyOpen ? "Geçmiş hareketleri gizle ↑" : "Geçmiş ziyaretleri ve tıklamaları görmek için dokun ↓"}</span>
+          </button>
         ) : (
           <div className="adminPresence">
             {liveNow.map((visitor) => (
@@ -78,10 +81,10 @@ export default function AdminOverview({
             ))}
           </div>
         )}
+        {historyOpen ? <div id="admin-visit-history"><AdminVisitHistory /></div> : null}
       </section>
 
       <AdminVisitChart />
-      <AdminVisitHistory />
 
     </div>
   );
