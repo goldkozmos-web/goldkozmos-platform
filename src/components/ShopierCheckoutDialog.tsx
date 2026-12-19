@@ -19,7 +19,8 @@ function getCheckoutItem(anchor: HTMLAnchorElement): CheckoutItem | null {
       "Goldkozmos çalışması";
     const price = `${anchor.textContent || ""} ${container?.textContent || ""}`.match(/\b\d{1,3}(?:\.\d{3})*(?:,\d{2})?\s*TL\b/i)?.[0] ?? null;
 
-    return { href: url.toString(), title, price };
+    const context = anchor.dataset.shopierContext === "appointment" ? "appointment" : anchor.dataset.shopierContext === "group" ? "group" : "generic";
+    return { href: url.toString(), title, price, context };
   } catch {
     return null;
   }
