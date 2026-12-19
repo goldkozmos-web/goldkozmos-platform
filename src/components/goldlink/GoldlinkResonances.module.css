@@ -66,3 +66,12 @@
 .serviceAction{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding:17px 19px;border:1px solid #b9924b;border-radius:13px;background:linear-gradient(135deg,#efcf87,#c69b4c);color:#2f2116;font:700 14px/1.4 Arial,sans-serif;text-decoration:none;box-shadow:0 8px 20px #2817091c}
 .serviceAction span{font:22px/1 Georgia,serif}
 .serviceAction:focus-visible{outline:2px solid #8e662d;outline-offset:3px}
+
+.readingDetails{margin:22px 0 6px;padding:20px;border:1px solid #c9a66c66;border-radius:16px;background:#fffaf1}
+.readingDetails h3{margin:0 0 15px;color:#3b2b1c;font:400 24px/1.25 Georgia,serif}
+.readingOffer{padding:13px 0;border-top:1px solid #c9a66c55}
+.readingOffer>strong{display:block;color:#493725;font:600 15px/1.5 Arial,sans-serif}
+.readingOffer ul{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 0;padding:0;list-style:none}
+.readingOffer li{padding:7px 10px;border:1px solid #d3b27477;border-radius:999px;background:#f4e7cc;color:#634a2e;font:13px/1.4 Arial,sans-serif}
+.readingDetails>p{margin:14px 0 0;color:#69503a;font:14px/1.7 Arial,sans-serif}
+.book .serviceAction{margin-top:20px}
