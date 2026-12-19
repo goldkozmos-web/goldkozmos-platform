@@ -474,3 +474,30 @@
 .salesPanel .discountDetails>p,.salesPanel .discountDetails article p{color:#68563f;font-size:13px;line-height:1.6}
 .salesPanel .discountDetails h4{font-size:21px}
 @media(max-width:420px){.salesPanelBody{padding:10px}.salesPanel .card,.salesPanel .card.salesFeatured{padding:13px}.salesPanel .registrationAction>*{font-size:12px}}
+
+
+/* Restore a balanced thumbnail-and-copy layout in the GoldLink event dialog. */
+.salesPanel .salesPanelBody .grid>.card{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:9px 13px;padding:14px;min-height:0;text-align:left;background:#fffdf8!important;color:#39291b;border:1px solid #dfcfb2;border-radius:15px;box-shadow:none;animation:none;transform:none}
+.salesPanel .salesPanelBody .grid>.card:before,.salesPanel .salesPanelBody .grid>.card:after{display:none;content:none}
+.salesPanel .salesPanelBody .grid>.card>.liveLabel{grid-column:1/-1;grid-row:1;align-self:start;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#84632f;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.08em;text-shadow:none;box-shadow:none}
+.salesPanel .salesPanelBody .grid>.card>.liveLabel>span{width:6px;height:6px;background:#ad853f;box-shadow:none;animation:none}
+.salesPanel .salesPanelBody .grid>.card>.schedule{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:0;padding:9px 0;border-block:1px solid #e9dfcc;background:transparent;order:initial}
+.salesPanel .salesPanelBody .grid>.card>.poster{display:block;grid-column:1;grid-row:3/5;width:64px;height:64px;margin:0;object-fit:cover;border:1px solid #dfcfb2;border-radius:11px;filter:none}
+.salesPanel .salesPanelBody .grid>.card>h3{grid-column:2;grid-row:3;align-self:end;width:100%;max-width:none;margin:0;color:#39291b;font:400 22px/1.18 Georgia,serif;text-align:left;order:initial}
+.salesPanel .salesPanelBody .grid>.card>.eventFacts{grid-column:2;grid-row:4;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:0;border:0;background:transparent;color:#69583f;font:12px/1.45 Arial,sans-serif;order:initial}
+.salesPanel .salesPanelBody .grid>.card>.eventFacts>strong{flex:0 0 auto;padding:4px 9px;border:1px solid #dfcfb2;border-radius:999px;background:#f3ead8;color:#714f21;font:600 14px/1.25 Arial,sans-serif}
+.salesPanel .salesPanelBody .grid>.card>.registrationAction{grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 0;order:initial}
+.salesPanel .salesPanelBody .grid>.card .registrationAction>*{box-sizing:border-box;min-width:0;min-height:42px;padding:9px 10px;border-radius:10px;font:600 13px/1.3 Arial,sans-serif}
+.salesPanel .salesPanelBody .grid>.card .infoSummary{border:1px solid #dfcfb2;background:#fff;color:#57452e}
+.salesPanel .salesPanelBody .grid>.card .registerButton{border:1px solid #c69b4d;background:#d4ac63;color:#302112}
+.salesPanel .salesPackages{margin:12px 0 0;padding:14px;border:1px solid #e0d1b5;border-radius:14px;background:#f2eadb;color:#433321}
+.salesPanel .salesPackages>.eyebrow,.salesPanel .salesPackages>p,.salesPanel .salesPackages>details{display:none}
+.salesPanel .salesPackages>h3{margin:0 0 10px;color:#39291b;font:400 19px/1.2 Georgia,serif}
+.salesPanel .salesPackages>div{display:grid;grid-template-columns:1fr;gap:8px}
+.salesPanel .salesPackages>div>button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:11px;border:1px solid #dfcfb2;border-radius:11px;background:#fffdf8;color:#39291b}
+.salesPanel .salesPackages>div>button>span{font-size:13px}
+.salesPanel .salesPackages>div>button>strong{grid-column:2;grid-row:1/3;font:500 20px/1.2 Georgia,serif}
+.salesPanel .salesPackages>div>button>small{font-size:11px}
+.salesPanel .salesPackages>div>button>b{grid-column:1/-1;font-size:12px}
+.salesPanel .salesPackages>.packageFootnote{display:none}
+@media(max-width:420px){.salesPanel .salesPanelBody .grid>.card{grid-template-columns:58px minmax(0,1fr);gap:8px 11px;padding:12px}.salesPanel .salesPanelBody .grid>.card>.poster{width:58px;height:58px}.salesPanel .salesPanelBody .grid>.card>h3{font-size:20px}.salesPanel .salesPanelBody .grid>.card .registrationAction>*{font-size:12px}}
