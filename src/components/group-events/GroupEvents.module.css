@@ -501,3 +501,10 @@
 .salesPanel .salesPackages>div>button>b{grid-column:1/-1;font-size:12px}
 .salesPanel .salesPackages>.packageFootnote{display:none}
 @media(max-width:420px){.salesPanel .salesPanelBody .grid>.card{grid-template-columns:58px minmax(0,1fr);gap:8px 11px;padding:12px}.salesPanel .salesPanelBody .grid>.card>.poster{width:58px;height:58px}.salesPanel .salesPanelBody .grid>.card>h3{font-size:20px}.salesPanel .salesPanelBody .grid>.card .registrationAction>*{font-size:12px}}
+
+/* Keep event dates readable against the light card surface. */
+.salesPanel .salesPanelBody .grid>.card>.schedule{color:#59452e;background:#fffdf8}
+.salesPanel .salesPanelBody .grid>.card>.schedule span{color:#87632e}
+.salesPanel .salesPanelBody .grid>.card>.schedule .scheduleDate{color:#39291b}
+.salesPanel .salesPanelBody .grid>.card>.schedule .scheduleTime time{color:#39291b}
+.salesPanel .salesPanelBody .grid>.card>.schedule .scheduleTime small{color:#766347}
