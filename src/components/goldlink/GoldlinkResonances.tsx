@@ -57,7 +57,7 @@ export default function GoldlinkResonances({ home = false, standalone = false }:
           </section>}
           {reading.duration && reading.price && <p className={s.servicePrice}>{reading.duration} · {reading.price}</p>}
           {reading.type === "tarot"
-            ? <a className={s.serviceAction} href={reading.href} target="_blank" rel="noopener noreferrer">Shopier’den satın al <span aria-hidden="true">↗</span></a>
+            ? <a className={s.serviceAction} href={whatsapp("Aşk Tarotu", "görüşme veya açılım seçenekleri hakkında bilgi")} target="_blank" rel="noopener noreferrer">WhatsApp’tan ilet <span aria-hidden="true">↗</span></a>
             : <a className={s.serviceAction} href={reading.href}>Çalışma sayfasını incele <span aria-hidden="true">↗</span></a>}
         </div></>}
     </dialog>
