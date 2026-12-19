@@ -101,7 +101,7 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
       setApplication({ registrationId: pack.registrationId, bank: pack.bank, checkoutUrl: pack.checkoutUrl, amountKurus: pack.amountKurus, eventTitle: pack.eventTitle });
       setStatus({ paymentStatus: "pending", approved: false, invites: [], whatsappRequest: pack.whatsappRequest });
       try { localStorage.setItem(GROUP_TRACKING_STORAGE, pack.registrationId); } catch { /* Keep the registration result visible if browser storage is unavailable. */ }
-      if (paymentMethod === "shopier") window.dispatchEvent(new CustomEvent("goldkozmos:shopier-checkout", { detail: { href: pack.checkoutUrl, title: pack.eventTitle, price: formatGroupPrice(pack.amountKurus) } }));
+      if (paymentMethod === "shopier") window.dispatchEvent(new CustomEvent("goldkozmos:shopier-checkout", { detail: { href: pack.checkoutUrl, title: pack.eventTitle, price: formatGroupPrice(pack.amountKurus), context: "group" } }));
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Başvuru kaydedilemedi."); }
     finally { setBusy(false); }
   }
@@ -128,7 +128,7 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
             <div><dt>Katılım ücreti</dt><dd>{formatGroupPrice(groupEventAmountKurus(next))}</dd></div>
           </dl>
           {next.shopierUrl
-            ? <a className={styles.homeCollectiveRegister} href={next.shopierUrl} target="_blank" rel="noopener noreferrer">Shopier’de satın al · {formatGroupPrice(groupEventAmountKurus(next))} <span aria-hidden="true">↗</span></a>
+            ? <a className={styles.homeCollectiveRegister} href={next.shopierUrl} target="_blank" rel="noopener noreferrer" data-shopier-context="group">Shopier’de satın al · {formatGroupPrice(groupEventAmountKurus(next))} <span aria-hidden="true">↗</span></a>
             : <button type="button" className={styles.homeCollectiveRegister} onClick={openRegistration}>Hızlı kayıt <span aria-hidden="true">↗</span></button>}
         </div>
       </> : application ? <div className={registrationStyles.status} aria-live="polite">
