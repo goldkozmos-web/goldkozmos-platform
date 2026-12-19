@@ -49,3 +49,65 @@
 .cardInfo strong{font-size:16px}
 .cardInfo b{padding:7px 10px;border-color:#cfad6a;background:#f2e3c4;color:#493322;font-size:11px}
 @media(max-width:600px){.carousel{height:clamp(390px,92vw,440px)}.center{top:1%;left:13%;width:74%;height:94%}.cardInfo{gap:7px;padding:12px 13px;font-size:12px;line-height:1.45}.cardMeta{font-size:9px}.cardInfo strong{font-size:15px}.cardInfo b{padding:6px 9px;font-size:10px}}
+
+
+/* Homepage separates currently bookable events from the recurring program catalog. */
+.programSections{width:min(100% - 40px,860px);margin:0 auto;padding:clamp(34px,5vw,58px) 0 clamp(42px,6vw,68px);color:#f4e4c5}
+.sectionHeading{text-align:center;margin:0 auto 28px}
+.sectionHeading>p,.eventEyebrow{margin:0 0 9px;color:#dfbd72;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.18em}
+.sectionHeading h2{margin:0;color:#f6ead5;font:400 clamp(28px,5vw,42px)/1.12 Georgia,serif}
+.sectionHeading>span{display:block;margin-top:10px;color:#c8b294;font:14px/1.5 Arial,sans-serif}
+.activeSection,.soonSection{margin-top:24px}
+.subheading{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.subheading h3{margin:0;color:#f1dfbd;font:400 24px/1.2 Georgia,serif}
+.subheading>span:last-child{margin-left:auto;color:#c9b18a;font:12px/1.4 Arial,sans-serif}
+.liveDot{width:8px;height:8px;border-radius:50%;background:#e4bf6c;box-shadow:0 0 0 5px #e4bf6c22}
+.activeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.eventCard{overflow:hidden;border:1px solid #87683e;border-radius:19px;background:linear-gradient(145deg,#352419,#241810);box-shadow:0 12px 28px #10090538}
+.eventMedia{position:relative;height:clamp(155px,22vw,220px);overflow:hidden;background:#20150f}
+.eventMedia img{object-fit:cover;object-position:center 43%}
+.eventMedia::after{position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,#170e0beb);content:""}
+.openBadge{position:absolute;z-index:1;top:13px;left:13px;padding:7px 10px;border:1px solid #e4c16f99;border-radius:999px;background:#20150edb;color:#f1d48b;font:700 10px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.eventContent{padding:17px 18px 18px}
+.eventEyebrow{font-size:9px}
+.eventContent h3{margin:0 0 8px;color:#f7ead3;font:400 clamp(23px,3vw,30px)/1.15 Georgia,serif}
+.eventDescription{display:-webkit-box;min-height:62px;margin:0 0 14px;overflow:hidden;color:#d8c4a4;font:13px/1.58 Arial,sans-serif;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.eventFacts{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:0;padding:13px 0;border-top:1px solid #80603a80;border-bottom:1px solid #80603a80}
+.eventFacts div{min-width:0}
+.eventFacts dt{margin-bottom:4px;color:#b99865;font:700 9px/1.3 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.eventFacts dd{margin:0;color:#f2e1c4;font:600 12px/1.4 Arial,sans-serif}
+.eventActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.detailsButton,.shopierButton,.shopierMissing{display:flex;min-height:42px;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;padding:8px 10px;border-radius:11px;font:700 12px/1.2 Arial,sans-serif;text-align:center}
+.detailsButton{border:1px solid #97754a;background:transparent;color:#f1dfbd;cursor:pointer}
+.shopierButton{border:1px solid #d3ae61;background:linear-gradient(110deg,#e9cc88,#c79e51);color:#291c12;text-decoration:none}
+.shopierMissing{grid-column:1/-1;border:1px dashed #92734a;color:#c8b18a}
+.noActive{margin:0;padding:18px;border:1px solid #735735;border-radius:14px;background:#2d1e15;color:#d8c4a4;text-align:center;font:14px/1.6 Arial,sans-serif}
+.soonSection{padding-top:23px;border-top:1px solid #74593680}
+.soonGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.soonCard{display:flex;min-width:0;align-items:center;gap:13px;padding:12px;border:1px solid #62492e;border-radius:15px;background:#2c1e15}
+.soonCard>img{flex:none;width:68px;height:68px;border:1px solid #927043;border-radius:50%;object-fit:cover}
+.soonCopy{min-width:0}
+.soonBadge{color:#c9a761;font:700 8px/1.4 Arial,sans-serif;letter-spacing:.1em}
+.soonCopy h4{margin:4px 0;color:#f0dfc2;font:400 19px/1.2 Georgia,serif}
+.soonCopy p{display:-webkit-box;margin:0;overflow:hidden;color:#c8b294;font:11px/1.45 Arial,sans-serif;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.soonDetails{margin-top:7px;padding:0;border:0;background:none;color:#e5c472;font:700 10px/1.4 Arial,sans-serif;cursor:pointer}
+.dialogStatus{margin:12px 20px 18px;padding:13px 15px;border:1px solid #d9c49e;border-radius:12px;background:#f1e2c7;color:#715638;font:13px/1.5 Arial,sans-serif}
+@media(max-width:650px){
+.programSections{width:calc(100% - 32px);padding:32px 0 42px}
+.sectionHeading{margin-bottom:23px}
+.sectionHeading>span{font-size:13px}
+.activeGrid,.soonGrid{grid-template-columns:1fr;gap:13px}
+.activeSection,.soonSection{margin-top:20px}
+.subheading h3{font-size:22px}
+.eventCard{border-radius:17px}
+.eventMedia{height:clamp(190px,55vw,270px)}
+.eventContent{padding:15px}
+.eventDescription{min-height:0;font-size:13px}
+.eventFacts{gap:9px}
+.eventFacts dd{font-size:12px}
+.eventActions{gap:8px}
+.detailsButton,.shopierButton,.shopierMissing{font-size:11px}
+.soonCard{padding:11px}
+.soonCard>img{width:62px;height:62px}
+.dialogStatus{margin:10px 15px 14px}
+}
