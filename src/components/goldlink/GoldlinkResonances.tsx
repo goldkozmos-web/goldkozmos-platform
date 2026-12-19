@@ -7,7 +7,7 @@ import { APPOINTMENT_WHATSAPP_URL } from "../../lib/appointments";
 import s from "./GoldlinkResonances.module.css";
 
 const stories: Record<string, typeof goldlinkLoveStory> = { ask: goldlinkLoveStory };
-type LoveReadingService = { type: string; title: string; description: string; popup: string; href: string; image: string; alt: string; price?: string; duration?: string; offers?: { title: string; options: string[] }[] };
+type LoveReadingService = { type: string; title: string; description: string; popup: string; href: string; image: string; alt: string; price?: string; duration?: string; offers?: { title: string; options: string[] }[]; detailsTitle?: string; details?: string[] };
 const loveReadingServices: LoveReadingService[] = [
   { type: "tarot", title: "Aşk Tarotu", description: "Aşk ve ilişkiler üzerine kişisel tarot açılımı.", popup: "Aşk hayatındaki sorularını ve ilişkinde merak ettiğin konuları tarot kartlarının sembolleri üzerinden birlikte ele alırız. Partnerinle arandaki dinamiklere, karşılıklı duygulara, iletişime ve ilişkinin önündeki olası gelişmelere bakarız. Yorum; paylaştığın sorular ve kartların sembolik dili üzerinden kişiye özel hazırlanır.", href: "https://www.shopier.com/goldkozmos", image: "/images/services/tarot-yazisiz-altin.webp", alt: "Ay ve yıldız sembollü tarot kartlarını tutan eller", offers: [
     { title: "Sesli aşk görüşmesi", options: ["25 dk · 1.000 TL", "50 dk · 1.600 TL"] },
@@ -16,8 +16,8 @@ const loveReadingServices: LoveReadingService[] = [
     { title: "Mini aşk açılımı", options: ["2 soru · 250 TL", "3 soru · 400 TL"] },
     { title: "Hızlı aşk açılımı", options: ["1.300 TL"] },
   ] },
-  { type: "numeroloji", title: "Aşk Numerolojisi", description: "İsim ve doğum tarihinle aşk sayı haritanı keşfet.", popup: "İsim ve doğum tarihinden hazırlanan kişisel sayı haritasıyla aşk ve ilişkilerindeki eğilimlere bakarız. İlişkideki ihtiyaçlarını ve tekrar eden temaları merak ediyorsan ayrıntıları incele.", href: "/calismalar/numeroloji", image: "/images/services/numeroloji-yazisiz-altin.webp", alt: "Işıyan kalbin çevresinde 1’den 9’a uzanan numeroloji çarkı" },
-  { type: "sarkac", title: "Aşk Sarkaç Uyumlaması", description: "Kalp çakrasına odaklı, niyet temelli sarkaç çalışması.", popup: "Aşk ve ilişkinle ilgili sorularını dinler, kalp çakrasına odaklanırız. Sarkaç aşk alanındaki ihtiyacına göre uyumlanır; sen niyetini kendi sözlerinle kurduğunda dönüş hareketi, belirlediğin konuya yönelik iptal çalışmasına eşlik eder.", href: "/calismalar/sarkac", image: "/images/services/ask-sarkac-gold.webp", alt: "Aşk niyeti çemberi üzerinde tutulan gül kuvars sarkaç", price: "1.000 TL", duration: "30 dakika" },
+  { type: "numeroloji", title: "Aşk Numerolojisi", description: "İsim ve doğum tarihinle aşk sayı haritanı keşfet.", popup: "İsim ve doğum tarihinden hesaplanan sayı haritanı aşk ve ilişkiler üzerinden yorumluyoruz. Yakınlık ve iletişim biçimin, duygusal ihtiyaçların, partnerinle arandaki uyum ve tekrar eden ilişki temaları bu çalışmanın odağında.", href: "https://www.shopier.com/goldkozmos/49869585", image: "/images/services/numeroloji-yazisiz-altin.webp", alt: "Işıyan kalbin çevresinde 1’den 9’a uzanan numeroloji çarkı", duration: "Kişiye özel dijital analiz", price: "700 TL", detailsTitle: "Aşk numerolojisi analizinde", details: ["İlişkide nasıl bağ kurduğun ve kendini nasıl ifade ettiğin", "Aşkta önem verdiğin ihtiyaçlar ve ilişki eğilimlerin", "Partnerinle arandaki sayısal uyum ve farklılıklar", "Tekrarlayan ilişki döngülerinin haritandaki karşılığı"] },
+  { type: "sarkac", title: "Aşk Sarkaç Uyumlaması", description: "Kalp çakrasına odaklı, niyet temelli sarkaç çalışması.", popup: "Önce aşk ve ilişkine dair sorularını dinliyor, kalp çakrasına odaklanıyoruz. Ardından sarkacını aşk alanındaki ihtiyacına göre uyumluyoruz. Sen niyetini kurduğunda sarkaç kendi ekseninde dönmeye başlıyor; bu dönüş, ilişkinde biriken blokajların ve negatiflerin iptali çalışmasına eşlik ediyor.", href: "https://www.shopier.com/goldkozmos/50313534", image: "/images/services/ask-sarkac-gold.webp", alt: "Aşk niyeti çemberi üzerinde tutulan gül kuvars sarkaç", price: "1.000 TL", duration: "30 dakika", detailsTitle: "Çalışma nasıl ilerliyor?", details: ["Aşk ve ilişkinle ilgili sorularını konuşur, odaklanacağın ihtiyacı belirleriz", "Kalp çakrasına odaklanarak sarkacını aşk alanın için uyumlarız", "Bırakmak istediğin konuya yönelik niyetini kendi sözlerinle ifade edersin", "Sarkaç kendi ekseninde dönmeye başlar ve iptal çalışması tamamlanır"] },
 ];
 
 function whatsapp(service: string, option: string) { const url = new URL(APPOINTMENT_WHATSAPP_URL); url.searchParams.set("text", `Merhaba Özge Hanım, GoldLink üzerinden ${service} çalışmasını inceledim. ${option} için randevu almak istiyorum. Uygun gün ve katılım ayrıntılarını birlikte belirleyebilir miyiz?`); return url.toString(); }
@@ -53,12 +53,15 @@ export default function GoldlinkResonances({ home = false, standalone = false }:
             {reading.offers.map((offer) => <div className={s.readingOffer} key={offer.title}>
               <strong>{offer.title}</strong><ul>{offer.options.map((option) => <li key={option}>{option}</li>)}</ul>
             </div>)}
-            <p>Görüşmeler sesli veya WhatsApp üzerinden görüntülü yapılır. Açılım türünü seçtikten sonra Shopier’de satın alma adımını tamamlayabilirsin.</p>
+            <p>Görüşmeler sesli veya WhatsApp üzerinden görüntülü yapılır. Açılım türünü seçtikten sonra WhatsApp’tan bilgi alabilirsin.</p>
+          </section>}
+          {reading.details && <section className={s.readingDetails} aria-label={reading.detailsTitle}>
+            <h3>{reading.detailsTitle}</h3><ul>{reading.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
           </section>}
           {reading.duration && reading.price && <p className={s.servicePrice}>{reading.duration} · {reading.price}</p>}
           {reading.type === "tarot"
             ? <a className={s.serviceAction} href={whatsapp("Aşk Tarotu", "görüşme veya açılım seçenekleri hakkında bilgi")} target="_blank" rel="noopener noreferrer">WhatsApp’tan ilet <span aria-hidden="true">↗</span></a>
-            : <a className={s.serviceAction} href={reading.href}>Çalışma sayfasını incele <span aria-hidden="true">↗</span></a>}
+            : <a className={s.serviceAction} href={reading.href} target="_blank" rel="noopener noreferrer">Shopier’den satın al <span aria-hidden="true">↗</span></a>}
         </div></>}
     </dialog>
     <dialog ref={dialog} className={`${s.dialog} ${selected ? s[selected] : ""}`} aria-labelledby="personal-story-title" onClose={()=>opener.current?.focus({preventScroll:true})}>
