@@ -12,7 +12,7 @@ export default function GroupEventSelection({ selectedIds, onChange, now, disabl
     <button type="button" className={s.selectAll} disabled={!upcoming.length} onClick={() => onChange(allSelected ? [] : upcoming.map(event => event.id))}>
       {allSelected ? "Tümünü kaldır" : "Tüm paketleri seç"}
     </button>
-    {groupEvents.map(event => <label className={s.eventOption} key={event.id}>
+    {upcoming.map(event => <label className={s.eventOption} key={event.id}>
       <input type="checkbox" name="eventIds" value={event.id} checked={selectedIds.includes(event.id)} disabled={Date.parse(event.startsAt) <= now}
         onChange={e => onChange(e.target.checked ? [...selectedIds, event.id] : selectedIds.filter(id => id !== event.id))} />
       <span><strong>{event.title}</strong><span>{formatGroupEventDate(event.startsAt)} · {formatGroupEventTime(event.startsAt)} · {formatGroupEventDuration(event)} · {formatGroupPrice(groupEventAmountKurus(event))}</span></span>
