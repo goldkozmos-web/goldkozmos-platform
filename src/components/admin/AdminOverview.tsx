@@ -5,6 +5,7 @@ import { formatAdminCount } from "../../lib/admin/access";
 import type { AdminOverviewMetric } from "../../lib/admin/load";
 import { useAdminLive } from "./AdminLiveProvider";
 import AdminVisitChart from "./AdminVisitChart";
+import AdminVisitHistory from "./AdminVisitHistory";
 
 export default function AdminOverview({
   metrics,
@@ -80,6 +81,7 @@ export default function AdminOverview({
       </section>
 
       <AdminVisitChart />
+      <AdminVisitHistory />
 
     </div>
   );
