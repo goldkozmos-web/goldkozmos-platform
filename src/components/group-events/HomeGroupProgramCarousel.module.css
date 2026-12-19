@@ -40,3 +40,12 @@
 .dialogJoin{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:12px 20px 18px;padding:0 16px;border:1px solid #c39b58;border-radius:12px;background:linear-gradient(110deg,#e9ca82,#c39a50);color:#2d2016;text-decoration:none;font:700 14px/1.4 Arial,sans-serif}
 .dialogJoin span{font:22px/1 Georgia,serif}
 @media(max-width:600px){.dialog{width:calc(100% - 20px);max-height:94dvh;border-radius:18px}.dialogContent{max-height:94dvh}.dialogHeader{grid-template-columns:58px minmax(0,1fr) auto;gap:10px;padding:13px 15px}.dialogAvatar{width:58px;height:58px}.dialogHeader h2{font-size:clamp(23px,6vw,28px)}.dialogHeader button{width:36px;height:36px}.dialogBody{padding:14px 15px 4px}.dialogBody p{font-size:13px}.dialogBody h3{font-size:20px}.dialogBody li{font-size:12px}.dialogJoin{box-sizing:border-box;margin:10px 15px 14px;min-height:48px;font-size:13px}}
+
+/* Match the home carousel cards to the cleaner upcoming-event panel. */
+.center{top:1%;left:14%;width:72%;height:94%;box-shadow:0 18px 42px #100a0670}
+.cardInfo{gap:8px;padding:13px 15px;font-size:13px;line-height:1.48}
+.cardInfo>span:first-child{-webkit-line-clamp:3}
+.cardMeta{font-size:10px;letter-spacing:.025em}
+.cardInfo strong{font-size:16px}
+.cardInfo b{padding:7px 10px;border-color:#cfad6a;background:#f2e3c4;color:#493322;font-size:11px}
+@media(max-width:600px){.carousel{height:clamp(390px,92vw,440px)}.center{top:1%;left:13%;width:74%;height:94%}.cardInfo{gap:7px;padding:12px 13px;font-size:12px;line-height:1.45}.cardMeta{font-size:9px}.cardInfo strong{font-size:15px}.cardInfo b{padding:6px 9px;font-size:10px}}
