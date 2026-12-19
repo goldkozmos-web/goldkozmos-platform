@@ -1,15 +1,21 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { resonances } from "../../app/calismalar/resonance-options";
 import { goldlinkLoveStory } from "./goldlink-love-content";
 import { APPOINTMENT_WHATSAPP_URL } from "../../lib/appointments";
 import s from "./GoldlinkResonances.module.css";
 
 const stories: Record<string, typeof goldlinkLoveStory> = { ask: goldlinkLoveStory };
-const loveReadingServices = [
-  { type: "tarot", title: "Aşk Tarotu", description: "Aşk ve ilişkiler üzerine kişisel tarot açılımı.", popup: "Aşk hayatındaki sorularını ve ilişkinde merak ettiğin konuları tarot kartlarının sembolleri üzerinden birlikte ele alırız. Partnerinle arandaki dinamikleri, göremediğin noktaları ve olası eğilimleri değerlendirmek için çalışma ayrıntılarını incele.", href: "/calismalar/tarot", image: "/images/services/tarot-yazisiz-altin.webp", alt: "Ay ve yıldız sembollü tarot kartlarını tutan eller" },
+type LoveReadingService = { type: string; title: string; description: string; popup: string; href: string; image: string; alt: string; price?: string; duration?: string; offers?: { title: string; options: string[] }[] };
+const loveReadingServices: LoveReadingService[] = [
+  { type: "tarot", title: "Aşk Tarotu", description: "Aşk ve ilişkiler üzerine kişisel tarot açılımı.", popup: "Aşk hayatındaki sorularını ve ilişkinde merak ettiğin konuları tarot kartlarının sembolleri üzerinden birlikte ele alırız. Partnerinle arandaki dinamiklere, karşılıklı duygulara, iletişime ve ilişkinin önündeki olası gelişmelere bakarız. Yorum; paylaştığın sorular ve kartların sembolik dili üzerinden kişiye özel hazırlanır.", href: "https://www.shopier.com/goldkozmos", image: "/images/services/tarot-yazisiz-altin.webp", alt: "Ay ve yıldız sembollü tarot kartlarını tutan eller", offers: [
+    { title: "Sesli aşk görüşmesi", options: ["25 dk · 1.000 TL", "50 dk · 1.600 TL"] },
+    { title: "Görüntülü aşk görüşmesi", options: ["25 dk · 1.400 TL", "50 dk · 2.000 TL"] },
+    { title: "Aşk açılımları · 5 soru", options: ["İlişki dinamiği · 600 TL", "Partnerinin duyguları · 600 TL", "Ayrılık sonrası yolun · 600 TL", "Aşk döngülerin · 600 TL"] },
+    { title: "Mini aşk açılımı", options: ["2 soru · 250 TL", "3 soru · 400 TL"] },
+    { title: "Hızlı aşk açılımı", options: ["1.300 TL"] },
+  ] },
   { type: "numeroloji", title: "Aşk Numerolojisi", description: "İsim ve doğum tarihinle aşk sayı haritanı keşfet.", popup: "İsim ve doğum tarihinden hazırlanan kişisel sayı haritasıyla aşk ve ilişkilerindeki eğilimlere bakarız. İlişkideki ihtiyaçlarını ve tekrar eden temaları merak ediyorsan ayrıntıları incele.", href: "/calismalar/numeroloji", image: "/images/services/numeroloji-yazisiz-altin.webp", alt: "Işıyan kalbin çevresinde 1’den 9’a uzanan numeroloji çarkı" },
   { type: "sarkac", title: "Aşk Sarkaç Uyumlaması", description: "Kalp çakrasına odaklı, niyet temelli sarkaç çalışması.", popup: "Aşk ve ilişkinle ilgili sorularını dinler, kalp çakrasına odaklanırız. Sarkaç aşk alanındaki ihtiyacına göre uyumlanır; sen niyetini kendi sözlerinle kurduğunda dönüş hareketi, belirlediğin konuya yönelik iptal çalışmasına eşlik eder.", href: "/calismalar/sarkac", image: "/images/services/ask-sarkac-gold.webp", alt: "Aşk niyeti çemberi üzerinde tutulan gül kuvars sarkaç", price: "1.000 TL", duration: "30 dakika" },
 ];
@@ -40,7 +46,20 @@ export default function GoldlinkResonances({ home = false, standalone = false }:
     </div>
     <dialog ref={readingDialog} className={s.dialog} aria-labelledby="reading-service-title" onClose={()=>{setSelectedReading(null); opener.current?.focus({preventScroll:true});}} onClick={e=>{if(e.target===e.currentTarget)readingDialog.current?.close();}}>
       {reading && <><header className={s.dialogHead}><div><p>AŞK VE İLİŞKİ ODAĞINDA</p><h2 id="reading-service-title">{reading.title}</h2></div><button className={s.close} type="button" onClick={()=>readingDialog.current?.close()} aria-label="Çalışma penceresini kapat">×</button></header>
-        <div className={s.book}><p className={s.servicePopup}>{reading.popup}</p>{reading.duration && reading.price && <p className={s.servicePrice}>{reading.duration} · {reading.price}</p>}<Link className={s.serviceAction} href={reading.href}>Çalışma sayfasını incele <span aria-hidden="true">↗</span></Link></div></>}
+        <div className={s.book}>
+          <p className={s.servicePopup}>{reading.popup}</p>
+          {reading.offers && <section className={s.readingDetails} aria-label="Aşk Tarotu seçenekleri">
+            <h3>Çalışma seçenekleri</h3>
+            {reading.offers.map((offer) => <div className={s.readingOffer} key={offer.title}>
+              <strong>{offer.title}</strong><ul>{offer.options.map((option) => <li key={option}>{option}</li>)}</ul>
+            </div>)}
+            <p>Görüşmeler sesli veya WhatsApp üzerinden görüntülü yapılır. Açılım türünü seçtikten sonra Shopier’de satın alma adımını tamamlayabilirsin.</p>
+          </section>}
+          {reading.duration && reading.price && <p className={s.servicePrice}>{reading.duration} · {reading.price}</p>}
+          {reading.type === "tarot"
+            ? <a className={s.serviceAction} href={reading.href} target="_blank" rel="noopener noreferrer">Shopier’den satın al <span aria-hidden="true">↗</span></a>
+            : <a className={s.serviceAction} href={reading.href}>Çalışma sayfasını incele <span aria-hidden="true">↗</span></a>}
+        </div></>}
     </dialog>
     <dialog ref={dialog} className={`${s.dialog} ${selected ? s[selected] : ""}`} aria-labelledby="personal-story-title" onClose={()=>opener.current?.focus({preventScroll:true})}>
       {item && story && pack && <><header className={s.dialogHead}><div><h2 id="personal-story-title">{item.name}</h2></div><button className={s.close} onClick={()=>dialog.current?.close()} aria-label="Çalışma detayını kapat" autoFocus>×</button></header>
