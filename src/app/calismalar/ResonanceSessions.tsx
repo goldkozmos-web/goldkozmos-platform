@@ -23,7 +23,7 @@ export default function ResonanceSessions({ item, compact = false }: { item: Res
     </div>}
     <div className={s.sessions}>{item.sessions.map(session => <article className={s.session} key={session.name}>
       <p className={s.eyebrow}>ONLINE BİREBİR ÇALIŞMA</p><h3>{session.name}</h3><p className={s.duration}>{session.duration}</p>{session.regularPrice ? <div className={s.priceWrap}><s>{session.regularPrice}</s><span>İndirimli fiyat</span><strong className={s.price}>{session.price}</strong></div> : <strong className={s.price}>{session.price}</strong>}<p className={s.detail}>{session.detail}</p>
-      <a className={s.cta} href={session.shopierUrl || bookingLink(item.name, `${session.name} (${session.duration} · ${session.price})`)} target="_blank" rel="noopener noreferrer">{session.shopierUrl ? `Shopier’de öde · ${session.price}` : "WhatsApp’tan randevu al"} <span aria-hidden="true">↗</span></a>
+      <a className={s.cta} href={session.shopierUrl || bookingLink(item.name, `${session.name} (${session.duration} · ${session.price})`)} target="_blank" rel="noopener noreferrer" data-shopier-context={session.shopierUrl ? "appointment" : undefined}>{session.shopierUrl ? `Shopier’de öde · ${session.price}` : "WhatsApp’tan randevu al"} <span aria-hidden="true">↗</span></a>
     </article>)}</div>
   </section>;
 }
