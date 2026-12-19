@@ -134,3 +134,5 @@
 @media(max-width:700px){.adminInboxThreadMore{flex-basis:34px;width:34px;height:40px;opacity:1}.adminInboxFilters{margin-right:7px;margin-left:7px}.adminInboxFilters button{font-size:8px}.adminInboxEmbedded .adminInboxImportantToggle{padding:6px 7px;font-size:9px}.adminInboxBubble p{font-size:14px}.adminInboxActionMenu{min-width:210px}.adminInboxActionMenu button{min-height:46px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.adminInboxActionMenu{animation:none}}
 
+
+.siteChatDialogAdmin:not([open]){display:none}
