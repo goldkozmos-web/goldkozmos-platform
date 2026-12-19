@@ -84,3 +84,6 @@
 .ebookPrice{color:#805a27;font:700 13px/1.4 Arial,sans-serif}
 .readingBookCover{display:flex;justify-content:center;margin:0 auto 20px}
 .readingBookCover img{display:block;width:120px;height:auto;max-height:155px;object-fit:cover;border:1px solid #c59e5d;border-radius:8px;box-shadow:0 12px 28px #38261e33}
+
+/* Keep the ebook card visually separate from the first individual-work card. */
+.ebookService{margin-bottom:14px}
