@@ -65,7 +65,7 @@ export const groupEvents: readonly GroupEvent[] = [
     spiritualPurpose: "Bir ilişkinin bitişinden sonra yaşanan özlem, kırgınlık ve belirsizlikle baş etmekte zorlanıyorsan, bu grup çalışması duygularına yargısızca alan açman için tasarlanmıştır. Amaç yaşadıklarını yok saymak değil; onları fark ederken kendi ihtiyaçlarını da duyabilmektir.\n\nBuluşmada kalp çakrası odağında ortak bir niyet belirliyor; geçmiş bağların sende bıraktığı duyguları, kendini koruma biçimlerini ve yeniden güvenli bir alan kurma ihtiyacını spiritüel farkındalık çerçevesinde ele alıyoruz. Duygularını paylaşmak zorunda değilsin; çalışma boyunca kendi sınırlarını gözetebilirsin.\n\nBu çalışma ayrılık acısının hemen geçeceğini veya belirli bir sonucu garanti etmez. Kendine zaman tanırken, sana iyi gelen destek ve seçimleri fark etmene eşlik eder.",
     scope: ["Kalp çakrası odağında niyet ve uyumlama", "Ayrılık sonrası duygulara alan açma", "Kendine ve kişisel sınırlarına yeniden yaklaşma", "Kapanış ve bütünlenme"],
     suitableFor: "Ayrılık sürecindeysen veya geçmiş ilişkinden kalan duygularla baş etmekte zorlanıyorsan, bu buluşmada kendine zaman ayırabilirsin.",
-  },,
+  },
   {
     id: "ayrilik-sifasi-20261227", title: "Ayrılık Şifası",
     cover: { src: "/images/group-events/ayrilik-sifasi-gold-v2.png", alt: "Ayrılık sonrası iyileşmeyi simgeleyen altın ışıklı grup çalışması görseli" },
