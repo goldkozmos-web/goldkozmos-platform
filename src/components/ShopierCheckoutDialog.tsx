@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/shopier-checkout.css";
 
-type CheckoutItem = { href: string; title: string; price: string | null };
+type CheckoutItem = { href: string; title: string; price: string | null; context: "appointment" | "group" | "generic" };
 
 function getCheckoutItem(anchor: HTMLAnchorElement): CheckoutItem | null {
   try {
@@ -33,17 +33,21 @@ export default function ShopierCheckoutDialog() {
   const isDigitalBook = item ? (/goldbook|kitap|pdf|manifestosu/i.test(item.title) || item.href.includes("/47631093")) : false;
 
   useEffect(() => {
-    function openCheckout(href: string, opener: HTMLElement | null, details?: { title?: string; price?: string }) {
+    function openCheckout(href: string, opener: HTMLElement | null, details?: { title?: string; price?: string; context?: "appointment" | "group" | "generic" }) {
       const anchor = document.createElement("a");
       anchor.href = href;
       const checkout = getCheckoutItem(anchor);
       if (!checkout || window.location.pathname.startsWith("/admin")) return;
 
+      const title = details?.title?.trim() || checkout.title;
+      const context = details?.context || checkout.context;
+      const digitalBook = /goldbook|kitap|pdf|manifestosu/i.test(title) || href.includes("/47631093");
       openerRef.current = opener;
-      setCheckoutStarted(false);
+      setCheckoutStarted(context !== "appointment" && !digitalBook);
       setItem({
         ...checkout,
-        title: details?.title?.trim() || checkout.title,
+        context,
+        title,
         price: details?.price?.trim() || checkout.price,
       });
     }
@@ -55,11 +59,12 @@ export default function ShopierCheckoutDialog() {
       const checkout = getCheckoutItem(anchor);
       if (!checkout || window.location.pathname.startsWith("/admin")) return;
       event.preventDefault();
-      openCheckout(checkout.href, anchor);
+      const context = anchor.dataset.shopierContext === "appointment" ? "appointment" : anchor.dataset.shopierContext === "group" ? "group" : "generic";
+      openCheckout(checkout.href, anchor, { context });
     }
 
     function handleProgrammaticCheckout(event: Event) {
-      const detail = (event as CustomEvent<{ href?: string; title?: string; price?: string }>).detail;
+      const detail = (event as CustomEvent<{ href?: string; title?: string; price?: string; context?: "appointment" | "group" | "generic" }>).detail;
       if (typeof detail?.href === "string") {
         void openCheckout(detail.href, document.activeElement instanceof HTMLElement ? document.activeElement : null, detail);
       }
@@ -121,7 +126,7 @@ export default function ShopierCheckoutDialog() {
               </div>
 
               <footer className="shopierCheckoutFooter">
-                <p>{isDigitalBook ? <>PDF, satın alımda kullandığın e-posta adresine gönderilir. E-posta ulaşmazsa <a href="https://wa.me/905054722153?text=Merhaba%2C%20A%C5%9Fk%20Manifestosu%20PDF%27si%20e-postama%20ula%C5%9Fmad%C4%B1." target="_blank" rel="noopener noreferrer">WhatsApp’tan bana ulaş</a>; kitabı hemen göndereceğim.</> : "Ödeme Shopier ekranında tamamlanır. Sonrasındaki randevu ve çalışma ayrıntılarını WhatsApp üzerinden seninle manuel olarak netleştiririz."}</p>
+                <p>{isDigitalBook ? <>PDF, satın alımda kullandığın e-posta adresine gönderilir. E-posta ulaşmazsa <a href="https://wa.me/905054722153?text=Merhaba%2C%20A%C5%9Fk%20Manifestosu%20PDF%27si%20e-postama%20ula%C5%9Fmad%C4%B1." target="_blank" rel="noopener noreferrer">WhatsApp’tan bana ulaş</a>; kitabı hemen göndereceğim.</> : item.context === "group" ? "Grup çalışmasına katılım ve bağlantı bilgileri ödeme sonrası kayıt sürecinde paylaşılır." : item.context === "appointment" ? "Ödeme Shopier ekranında tamamlanır. Sonrasındaki randevu ve çalışma ayrıntılarını WhatsApp üzerinden seninle manuel olarak netleştiririz." : "Ödeme Shopier ekranında tamamlanır. Satın alma ve teslimat ayrıntıları Shopier ödeme adımında yer alır."}</p>
                 <a href={item.href} target="_blank" rel="noopener noreferrer" data-shopier-external>
                   Ekran açılmazsa Shopier’i yeni sekmede aç
                 </a>
