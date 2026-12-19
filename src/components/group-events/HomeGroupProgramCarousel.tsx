@@ -3,27 +3,22 @@
 import Image from "next/image";
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
-import { GOLDKOZMOS_WHATSAPP_CHAT } from "../../lib/appointments";
-import { groupEventAmountKurus, groupEventPrice, groupEvents, formatGroupEventDate, formatGroupEventTime } from "../../data/groupEvents";
+import { groupEventAmountKurus, groupEvents, formatGroupEventDate, formatGroupEventTime, formatGroupEventDuration, formatGroupPrice } from "../../data/groupEvents";
 import { recurringGroupPrograms } from "./RecurringGroupProgramCatalog";
 import s from "./HomeGroupProgramCarousel.module.css";
 
+const now = () => Date.now();
+
 export default function HomeGroupProgramCarousel() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [activeProgram, setActiveProgram] = useState<(typeof recurringGroupPrograms)[number] | null>(null);
+  const [currentTime, setCurrentTime] = useState(now);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
-  const touchStartX = useRef<number | null>(null);
-  const ignoreClick = useRef(false);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % recurringGroupPrograms.length);
-    }, 4200);
+    const timer = window.setInterval(() => setCurrentTime(now()), 30_000);
     return () => window.clearInterval(timer);
-  }, [paused, activeProgram]);
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -38,35 +33,92 @@ export default function HomeGroupProgramCarousel() {
     };
   }, [activeProgram]);
 
-  function joinHref(title: string) {
-    const url = new URL(GOLDKOZMOS_WHATSAPP_CHAT);
-    url.searchParams.set("text", `Merhaba, ${title} grup çalışmasına katılmak istiyorum. Bu ayın tarihini ve kayıt adımlarını paylaşır mısınız?`);
-    return url.toString();
+  const upcomingEvents = groupEvents
+    .filter((event) => Date.parse(event.startsAt) > currentTime)
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+  const activeItems = recurringGroupPrograms.flatMap((program) => {
+    const event = upcomingEvents.find((item) => item.title === program.title);
+    return event ? [{ program, event }] : [];
+  }).sort((a, b) => Date.parse(a.event.startsAt) - Date.parse(b.event.startsAt));
+  const soonPrograms = recurringGroupPrograms.filter(
+    (program) => !activeItems.some(({ program: active }) => active.title === program.title),
+  );
+
+  function openDetails(program: (typeof recurringGroupPrograms)[number], opener: HTMLButtonElement) {
+    openerRef.current = opener;
+    setActiveProgram(program);
   }
 
   return <>
-  <div className={s.carousel} role="region" aria-label="Her ay tekrarlanan grup çalışmaları" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }} onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => { if (touchStartX.current === null) return; const delta = event.changedTouches[0].clientX - touchStartX.current; touchStartX.current = null; if (Math.abs(delta) > 38) { setActiveIndex((current) => (current + (delta < 0 ? 1 : -1) + recurringGroupPrograms.length) % recurringGroupPrograms.length); ignoreClick.current = true; window.setTimeout(() => { ignoreClick.current = false; }, 450); } }}>
-    {([-1, 0, 1] as const).map((offset) => {
-      const index = (activeIndex + offset + recurringGroupPrograms.length) % recurringGroupPrograms.length;
-      const program = recurringGroupPrograms[index];
-      const position = offset === 0 ? s.center : offset < 0 ? s.left : s.right;
-      const scheduledEvent = groupEvents.filter((event) => Date.parse(event.startsAt) > Date.now()).find((event) => event.title === program.title);
-      const cardPriceKurus = scheduledEvent ? groupEventAmountKurus(scheduledEvent) : groupEventPrice(1).totalKurus;
-      return <button key={program.title} type="button" ref={offset === 0 ? openerRef : undefined} className={`${s.card} ${position}`} aria-label={`${program.title} grup çalışması hakkında bilgi al`} onClick={(event) => { if (!ignoreClick.current) { openerRef.current = event.currentTarget; setActiveProgram(program); } }}>
-        <span className={s.cardVisual}><Image src={program.image} alt={program.alt} fill sizes="(max-width: 650px) 44vw, 260px" /><span>{program.title}</span></span>
-        <span className={s.cardInfo}><span>{program.description}</span><small className={s.cardMeta}>{scheduledEvent ? `${formatGroupEventDate(scheduledEvent.startsAt)} · ${formatGroupEventTime(scheduledEvent.startsAt)} · Google Meet` : "Google Meet · canlı grup buluşması"}</small><span><strong>{new Intl.NumberFormat("tr-TR").format(cardPriceKurus / 100)} TL</strong><b>Devamını gör <i aria-hidden="true">↗</i></b></span></span>
-      </button>;
-    })}
-    <div className={s.controls} role="group" aria-label="Grup çalışması görselini seç">
-      {recurringGroupPrograms.map((program, index) => <button key={program.title} type="button" className={activeIndex === index ? s.activeDot : s.dot} onClick={() => setActiveIndex(index)} aria-label={`${program.title} görselini göster`} aria-pressed={activeIndex === index} />)}
-    </div>
-  </div>
-  {activeProgram && createPortal(<dialog className={s.dialog} ref={dialogRef} aria-labelledby="home-group-program-title" onCancel={(event) => { event.preventDefault(); setActiveProgram(null); }} onClose={() => setActiveProgram(null)} onClick={(event) => { if (event.target === event.currentTarget) setActiveProgram(null); }}>
-    <article className={s.dialogContent}>
-      <header className={s.dialogHeader}><Image className={s.dialogAvatar} src={activeProgram.image} alt={activeProgram.alt} width={72} height={72} sizes="72px" /><div className={s.dialogTitle}><p>AYLIK GRUP BULUŞMASI</p><h2 id="home-group-program-title">{activeProgram.title}</h2></div><button type="button" aria-label="Bilgi penceresini kapat" onClick={() => setActiveProgram(null)}>×</button></header>
-      <div className={s.dialogBody}><p>{activeProgram.intro}</p><p>{activeProgram.approach}</p><h3>Çalışmanın içeriği</h3><ul>{activeProgram.content.map((item) => <li key={item}>{item}</li>)}</ul><h3>Çalışmanın amacı</h3><ul>{activeProgram.purpose.map((item) => <li key={item}>{item}</li>)}</ul></div>
-      <a className={s.dialogJoin} href={joinHref(activeProgram.title)} target="_blank" rel="noopener noreferrer">Çalışmaya katıl <span aria-hidden="true">↗</span></a>
-    </article>
-  </dialog>, document.body)}
+    <section className={s.programSections} aria-label="Aylık grup çalışmaları">
+      <header className={s.sectionHeading}>
+        <p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p>
+        <h2>Yaklaşan grup çalışmaları</h2>
+        <span>Katılımı açık buluşmalar ve yakında başlayacak çalışmalar</span>
+      </header>
+
+      {activeItems.length > 0 ? <section className={s.activeSection} aria-labelledby="active-group-heading">
+        <div className={s.subheading}>
+          <span className={s.liveDot} aria-hidden="true" />
+          <h3 id="active-group-heading">Katılım açık</h3>
+        </div>
+        <div className={s.activeGrid}>
+          {activeItems.map(({ program, event }) => <article className={s.eventCard} key={event.id}>
+            <div className={s.eventMedia}>
+              <Image src={program.image} alt={program.alt} fill sizes="(max-width: 700px) 88vw, 420px" />
+              <span className={s.openBadge}>Kayıt açık</span>
+            </div>
+            <div className={s.eventContent}>
+              <p className={s.eventEyebrow}>AYLIK GRUP ÇALIŞMASI</p>
+              <h3>{program.title}</h3>
+              <p className={s.eventDescription}>{program.description}</p>
+              <dl className={s.eventFacts}>
+                <div><dt>Tarih</dt><dd>{formatGroupEventDate(event.startsAt)}</dd></div>
+                <div><dt>Saat</dt><dd>{formatGroupEventTime(event.startsAt)} · Türkiye saati</dd></div>
+                <div><dt>Yer ve süre</dt><dd>Google Meet · {formatGroupEventDuration(event)}</dd></div>
+                <div><dt>Katılım</dt><dd>{formatGroupPrice(groupEventAmountKurus(event))}</dd></div>
+              </dl>
+              <div className={s.eventActions}>
+                <button className={s.detailsButton} type="button" onClick={(e) => openDetails(program, e.currentTarget)}>Çalışma detayları</button>
+                {event.shopierUrl
+                  ? <a className={s.shopierButton} href={event.shopierUrl} target="_blank" rel="noopener noreferrer">Shopier’den katıl <span aria-hidden="true">↗</span></a>
+                  : <span className={s.shopierMissing} aria-label="Bu etkinlik için Shopier ödeme bağlantısı henüz eklenmedi">Shopier bağlantısı hazırlanıyor</span>}
+              </div>
+            </div>
+          </article>)}
+        </div>
+      </section> : <p className={s.noActive}>Şu anda kayıt alınan bir grup çalışması bulunmuyor. Yeni tarihleri yakında burada duyuracağız.</p>}
+
+      {soonPrograms.length > 0 && <section className={s.soonSection} aria-labelledby="soon-group-heading">
+        <div className={s.subheading}>
+          <h3 id="soon-group-heading">Yakında açılacak</h3>
+          <span>Yeni tarihleri duyuracağız</span>
+        </div>
+        <div className={s.soonGrid}>
+          {soonPrograms.map((program) => <article className={s.soonCard} key={program.title}>
+            <Image src={program.image} alt={program.alt} width={76} height={76} sizes="76px" />
+            <div className={s.soonCopy}>
+              <span className={s.soonBadge}>YAKINDA AÇILACAK</span>
+              <h4>{program.title}</h4>
+              <p>{program.description}</p>
+              <button type="button" className={s.soonDetails} onClick={(e) => openDetails(program, e.currentTarget)}>Çalışmayı tanı <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>)}
+        </div>
+      </section>}
+    </section>
+
+    {activeProgram && createPortal(<dialog className={s.dialog} ref={dialogRef} aria-labelledby="home-group-program-title" onCancel={(event) => { event.preventDefault(); setActiveProgram(null); }} onClose={() => setActiveProgram(null)} onClick={(event) => { if (event.target === event.currentTarget) setActiveProgram(null); }}>
+      <article className={s.dialogContent}>
+        <header className={s.dialogHeader}><Image className={s.dialogAvatar} src={activeProgram.image} alt={activeProgram.alt} width={72} height={72} sizes="72px" /><div className={s.dialogTitle}><p>AYLIK GRUP BULUŞMASI</p><h2 id="home-group-program-title">{activeProgram.title}</h2></div><button type="button" aria-label="Bilgi penceresini kapat" onClick={() => setActiveProgram(null)}>×</button></header>
+        <div className={s.dialogBody}><p>{activeProgram.intro}</p><p>{activeProgram.approach}</p><h3>Çalışmanın içeriği</h3><ul>{activeProgram.content.map((item) => <li key={item}>{item}</li>)}</ul><h3>Çalışmanın amacı</h3><ul>{activeProgram.purpose.map((item) => <li key={item}>{item}</li>)}</ul></div>
+        {(() => {
+          const event = upcomingEvents.find((item) => item.title === activeProgram.title);
+          return event?.shopierUrl
+            ? <a className={s.dialogJoin} href={event.shopierUrl} target="_blank" rel="noopener noreferrer">Shopier’den katıl <span aria-hidden="true">↗</span></a>
+            : <div className={s.dialogStatus}>{event ? "Shopier ödeme bağlantısı yakında eklenecek." : "Yeni buluşma tarihi yakında duyurulacak."}</div>;
+        })()}
+      </article>
+    </dialog>, document.body)}
   </>;
 }
