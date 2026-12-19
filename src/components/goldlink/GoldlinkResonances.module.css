@@ -75,3 +75,12 @@
 .readingOffer li{padding:7px 10px;border:1px solid #d3b27477;border-radius:999px;background:#f4e7cc;color:#634a2e;font:13px/1.4 Arial,sans-serif}
 .readingDetails>p{margin:14px 0 0;color:#69503a;font:14px/1.7 Arial,sans-serif}
 .book .serviceAction{margin-top:20px}
+
+.ebookService{border-color:#e3bd69;background:radial-gradient(ellipse at 100% 0,#e5bd6945,transparent 55%),linear-gradient(125deg,#f2e3c3,#dfc28d);color:#392819;box-shadow:0 12px 30px #1a100b45,inset 0 1px #fff9e8}
+.ebookService .readingServiceArt{width:72px;height:78px;border-radius:9px;border-color:#b78d48}
+.ebookService .readingServiceCopy strong{color:#392819;font-weight:500}
+.ebookService .readingServiceCopy>span{color:#665039}
+.ebookService .readingServiceArrow{background:linear-gradient(145deg,#f6dc98,#c29443);color:#382516}
+.ebookPrice{color:#805a27;font:700 13px/1.4 Arial,sans-serif}
+.readingBookCover{display:flex;justify-content:center;margin:0 auto 20px}
+.readingBookCover img{display:block;width:120px;height:auto;max-height:155px;object-fit:cover;border:1px solid #c59e5d;border-radius:8px;box-shadow:0 12px 28px #38261e33}
