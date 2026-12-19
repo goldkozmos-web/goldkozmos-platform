@@ -81,7 +81,7 @@ export default function HomeGroupProgramCarousel() {
               <div className={s.eventActions}>
                 <button className={s.detailsButton} type="button" onClick={(e) => openDetails(program, e.currentTarget)}>Çalışma detayları</button>
                 {event.shopierUrl
-                  ? <a className={s.shopierButton} href={event.shopierUrl} target="_blank" rel="noopener noreferrer">Shopier’den katıl <span aria-hidden="true">↗</span></a>
+                  ? <a className={s.shopierButton} href={event.shopierUrl} target="_blank" rel="noopener noreferrer" data-shopier-context="group">Shopier’den katıl <span aria-hidden="true">↗</span></a>
                   : <span className={s.shopierMissing} aria-label="Bu etkinlik için Shopier ödeme bağlantısı henüz eklenmedi">Shopier bağlantısı hazırlanıyor</span>}
               </div>
             </div>
@@ -115,7 +115,7 @@ export default function HomeGroupProgramCarousel() {
         {(() => {
           const event = upcomingEvents.find((item) => item.title === activeProgram.title);
           return event?.shopierUrl
-            ? <a className={s.dialogJoin} href={event.shopierUrl} target="_blank" rel="noopener noreferrer">Shopier’den katıl <span aria-hidden="true">↗</span></a>
+            ? <a className={s.dialogJoin} href={event.shopierUrl} target="_blank" rel="noopener noreferrer" data-shopier-context="group">Shopier’den katıl <span aria-hidden="true">↗</span></a>
             : <div className={s.dialogStatus}>{event ? "Shopier ödeme bağlantısı yakında eklenecek." : "Yeni buluşma tarihi yakında duyurulacak."}</div>;
         })()}
       </article>
