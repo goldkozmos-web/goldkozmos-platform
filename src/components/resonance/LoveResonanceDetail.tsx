@@ -72,7 +72,7 @@ export default function LoveResonanceDetail() {
                 <div><dt>Günlük çalışma</dt><dd>80 dakika</dd></div>
                 <div><dt>Toplam süre</dt><dd>400 dakika</dd></div>
               </dl>
-              <a href={intensiveShopierUrl} target="_blank" rel="noopener noreferrer" className={s.cta}>
+              <a href={intensiveShopierUrl} target="_blank" rel="noopener noreferrer" className={s.cta} data-shopier-context="appointment">
                 Hemen satın al <span aria-hidden="true">↗</span>
               </a>
               <p className={s.sessionDescription}>Partner, evlilik veya kalıcı ilişki garantisi verilmez. Spiritüel farkındalık çalışmasıdır; tıbbi ya da psikolojik tedavinin yerine geçmez.</p>
