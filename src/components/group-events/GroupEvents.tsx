@@ -36,7 +36,7 @@ export default function GroupEvents({ enabledSelections, bankEnabled, manualChec
   const calendarAnchor = groupEvents.find(event => Date.parse(event.startsAt) > now)?.startsAt ?? groupEvents[0].startsAt;
   const calendarMonth = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", month: "long", year: "numeric" }).format(new Date(calendarAnchor));
   const upcomingEvents = groupEvents.filter(event => Date.parse(event.startsAt) > now).sort((a,b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
-  const displayedEvents = goldlink ? upcomingEvents.slice(0,1) : groupEvents;
+  const displayedEvents = goldlink ? upcomingEvents : groupEvents;
   const approved = status?.paymentStatus === "paid" && status.approved;
   const available = !!selection &&
     (manualCheckout ? whatsappEnabled : paymentMethod === "bank_transfer" ? bankEnabled : enabledSelections.includes(selection.key)) &&
