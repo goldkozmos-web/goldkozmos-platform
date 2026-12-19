@@ -508,3 +508,5 @@
 .salesPanel .salesPanelBody .grid>.card>.schedule .scheduleDate{color:#39291b}
 .salesPanel .salesPanelBody .grid>.card>.schedule .scheduleTime time{color:#39291b}
 .salesPanel .salesPanelBody .grid>.card>.schedule .scheduleTime small{color:#766347}
+
+.salesPanel .salesPanelBody .grid>.card>.eventFacts,.salesPanel .salesPanelBody .grid>.card>.eventFacts span{color:#57452e}
