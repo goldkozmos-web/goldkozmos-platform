@@ -24,8 +24,8 @@ export async function GET(request: Request) {
   } catch (error) {
     return NextResponse.json({ error: (error as Error).message }, { status: 400, headers });
   }
-  let query = client.from("site_events").select("id, visitor_key, path, source, country, region, city, created_at")
-    .eq("kind", "page").not("visitor_key", "like", "gkmem_%")
+  let query = client.from("site_events").select("id, visitor_key, kind, path, source, href, country, region, city, created_at")
+    .in("kind", ["page", "whatsapp", "purchase", "appointment"]).not("visitor_key", "like", "gkmem_%")
     .not("visitor_key", "like", `gklive:${access.actor.id}:%`)
     .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(101);
   if (since) query = query.gte("created_at", since);
@@ -47,7 +47,7 @@ export async function GET(request: Request) {
     if (person?.role === "admin") return [];
     return [{ id: row.id, label: identity.userId ? person?.display_name || "Üye" : "Ziyaretçi", member: Boolean(identity.userId),
       code: createHash("sha256").update(identity.visitorId).digest("hex").slice(0, 8).toUpperCase(),
-      at: row.created_at, path: (row.path || "/").split(/[?#]/)[0], source: row.source || "Direkt", location: describeLocation(row.city, row.region, row.country) }];
+      at: row.created_at, kind: row.kind, path: (row.path || "/").split(/[?#]/)[0], source: row.source || "Direkt", location: describeLocation(row.city, row.region, row.country), href: row.href || null }];
   });
   const last = page.at(-1);
   return NextResponse.json({ rows, next: events.data!.length > 100 && last ? `${last.created_at}|${last.id}` : null, updatedAt: new Date().toISOString() }, { headers });
