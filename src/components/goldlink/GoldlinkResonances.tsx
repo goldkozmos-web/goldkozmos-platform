@@ -87,7 +87,7 @@ export default function GoldlinkResonances({ home = false, standalone = false }:
           <p className={s.offerEyebrow}>5 GÜNLÜK YOĞUN ÇALIŞMA · AŞK VE İLİŞKİ ODAĞINDA</p><h3>{pack?.name}</h3>
           <dl className={s.offerFacts}><div><dt>Program</dt><dd>{pack.duration}</dd><small>Art arda 5 gün · Toplam 400 dakika</small></div><div><dt>Toplam program ücreti</dt><dd className={`${s.offerAmount} ${s.offerDiscount}`}><s>{pack.regularPrice}</s><span>İNDİRİMLİ FİYAT</span><strong>{pack.price}</strong></dd><small>5 günün tamamı için</small></div></dl>
           <p>Her gün 80 dakikalık birebir görüşme ve ihtiyacına göre şekillenen çalışma.</p>
-          <a href={pack.shopierUrl} aria-label="5 Günlük Yoğun Çalışma için Shopier ödeme penceresini aç">Shopier’de öde · {pack.price} <span aria-hidden="true">↗</span></a>
+          <a href={pack.shopierUrl} data-shopier-context="appointment" aria-label="5 Günlük Yoğun Çalışma için Shopier ödeme penceresini aç">Shopier’de öde · {pack.price} <span aria-hidden="true">↗</span></a>
         </section>
       </div>
       </div></>}
