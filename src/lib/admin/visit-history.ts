@@ -1,5 +1,6 @@
 export type VisitPeriod = "today" | "7" | "30" | "90" | "all";
-export type VisitHistoryRow = { id: string; label: string; code: string; member: boolean; at: string; path: string; source: string; location: string };
+export type VisitHistoryKind = "page" | "whatsapp" | "purchase" | "appointment";
+export type VisitHistoryRow = { id: string; label: string; code: string; member: boolean; at: string; kind: VisitHistoryKind; path: string; source: string; location: string; href: string | null };
 export type VisitHistoryPage = { rows: VisitHistoryRow[]; next: string | null; updatedAt: string };
 
 export function isDeploymentTraffic(source: string | null) {
