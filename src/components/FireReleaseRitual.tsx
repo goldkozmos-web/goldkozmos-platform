@@ -35,7 +35,7 @@ export default function FireReleaseRitual() {
       setBurning(false);
       setReleased(true);
       timer.current = null;
-    }, reducedMotion ? 250 : 1900);
+    }, reducedMotion ? 250 : 2600);
   }
 
   return (
@@ -63,8 +63,9 @@ export default function FireReleaseRitual() {
             <p className={styles.status} aria-live="polite">{released ? "Bıraktın. Şimdi kendine biraz alan aç." : burning ? "Yazın ateşte çözülüyor…" : ""}</p>
           </div>
 
-          <div className={`${styles.fireStage}${burning ? ` ${styles.isBurning}` : ""}${released ? ` ${styles.isReleased}` : ""}`} aria-hidden="true">
+          <div className={`${styles.fireStage}${burning ? ` ${styles.isBurning}` : ""}${released ? ` ${styles.isReleased}` : ""}`} aria-hidden={!burning && !released}>
             <div className={styles.stars}><i/><i/><i/><i/></div>
+            <p className={styles.overlayMessage}>{burning ? "Şimdi bırakıyorum" : "Yazın ateşte çözülüyor"}</p>
             <div className={styles.smoke}><i/><i/><i/></div>
             <div className={styles.paper}>{burning ? burnedText : <span>Yazdıkların burada<br/>ateşe bırakılacak</span>}</div>
             <div className={styles.flames}><i/><i/><i/><b/></div>
