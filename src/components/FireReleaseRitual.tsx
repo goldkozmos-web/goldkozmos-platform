@@ -65,8 +65,10 @@ export default function FireReleaseRitual() {
 
           <div className={`${styles.fireStage}${burning ? ` ${styles.isBurning}` : ""}${released ? ` ${styles.isReleased}` : ""}`} aria-hidden="true">
             <div className={styles.stars}><i/><i/><i/><i/></div>
+            <div className={styles.smoke}><i/><i/><i/></div>
             <div className={styles.paper}>{burning ? burnedText : <span>Yazdıkların burada<br/>ateşe bırakılacak</span>}</div>
             <div className={styles.flames}><i/><i/><i/><b/></div>
+            <div className={styles.embers}><i/><i/><i/><i/><i/><i/></div>
             <div className={styles.fireGlow}/>
             <div className={styles.logs}><i/><i/><b/></div>
             <span className={styles.stageCaption}>{released ? "YERİNİ HAFİFLİĞE BIRAK" : "BIRAKMAK İÇİN HAZIR OLDUĞUNDA"}</span>
