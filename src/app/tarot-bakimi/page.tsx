@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 
 import FooterSection from "../../components/FooterSection";
 import HomeNavbar from "../../components/HomeNavbar";
 import TarotConvert from "../../components/tarot/TarotConvert";
 import TarotReading from "../../components/tarot/TarotReading";
 import TarotSeoCopy from "../../components/tarot/TarotSeoCopy";
+import TarotCareHero from "../../components/tarot/TarotCareHero";
+import TarotOffers from "../../components/tarot/TarotOffers";
 import { SITE_ORIGIN } from "../../lib/site";
 import { tarotCareUrl } from "../../lib/tarot/urls";
+import { tarotOffers } from "../../data/tarot/offers";
 import "../../styles/home.css";
 import "../../styles/tarot-bakimi.css";
 import "../../styles/symbol-library.css";
@@ -19,25 +21,27 @@ const pageUrl = tarotCareUrl();
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Tarot Bakımı | Online Tarot Kartı Seç ve Yorumunu Gör | GoldKozmos",
+      "Online Tarot Bakımı ve Ücretleri | Goldkozmos",
   },
   description:
-    "Online tarot bakımı ile konunu seç, kartlarını çek ve yorumunu keşfet. 78 tarot kartının anlamlarını incele veya kişisel tarot bakımı için randevu oluştur.",
+    "Online aşk tarot bakımı seçeneklerini ve 250 TL’den başlayan ücretleri incele. WhatsApp üzerinden sesli veya görüntülü görüşme için sana uygun açılımı seç.",
   alternates: { canonical: pageUrl },
   openGraph: {
     type: "website",
     locale: "tr_TR",
     url: pageUrl,
     siteName: "Goldkozmos",
-    title: "Tarot Bakımı | GoldKozmos",
+    title: "Online Tarot Bakımı ve Ücretleri | Goldkozmos",
     description:
-      "Konunu seç, kartlarını çek ve mevcut enerjinin sana ne anlattığını keşfet.",
+      "Kişisel tarot açılımlarını, sesli ve görüntülü görüşmeleri ücretleriyle keşfet.",
+    images: [{ url: "/images/services/tarot-yazisiz-altin.webp", width: 1024, height: 1024, alt: "Altın detaylı tarot kartları" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tarot Bakımı | GoldKozmos",
+    title: "Online Tarot Bakımı ve Ücretleri | Goldkozmos",
     description:
-      "Online tarot bakımı, ücretsiz tarot yorumu ve 78 tarot kartının anlamları.",
+      "Aşk tarot açılımlarını ve WhatsApp görüşme ücretlerini incele.",
+    images: ["/images/services/tarot-yazisiz-altin.webp"],
   },
   robots: { index: true, follow: true },
 };
@@ -68,27 +72,43 @@ export default function TarotBakimiPage() {
       name: "Tarot Bakımı",
       url: pageUrl,
       description:
-        "Online tarot bakımı ile konunu seç, kartlarını çek ve yorumunu keşfet.",
+        "Online aşk tarot açılımları, sesli ve görüntülü görüşmeler ve bakım ücretleri.",
       inLanguage: "tr-TR",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Online Tarot Bakımı",
+      serviceType: "Kişiye özel aşk tarot açılımı",
+      url: pageUrl,
+      provider: { "@type": "Organization", name: "Goldkozmos", url: SITE_ORIGIN },
+      offers: tarotOffers.map((offer) => ({
+        "@type": "Offer",
+        name: `${offer.name} · ${offer.format}`,
+        price: offer.price,
+        priceCurrency: "TRY",
+        url: `${pageUrl}#tarot-ucretleri`,
+      })),
     },
   ];
 
   return (
     <main className="homeV3Page tarotPage tarotExperiencePage" id="top">
       <HomeNavbar />
-      <header className="symbolHero"><Image className="symbolHeroImage" src="/images/services/tarot-yazisiz-altin.webp" alt="" fill sizes="100vw" preload /><div className="symbolHeroContent"><p className="symbolKicker">GOLDKOZMOS · ÜCRETSİZ TAROT AÇILIMI</p><h1>Bir soru.<br /><em>Üç kart, yeni bir bakış.</em></h1><p>Aklındaki konuya sembollerin diliyle yaklaş. Kartlarını seç, temaları birlikte oku.</p><div className="symbolHeroLinks"><Link href="#tarot-acilimi">Açılıma başla ↓</Link><Link href="/tarot-kartlari">78 kartın anlamı ↗</Link></div></div></header>
+      <TarotCareHero />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="tarotWrap" id="tarot-acilimi">
+      <TarotOffers />
+      <div className="tarotWrap" id="ucretsiz-acilim">
         <nav className="tarotCrumbs" aria-label="Sayfa yolu">
           <Link href="/">Ana Sayfa</Link>
           <span>/</span>
           <span>Tarot Bakımı</span>
         </nav>
-        <p className="tarotEyebrow">GOLDKOZMOS®</p>
-        <h2>Konunu seç, kendine odaklan.</h2>
+        <p className="tarotEyebrow">ÜCRETSİZ TAROT AÇILIMI</p>
+        <h2>Üç kartla kendi açılımını yap.</h2>
         <p className="tarotLead">
           Konunu seç, kartlarını çek ve mevcut enerjinin sana ne anlattığını
           keşfet.
@@ -101,3 +121,4 @@ export default function TarotBakimiPage() {
     </main>
   );
 }
+
