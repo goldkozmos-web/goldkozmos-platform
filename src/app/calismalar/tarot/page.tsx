@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import Navbar from "../../../components/Navbar";
 import FooterSection from "../../../components/FooterSection";
-import TarotPriceCarousel from "./TarotPriceCarousel";
+import TarotOffers from "../../../components/tarot/TarotOffers";
 import "../../../styles/home.css";
 
 const pageUrl = "https://goldkozmos.com/calismalar/tarot";
-const whatsappNumber = "905054722153";
 
 export const metadata: Metadata = {
   title: { absolute: "Aşk Tarotu | Goldkozmos®" },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: "Aşk Tarotu | Goldkozmos®",
     description:
       "Aşk ve ilişkiler üzerine kişiye özel tarot açılımları.",
-    images: [{ url: "/images/services/tarot-yazisiz-altin.webp", width: 1254, height: 1254, alt: "Ay ve yıldız sembollü tarot kartlarını tutan eller, altın ışıklı bir fonda" }],
+    images: [{ url: "/images/services/tarot-yazisiz-altin.webp", width: 1024, height: 1024, alt: "Koyu kahve zeminde altın detaylı tarot kartları" }],
   },
 };
 
@@ -34,7 +34,7 @@ export default function TarotAnalysisPage() {
         <div className="tarotReadHeroArt">
           <img
             src="/images/services/tarot-yazisiz-altin.webp"
-            alt="Ay ve yıldız sembollü tarot kartlarını tutan eller, altın ışıklı bir fonda"
+            alt="Koyu kahve zeminde ay, güneş ve yıldız sembollü altın tarot kartları"
           />
         </div>
         <div className="tarotReadHeroCopy">
@@ -66,18 +66,11 @@ export default function TarotAnalysisPage() {
         </div>
       </section>
 
-      <section className="tarotReadPrices" id="tarot-acilimlari" aria-labelledby="tarot-fiyatlar">
-        <div className="tarotReadPricesInner">
-          <header>
-            <p className="tarotReadEyebrow">KİŞİYE ÖZEL TAROT</p>
-            <h2 id="tarot-fiyatlar">Açılımını <span>seç.</span></h2>
-            <p>İhtiyacına uygun görüşme veya açılımı seç; WhatsApp mesajında talebin hazır olsun.</p>
-          </header>
-          <TarotPriceCarousel whatsappNumber={whatsappNumber} />
-        </div>
-      </section>
+      <div id="tarot-acilimlari"><TarotOffers /></div>
+      <div className="tarotReadIntroInner" style={{ paddingBlock: 24 }}><Link href="/tarot-bakimi#ucretsiz-acilim">Ücretsiz üç kartlık tarot açılımını keşfet →</Link></div>
 
       <FooterSection />
     </main>
   );
 }
+
