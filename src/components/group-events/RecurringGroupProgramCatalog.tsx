@@ -9,8 +9,8 @@ import { useEffect, useRef, useState } from "react";
 export const recurringGroupPrograms = [
   {
     title: "Ayrılık Şifası",
-    image: "/images/group-events/group-ayrilik-sifasi.webp",
-    alt: "Ayrılık sonrası özgürleşmeyi simgeleyen altın ışık ve açılan kuş kafesi",
+    image: "/images/work-art/cinematic-v1/ayrilik-sifasi.webp",
+    alt: "Altın damarlarla onarılmış pembe kuvars kalp ve açılmış zincir",
     description: "Ayrılık sonrası aklından çıkmayan kişiyi, özlemi ve yarım kalmışlık hissini ele al. Geçmişe bağlı yasını fark ederken kalbinde biriken kırgınlıklara alan aç; kendi ihtiyaçlarına dönüp yeni bir sayfaya hazırlan.",
     intro: "Bir ilişkinin ardından hayat devam etse de kalp geçmişte kalabilir. Bu buluşmada, geçmişe bağlı hissettiren duyguları fark etmeye ve kalbinde yeni bir sayfaya yer açmaya odaklanıyoruz.",
     approach: "Anlatım boyunca kendi hikâyenden parçalar bulabilir, ortak niyetle bir araya gelen grubun paylaşım alanından destek alabilirsin.",
@@ -19,8 +19,8 @@ export const recurringGroupPrograms = [
   },
   {
     title: "Kalbini Aşka Aç",
-    image: "/images/group-events/group-kalbini-aska-ac.webp",
-    alt: "Kalp alanında altın ışığı hisseden kadın ve ay sembolleri",
+    image: "/images/work-art/cinematic-v1/kalbini-aska-ac.webp",
+    alt: "Kalp hizasında sıcak altın ışıkla aydınlanan kadın",
     description: "Eski kırgınlıkların, incinme korkusunun ve sevilmeye dair tereddütlerin kalbini nasıl etkilediğini fark et. Kendini korumak için geliştirdiğin kalıpları ve özdeğer ihtiyacını ele al; sevgiye yeniden alan aç.",
     intro: "Bazen incinme korkusu kalbin etrafına duvarlar örer. Bu buluşmada, kendini korumak için geliştirdiğin kalıpları fark etmeye ve sevgiye yeniden alan açmaya odaklanıyoruz.",
     approach: "Anlatım sırasında kendi kalbinden parçalar bulabilir; benzer niyetlerle buluşan grubun ortak paylaşımından destek alabilirsin.",
@@ -29,8 +29,8 @@ export const recurringGroupPrograms = [
   },
   {
     title: "Sarkaç Uyumlaması",
-    image: "/images/group-events/group-sarkac-uyumlamasi.webp",
-    alt: "Gül kuvars sarkaç ve altın ışıklı çalışma alanı",
+    image: "/images/work-art/cinematic-v1/sarkac-uyumlamasi.webp",
+    alt: "Koyu ahşap üzerinde pirinç çember ve gül kuvars sarkaç",
     description: "Gül kuvars sarkaç eşliğinde aşk ve ilişki alanındaki niyetlerini, beklentilerini ve tereddütlerini ele al. Enerji akışını gözlemleyip kalbinin ihtiyaçlarını fark etmeye ve dengeye odaklan.",
     intro: "Sarkaç, enerji üzerine odaklanmak için kullanılan bir araçtır. Bu grup çalışmasında, sarkaç eşliğinde aşk ve ilişki alanındaki niyetlerini ve ihtiyaçlarını keşfetmeye odaklanıyoruz.",
     approach: "Anlatımı dinlerken kendi enerjinden parçalar bulabilir, grubun ortak niyetiyle çalışmaya eşlik edebilirsin.",
@@ -39,8 +39,8 @@ export const recurringGroupPrograms = [
   },
   {
     title: "Enerji Okuması",
-    image: "/images/group-events/group-enerji-okuma.webp",
-    alt: "Enerji alanını ve çakraları simgeleyen altın ışıklı çalışma masası",
+    image: "/images/work-art/cinematic-v1/enerji-okumasi.webp",
+    alt: "Kehribar ışıklı kristal küre ve yakınında bir el",
     description: "İlişkindeki söz ve davranışların sende uyandırdığı hislere birlikte bak. Duyulmadığını, değer görmediğini hissettiğin anları ve kendi sezgilerini ele al; korkularını fark edip ihtiyaçların konusunda netleş.",
     intro: "Bazen hislerimizle düşüncelerimiz birbirine karışabilir. Bu buluşmada, ilişki dinamiklerini gözlemlemeyi ve kendi sezgilerini daha yakından tanımayı birlikte ele alıyoruz.",
     approach: "Anlatımı dinlerken kendi bağından parçalar bulabilir; ortak grup alanında sezgilerini ve hislerini gözlemleyebilirsin.",

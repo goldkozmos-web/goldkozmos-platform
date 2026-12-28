@@ -13,8 +13,8 @@ type WorkDetail = { title: string; image: string; alt: string; eyebrow: string; 
 const workDetails: Record<WorkId, WorkDetail> = {
   ask: {
     title: "Aşk Rezonansı",
-    image: "/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp",
-    alt: "Kalbine odaklanmış bir kadın ve göğsünde parlayan altın ışık halkaları.",
+    image: "/images/work-art/cinematic-v1/ask-rezonansi.webp",
+    alt: "Kalp alanında sıcak ışıkla aydınlanan kadın",
     eyebrow: "BİREBİR KOZMİK ENERJİ ÇALIŞMASI · AŞK VE İLİŞKİLER",
     intro: "",
     sections: [
@@ -32,8 +32,8 @@ const workDetails: Record<WorkId, WorkDetail> = {
   },
   tarot: {
     title: "Aşk Tarotu",
-    image: "/images/services/tarot-yazisiz-altin.webp",
-    alt: "Ay ve yıldız sembollü tarot kartlarını tutan eller, altın ışıklı bir fonda",
+    image: "/images/work-art/cinematic-v1/ask-tarotu.webp",
+    alt: "Koyu kahve kadife üzerinde altın detaylı tarot kartları",
     eyebrow: "AŞK VE İLİŞKİLER ODAĞINDA KİŞİSEL TAROT YORUMU",
     intro: "Partnerinin bilinçaltındaki eğilimlere ve ilişkinizde görünmeyen dinamiklere kartların sembolleriyle bakalım; aranızdaki mevcut durumu, fark etmediğin noktaları ve önündeki olası gelişmeleri birlikte yorumlayalım. Aşk hayatında tekrarlayan döngüler, güven ve yakınlık, ayrılık sonrası duygular ya da yeni bir ilişkiye alan açamama üzerine aklındaki soruları açılıma taşı.",
     sections: [{ title: "Tarot açılımında neler konuşabiliriz?", points: [
@@ -57,8 +57,8 @@ const workDetails: Record<WorkId, WorkDetail> = {
   },
   numeroloji: {
     title: "Aşk Numerolojisi",
-    image: "/images/services/numeroloji-yazisiz-altin.webp",
-    alt: "Işıyan kalbin çevresinde 1’den 9’a uzanan numeroloji çarkı",
+    image: "/images/work-art/cinematic-v1/ask-numerolojisi.webp",
+    alt: "Altın sayı çarkı ve pembe kuvars kalp",
     eyebrow: "İSİM VE DOĞUM TARİHİNDEN KİŞİSEL HARİTA",
     intro: "İsim ve doğum tarihinden hesaplanan sayı haritanı aşk ve ilişkiler üzerinden yorumluyoruz. Yakınlık ve iletişim biçimin, duygusal ihtiyaçların, partnerinle arandaki uyum ve tekrar eden ilişki temaları bu çalışmanın odağında.",
     sections: [{ title: "Aşk numerolojisi analizinde", points: [
@@ -72,8 +72,8 @@ const workDetails: Record<WorkId, WorkDetail> = {
   },
   sarkac: {
     title: "Aşk Sarkaç Uyumlaması",
-    image: "/images/services/ask-sarkac-gold.webp",
-    alt: "Altın ışıklı aşk niyeti çemberinin üzerinde tutulan gül kuvars sarkaç",
+    image: "/images/work-art/cinematic-v1/ask-sarkac.webp",
+    alt: "Altın zincirden sarkan gül kuvars sarkaç",
     eyebrow: "KALP ÇAKRASI ODAKLI · 30 DAKİKA",
     intro: "Aşk ve ilişkine dair sorularını dinliyor, kalp çakrasına odaklanıyoruz. Sarkacı aşk alanındaki ihtiyacına göre uyumluyoruz. Sen niyetini kurduğunda sarkaç kendi ekseninde dönmeye başlıyor; bu dönüş, ilişkinde biriken blokaj ve negatifleri iptal etme çalışmasına eşlik ediyor.",
     sections: [{ title: "Çalışma nasıl ilerliyor?", points: [

@@ -57,7 +57,7 @@ export const groupEvents: readonly GroupEvent[] = [
   },
   {
     id: "ayrilik-sifasi-20261128", title: "Ayrılık Şifası",
-    cover: { src: "/images/group-events/ayrilik-sifasi-gold-v2.png", alt: "Altın damarlarla yeniden birleşen kristal kalp, açılmış zincir ve açan şampanya rengi güller; ayrılık sonrası iyileşmeyi simgeliyor" },
+    cover: { src: "/images/work-art/cinematic-v1/ayrilik-sifasi.webp", alt: "Altın damarlarla onarılmış pembe kuvars kalp ve açılmış zincir" },
     startsAt: "2026-11-28T21:00:00+03:00", productEnv: "SHOPIER_EVENT_AYRILIK_PRODUCT_ID",
     shopierProductId: "53443323", shopierUrl: "https://www.shopier.com/goldkozmos/53443323",
     priceKurus: 30_000, durationRangeMinutes: { min: 60, max: 80 },
@@ -68,7 +68,7 @@ export const groupEvents: readonly GroupEvent[] = [
   },
   {
     id: "ayrilik-sifasi-20261227", title: "Ayrılık Şifası",
-    cover: { src: "/images/group-events/ayrilik-sifasi-gold-v2.png", alt: "Ayrılık sonrası iyileşmeyi simgeleyen altın ışıklı grup çalışması görseli" },
+    cover: { src: "/images/work-art/cinematic-v1/ayrilik-sifasi.webp", alt: "Altın damarlarla onarılmış pembe kuvars kalp ve açılmış zincir" },
     startsAt: "2026-12-27T20:30:00+03:00", productEnv: "SHOPIER_EVENT_AYRILIK_20261227_PRODUCT_ID",
     shopierProductId: "53443323", shopierUrl: "https://www.shopier.com/goldkozmos/53443323",
     priceKurus: 45_000, durationRangeMinutes: { min: 60, max: 80 },
@@ -79,7 +79,7 @@ export const groupEvents: readonly GroupEvent[] = [
   },
   {
     id: "kalbini-aska-ac-20270103", title: "Kalbini Aşka Aç",
-    cover: { src: "/images/group-events/group-kalbini-aska-ac.webp", alt: "Kalp alanında altın ışığı hisseden kadın ve ay sembolleri" },
+    cover: { src: "/images/work-art/cinematic-v1/kalbini-aska-ac.webp", alt: "Kalp hizasında sıcak altın ışıkla aydınlanan kadın" },
     startsAt: "2027-01-03T20:30:00+03:00", productEnv: "SHOPIER_EVENT_KALBINI_ASKA_AC_20270103_PRODUCT_ID",
     shopierProductId: "54449999", shopierUrl: "https://www.shopier.com/goldkozmos/54449999",
     priceKurus: 45_000, durationRangeMinutes: { min: 60, max: 80 },
