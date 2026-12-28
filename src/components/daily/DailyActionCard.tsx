@@ -59,12 +59,12 @@ const SHORTCUT_ARTWORK: Record<string, string> = {
   GoldBook: "/images/platform/goldbook-premium.webp",
   GoldMind: "/images/platform/goldmind-premium.webp",
   GoldRitüel: "/images/home/shortcuts/goldrituel.webp",
-  "Aşk Arketipi": "/images/home/shortcuts/v2/ask-arketipi.webp",
-  "Duygu Rehberin": "/images/home/shortcuts/v2/duygu-rehberin.webp",
-  "Notlarım": "/images/home/shortcuts/v2/notlarim.jpeg",
-  "Rüya Tabirleri": "/images/home/shortcuts/v2/ruya-tabirleri.jpeg",
-  "Tarot bak": "/images/services/tarot-yazisiz-altin.webp",
-  "Burç Uyumu": "/images/home/shortcuts/v2/burc-uyumu.jpeg",
+  "Aşk Arketipi": "/images/home/shortcuts/premium-v4/ask-arketipi.webp",
+  "Duygu Rehberin": "/images/home/shortcuts/premium-v4/duygu-rehberin.webp",
+  "Notlarım": "/images/home/shortcuts/premium-v4/notlarim.webp",
+  "Rüya Tabirleri": "/images/home/shortcuts/premium-v4/ruya-tabirleri.webp",
+  "Tarot bak": "/images/home/shortcuts/premium-v4/tarot.webp",
+  "Burç Uyumu": "/images/home/shortcuts/premium-v4/burc-uyumu.webp",
 };
 
 export default function DailyActionCard({ beforeBrown }: { beforeBrown?: ReactNode }) {
