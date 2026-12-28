@@ -56,6 +56,8 @@ export default function TarotOffers() {
         }}>
           {offers.map((offer, index) => {
             const message = `Merhaba, ${offer.name} (${offer.format}, ${priceLabel(offer.price)}) için bilgi ve randevu almak istiyorum.`;
+            const meetingMinutes = offer.format.match(/^(\d+) dakika/);
+            const duration = meetingMinutes ? `${meetingMinutes[1]} dk` : offer.price <= 600 ? "8–10 dk" : null;
             return <article data-offer key={`${offer.name}-${offer.price}`} className={`${styles.card} ${index === active ? styles.active : ""}`}>
               <div className={styles.art}>
                 <span className={styles.orbit} aria-hidden="true" />
@@ -64,10 +66,13 @@ export default function TarotOffers() {
                 <span className={styles.spark} aria-hidden="true">✦</span>
               </div>
               <div className={styles.copy}>
+                {duration && <div className={styles.duration}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                  <strong>{duration}</strong><span>{meetingMinutes ? "Görüşme süresi" : "Sesli yorum süresi"}</span>
+                </div>}
                 <p className={styles.format}>{offer.format}</p>
                 <h3>{offer.name}</h3>
                 <p className={styles.description}>{offer.description}</p>
-                {offer.price <= 600 && <p className={styles.voiceNote}>Sesli yorum yaklaşık 8–10 dakika sürer.</p>}
                 <div className={styles.bottom}><strong>{priceLabel(offer.price)}</strong>
                   <a href={`https://wa.me/905054722153?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" aria-label={`${offer.name}, ${priceLabel(offer.price)} için WhatsApp’tan yaz`}>WhatsApp’tan yaz <span aria-hidden="true">↗</span></a>
                 </div>
