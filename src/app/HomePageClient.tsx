@@ -9,7 +9,6 @@ import DailyActionCard from "../components/daily/DailyActionCard";
 import DailyMessageExperience from "../components/daily/DailyMessageExperience";
 import HomeNewContentPopup from "../components/home/HomeNewContentPopup";
 import HomeResonanceCarousel from "../components/home/HomeResonanceCarousel";
-import FireReleaseRitual from "../components/FireReleaseRitual";
 import HomeGoldBookPreview from "../components/HomeGoldBookPreview";
 import "../styles/home-hero-actions.css";
 import "../styles/home-connect.css";
@@ -2403,8 +2402,7 @@ return (
       <DailyMessageExperience />
       {upcomingEvents}
       <HomeResonanceCarousel />
-      <FireReleaseRitual />
-      {/* GOLDBOOK */}
+            {/* GOLDBOOK */}
 
       <section
         className="homeV3LibraryHub"
