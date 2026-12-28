@@ -321,3 +321,50 @@
   .artControls{transform:translateY(24px);gap:10px}
   .artTitle{right:8px;bottom:12px;left:8px;font-size:clamp(18px,4.5vw,20px);line-height:1.2}
 }
+
+/* Keep the featured card readable while retaining the two image previews. */
+.section{margin:0!important;padding:12px 0 30px;overflow:visible}
+.catalogHeading{margin:0 auto 18px;padding:20px 0 6px}
+.section .art{
+  box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr) minmax(0,1fr);
+  align-items:center;gap:14px;width:min(100%,1000px);height:auto;min-height:0;aspect-ratio:auto;
+  margin:0 auto;padding:0 20px;overflow:visible;touch-action:pan-y;
+}
+.section .art .artCard{
+  position:relative;inset:auto;display:flex;transform:none;width:100%;height:auto;min-height:0;
+  box-sizing:border-box;align-self:center;border-radius:18px;overflow:hidden;
+}
+.section .art .artCardCenter{z-index:2;box-shadow:0 10px 28px #36241925}
+.section .art .artCardCenter .artCardVisual{flex:none;height:auto;aspect-ratio:2.05/1}
+.section .art .artCardCenter .artCardInfo{display:flex;flex:1;min-height:130px;padding:16px 19px;gap:10px;font:14px/1.55 Arial,sans-serif}
+.section .art .artCardCenter .artCardInfo>span:first-child{-webkit-line-clamp:4}
+.section .art .artCardCenter .artCardMeta{font-size:11px}
+.section .art .artCardCenter .artCardInfo strong{font-size:16px}
+.section .art .artCardCenter .artCardInfo b{font-size:12px;padding:7px 10px}
+.section .art .artCardCenter .artTitle{font-size:clamp(19px,3vw,26px);bottom:14px}
+.section .art .artCardLeft,.section .art .artCardRight{z-index:1;aspect-ratio:2/3;opacity:.86;box-shadow:0 5px 15px #36241920}
+.section .art .artCardLeft .artCardVisual,.section .art .artCardRight .artCardVisual{flex:1;height:100%;width:100%;min-height:0}
+.section .art .artCardLeft .artCardInfo,.section .art .artCardRight .artCardInfo,
+.section .art .artCardLeft .artTitle,.section .art .artCardRight .artTitle{display:none}
+.section .art .artControls{position:static;grid-column:1/-1;transform:none;padding:8px 0 0;gap:11px}
+.section .art .artControls button{position:relative;flex-shrink:0}
+.section + :global(.homeV3LibraryHub){padding-top:32px!important}
+.section + :global(.homeV3LibraryHub) :global(.homeV3LibraryHeading){
+  position:static!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:12px!important;margin:0 auto 24px!important;padding:0 18px!important;text-align:center!important;
+}
+.section + :global(.homeV3LibraryHub) :global(.homeV3LibraryHeading) h2{
+  position:static!important;margin:0!important;line-height:1.2!important;transform:none!important;
+}
+@media(max-width:600px){
+  .section{padding:8px 0 24px}
+  .section .art{grid-template-columns:minmax(0,1fr) minmax(0,6fr) minmax(0,1fr);gap:6px;padding:0 10px}
+  .section .art .artCard{border-radius:13px}
+  .section .art .artCardCenter .artCardVisual{aspect-ratio:1.55/1}
+  .section .art .artCardCenter .artCardInfo{padding:12px;min-height:0;font-size:13px;gap:9px}
+  .section .art .artCardCenter .artCardInfo>span:last-child{flex-wrap:wrap;gap:8px}
+  .section .art .artCardCenter .artCardMeta{font-size:10px}
+  .section .art .artCardCenter .artCardInfo b{font-size:11px;padding:5px 8px}
+  .section .art .artCardCenter .artTitle{font-size:18px}
+  .section .art .artCardLeft,.section .art .artCardRight{aspect-ratio:1/3}
+}
