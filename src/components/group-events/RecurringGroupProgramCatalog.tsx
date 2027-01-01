@@ -8,6 +8,106 @@ import { useEffect, useRef, useState } from "react";
 
 export const recurringGroupPrograms = [
   {
+    "title": "Eski Enerjileri Bırak",
+    "image": "/images/cleansing-cards/arinma.webp",
+    "alt": "Arınma temalı görsel",
+    "description": "Taşımaktan yorulduğun eski duyguları, düşünceleri ve alışkanlıkları fark etmeye alan aç.",
+    "intro": "Geçmişten taşıdığın yükleri ve tekrar eden tepkilerini birlikte gözden geçiriyoruz.",
+    "approach": "Buluşmayı dinlerken kendi deneyimini gözlemleyebilir, ortak niyet alanına sana uygun biçimde eşlik edebilirsin.",
+    "content": [
+      "Eski inançları ve alışkanlıkları fark etme",
+      "Bırakmak istediğin yükleri belirleme",
+      "Yeni niyetlere alan açma"
+    ],
+    "purpose": [
+      "Kendi ihtiyaçlarını daha yakından tanımak",
+      "Seni zorlayan kalıpları fark etmek",
+      "Dengeli bir niyet geliştirmeye alan açmak"
+    ]
+  },
+  {
+    "title": "Karma ve Nazar Arınması",
+    "image": "/energy/karma-temizligi.webp.jpeg",
+    "alt": "Karma arınması temalı görsel",
+    "description": "Karma ve nazar temaları üzerinden seni yoran deneyimleri ve korunma niyetini ele al.",
+    "intro": "Tekrarlayan yaşam temalarını spiritüel bir bakışla değerlendirip kendi sınırlarına odaklanıyoruz.",
+    "approach": "Buluşmayı dinlerken kendi deneyimini gözlemleyebilir, ortak niyet alanına sana uygun biçimde eşlik edebilirsin.",
+    "content": [
+      "Tekrarlayan kalıpları gözlemleme",
+      "Nazar ve korunma niyetini ele alma",
+      "Kişisel sınırları güçlendirmeye odaklanma"
+    ],
+    "purpose": [
+      "Kendi ihtiyaçlarını daha yakından tanımak",
+      "Seni zorlayan kalıpları fark etmek",
+      "Dengeli bir niyet geliştirmeye alan açmak"
+    ]
+  },
+  {
+    "title": "Atalardan Gelen Negatif Bağ Şifası",
+    "image": "/energy/atalardan-gelen-negatif-bag.webp.jpeg",
+    "alt": "Atalardan gelen bağlar temalı görsel",
+    "description": "Aileden taşındığını düşündüğün kalıpları, bağlılıkları ve tekrar eden duyguları keşfet.",
+    "intro": "Aile hikâyenin bugünkü seçimlerinle ilişkisini fark etmeye odaklanıyoruz.",
+    "approach": "Buluşmayı dinlerken kendi deneyimini gözlemleyebilir, ortak niyet alanına sana uygun biçimde eşlik edebilirsin.",
+    "content": [
+      "Aileden gelen inançları fark etme",
+      "Tekrarlayan ilişki ve yaşam kalıpları",
+      "Kendi seçimlerine alan açma"
+    ],
+    "purpose": [
+      "Kendi ihtiyaçlarını daha yakından tanımak",
+      "Seni zorlayan kalıpları fark etmek",
+      "Dengeli bir niyet geliştirmeye alan açmak"
+    ]
+  },
+  {
+    "title": "Mekân Enerji Arınması",
+    "image": "/energy/mekan-enerjisi-temizligi.webp.jpeg",
+    "alt": "Mekân arınması temalı görsel",
+    "description": "Yaşadığın alanla ilişkini, ağırlık hissettiğin ortamları ve yenilenme niyetini ele al.",
+    "intro": "Mekânına dair duyumlarını gözlemleyip sakin ve bilinçli bir alan oluşturma niyetine odaklanıyoruz.",
+    "approach": "Buluşmayı dinlerken kendi deneyimini gözlemleyebilir, ortak niyet alanına sana uygun biçimde eşlik edebilirsin.",
+    "content": [
+      "Mekânda hissettiğin ağırlığı gözlemleme",
+      "Alanını yenileme niyeti",
+      "Günlük yaşam için sakinlik alanı oluşturma"
+    ],
+    "purpose": [
+      "Kendi ihtiyaçlarını daha yakından tanımak",
+      "Seni zorlayan kalıpları fark etmek",
+      "Dengeli bir niyet geliştirmeye alan açmak"
+    ]
+  },
+  {
+    "title": "Dişil Eril Dengesi",
+    "image": "/energy/disil-eril-enerji-dengeleme.webp.jpeg",
+    "alt": "Dişil ve eril denge temalı görsel",
+    "description": "Alma, verme, harekete geçme ve dinlenme arasındaki dengeyi kendi deneyimin üzerinden keşfet.",
+    "intro": "Dişil ve eril kavramlarını sembolik olarak ele alıp ihtiyaçlarına ve sınırlarına odaklanıyoruz.",
+    "approach": "Buluşmayı dinlerken kendi deneyimini gözlemleyebilir, ortak niyet alanına sana uygun biçimde eşlik edebilirsin.",
+    "content": [
+      "Alma ve verme dengesini gözlemleme",
+      "Eylem ve dinlenme ihtiyaçlarını fark etme",
+      "Kişisel sınırlar ve özdeğer üzerine çalışma"
+    ],
+    "purpose": [
+      "Kendi ihtiyaçlarını daha yakından tanımak",
+      "Seni zorlayan kalıpları fark etmek",
+      "Dengeli bir niyet geliştirmeye alan açmak"
+    ]
+  },
+  {
+    title: "Sarkaç Uyumlaması",
+    image: "/images/work-art/cinematic-v1/sarkac-uyumlamasi.webp",
+    alt: "Koyu ahşap üzerinde pirinç çember ve gül kuvars sarkaç",
+    description: "Gül kuvars sarkaç eşliğinde aşk ve ilişki alanındaki niyetlerini, beklentilerini ve tereddütlerini ele al. Enerji akışını gözlemleyip kalbinin ihtiyaçlarını fark etmeye ve dengeye odaklan.",
+    intro: "Sarkaç, enerji üzerine odaklanmak için kullanılan bir araçtır. Bu grup çalışmasında, sarkaç eşliğinde aşk ve ilişki alanındaki niyetlerini ve ihtiyaçlarını keşfetmeye odaklanıyoruz.",
+    approach: "Anlatımı dinlerken kendi enerjinden parçalar bulabilir, grubun ortak niyetiyle çalışmaya eşlik edebilirsin.",
+    content: ["Sarkaçla çalışma yaklaşımını tanıma", "Aşk ve ilişki alanındaki enerji akışını gözlemleme", "Çakralarda denge ihtiyacını fark etme", "Aşka dair tereddüt ve dirençleri keşfetme", "Sarkaçla arınma ve dengeleme niyeti", "Kalbinin ihtiyaçlarına odaklanma"],
+    purpose: ["Aşk alanındaki ihtiyaçlarını daha net görmek", "Seni zorlayan kalıpları fark etmek", "İlişkilerinde aradığın sevgiye bilinçli şekilde yönelmek"],
+  },
+  {
     title: "Ayrılık Şifası",
     image: "/images/work-art/cinematic-v1/ayrilik-sifasi.webp",
     alt: "Altın damarlarla onarılmış pembe kuvars kalp ve açılmış zincir",
@@ -28,17 +128,61 @@ export const recurringGroupPrograms = [
     purpose: ["Kalbinde güven ve açıklık hissini desteklemek", "Sevgiye dair ihtiyaçlarını fark etmek", "Hak ettiğin sevgiye hayatında alan açmak"],
   },
   {
-    title: "Sarkaç Uyumlaması",
-    image: "/images/work-art/cinematic-v1/sarkac-uyumlamasi.webp",
-    alt: "Koyu ahşap üzerinde pirinç çember ve gül kuvars sarkaç",
-    description: "Gül kuvars sarkaç eşliğinde aşk ve ilişki alanındaki niyetlerini, beklentilerini ve tereddütlerini ele al. Enerji akışını gözlemleyip kalbinin ihtiyaçlarını fark etmeye ve dengeye odaklan.",
-    intro: "Sarkaç, enerji üzerine odaklanmak için kullanılan bir araçtır. Bu grup çalışmasında, sarkaç eşliğinde aşk ve ilişki alanındaki niyetlerini ve ihtiyaçlarını keşfetmeye odaklanıyoruz.",
-    approach: "Anlatımı dinlerken kendi enerjinden parçalar bulabilir, grubun ortak niyetiyle çalışmaya eşlik edebilirsin.",
-    content: ["Sarkaçla çalışma yaklaşımını tanıma", "Aşk ve ilişki alanındaki enerji akışını gözlemleme", "Çakralarda denge ihtiyacını fark etme", "Aşka dair tereddüt ve dirençleri keşfetme", "Sarkaçla arınma ve dengeleme niyeti", "Kalbinin ihtiyaçlarına odaklanma"],
-    purpose: ["Aşk alanındaki ihtiyaçlarını daha net görmek", "Seni zorlayan kalıpları fark etmek", "İlişkilerinde aradığın sevgiye bilinçli şekilde yönelmek"],
+    "title": "Bolluk Bilinci",
+    "image": "/images/calismalar-rezonans/v2/bolluk.webp",
+    "alt": "Bolluk temalı görsel",
+    "description": "Bolluk, hak ediş ve para ile ilişkinde seni sınırlayan düşünceleri fark etmeye alan aç.",
+    "intro": "Alma verme alışkanlıklarını ve bollukla ilgili inançlarını birlikte gözden geçiriyoruz.",
+    "approach": "Buluşmayı dinlerken kendi deneyimini gözlemleyebilir, ortak niyet alanına sana uygun biçimde eşlik edebilirsin.",
+    "content": [
+      "Hak ediş ve özdeğer inançları",
+      "Para ile ilgili tekrar eden düşünceler",
+      "Bolluk niyetini somut adımlarla ilişkilendirme"
+    ],
+    "purpose": [
+      "Kendi ihtiyaçlarını daha yakından tanımak",
+      "Seni zorlayan kalıpları fark etmek",
+      "Dengeli bir niyet geliştirmeye alan açmak"
+    ]
   },
   {
-    title: "Enerji Okuması",
+    "title": "Kozmik Su Uyumlaması",
+    "image": "/images/platform/goldfrekans-premium.webp",
+    "alt": "Frekans ve uyum temalı görsel",
+    "description": "Su ve niyet sembolizmi eşliğinde sakinliğe, akışa ve içsel dengeye odaklan.",
+    "intro": "Kozmik su uyumlamasını spiritüel bir farkındalık buluşması olarak ele alıyoruz.",
+    "approach": "Buluşmayı dinlerken kendi deneyimini gözlemleyebilir, ortak niyet alanına sana uygun biçimde eşlik edebilirsin.",
+    "content": [
+      "Suya niyet etme yaklaşımını tanıma",
+      "Duyguların akışını gözlemleme",
+      "Sakinlik ve denge üzerine odaklanma"
+    ],
+    "purpose": [
+      "Kendi ihtiyaçlarını daha yakından tanımak",
+      "Seni zorlayan kalıpları fark etmek",
+      "Dengeli bir niyet geliştirmeye alan açmak"
+    ]
+  },
+  {
+    "title": "8 Frekans Yüklemesi",
+    "image": "/images/services/8-frekans-yuklemesi-canli-kayit.webp",
+    "alt": "Sekiz frekans temalı görsel",
+    "description": "Aşk, bolluk ve bereket, ilişki, mutluluk, sağlık, huzur, başarı ve güven niyetlerine odaklan.",
+    "intro": "Sekiz tema üzerinden kendi ihtiyaçlarını ve niyetlerini gözlemlediğin bir grup çalışmasıdır. Sağlık teması tıbbi bakımın yerine geçmez.",
+    "approach": "Buluşmayı dinlerken kendi deneyimini gözlemleyebilir, ortak niyet alanına sana uygun biçimde eşlik edebilirsin.",
+    "content": [
+      "Aşk ve ilişki niyetleri",
+      "Bolluk ve bereket, başarı ve güven",
+      "Mutluluk, sağlık ve huzur üzerine farkındalık"
+    ],
+    "purpose": [
+      "Kendi ihtiyaçlarını daha yakından tanımak",
+      "Seni zorlayan kalıpları fark etmek",
+      "Dengeli bir niyet geliştirmeye alan açmak"
+    ]
+  },
+  {
+    title: "Enerji Okuma",
     image: "/images/work-art/cinematic-v1/enerji-okumasi.webp",
     alt: "Kehribar ışıklı kristal küre ve yakınında bir el",
     description: "İlişkindeki söz ve davranışların sende uyandırdığı hislere birlikte bak. Duyulmadığını, değer görmediğini hissettiğin anları ve kendi sezgilerini ele al; korkularını fark edip ihtiyaçların konusunda netleş.",
@@ -46,6 +190,24 @@ export const recurringGroupPrograms = [
     approach: "Anlatımı dinlerken kendi bağından parçalar bulabilir; ortak grup alanında sezgilerini ve hislerini gözlemleyebilirsin.",
     content: ["Sezgi ve içgörü üzerine odaklanma", "İlişkideki bağın sende uyandırdığı hisleri fark etme", "Sözler ve davranışlar arasındaki uyumu gözlemleme", "Karşı tarafın niyetine dair kendi algını değerlendirme", "Korkularla sezgileri birbirinden ayırmaya çalışma", "Kozmik enerjiyle sezgisel farkındalık çalışması"],
     purpose: ["İlişki dinamiklerine daha net bakmak", "Kendi sezgilerine güvenmeyi desteklemek", "İhtiyaçlarına uygun kararları değerlendirmek"],
+  },
+  {
+    "title": "Kozmik Chi",
+    "image": "/images/page-heroes/kozmik-enerji.webp",
+    "alt": "Kozmik enerji temalı görsel",
+    "description": "Kozmik chi yaklaşımıyla içsel denge, canlılık ve enerji farkındalığına alan aç.",
+    "intro": "Nefes ve niyet üzerine odaklanan spiritüel bir grup deneyimini birlikte ele alıyoruz.",
+    "approach": "Buluşmayı dinlerken kendi deneyimini gözlemleyebilir, ortak niyet alanına sana uygun biçimde eşlik edebilirsin.",
+    "content": [
+      "Nefes ve beden farkındalığı",
+      "Enerji akışı üzerine odaklanma",
+      "Günlük yaşamda denge niyeti"
+    ],
+    "purpose": [
+      "Kendi ihtiyaçlarını daha yakından tanımak",
+      "Seni zorlayan kalıpları fark etmek",
+      "Dengeli bir niyet geliştirmeye alan açmak"
+    ]
   },
 ];
 
@@ -76,15 +238,15 @@ export default function RecurringGroupProgramCatalog() {
   return <section className={s.programCatalog} id="aylik-grup-calismalari" aria-labelledby="group-programs-title">
     <header className={s.programCatalogHeading}>
       <p>HER AY YENİDEN BULUŞUYORUZ</p>
-      <h2 id="group-programs-title">Aylık grup çalışmaları</h2>
+      <h2 id="group-programs-title">Enerji Rezonansı Grup Çalışmaları</h2>
       <span>İçeriği keşfet; merak ettiklerini WhatsApp’tan sor.</span>
     </header>
-    <div className={s.programCatalogGrid} role="region" aria-label="Aylık grup çalışmalarını ekran ekran keşfet" tabIndex={0}>
+    <div className={s.programCatalogGrid} role="region" aria-label="Enerji Rezonansı Grup Çalışmalarını ekran ekran keşfet" tabIndex={0}>
       {recurringGroupPrograms.map((program, index) => <article className={s.programCard} id={`aylik-grup-${index + 1}`} key={program.title}>
         <Image className={s.programImage} src={program.image} alt={program.alt} fill priority={index === 0} sizes="(max-width: 700px) 92vw, 780px" />
         <span className={s.programShade} aria-hidden="true" />
         <div className={s.programCopy}>
-          <span className={s.programEyebrow}>AYLIK GRUP BULUŞMASI <i aria-hidden="true">·</i> {String(index + 1).padStart(2, "0")} / 04</span>
+          <span className={s.programEyebrow}>GRUP ÇALIŞMASI <i aria-hidden="true">·</i> {String(index + 1).padStart(2, "0")} / 04</span>
           <h3>{program.title}</h3>
           <p>{program.description}</p>
           <button type="button" onClick={(event) => { openerRef.current = event.currentTarget; setActiveProgram(program); }}>Bilgi al <span aria-hidden="true">＋</span></button>
@@ -98,7 +260,7 @@ export default function RecurringGroupProgramCatalog() {
     {activeProgram && createPortal(<dialog className={s.programDialog} ref={dialogRef} aria-labelledby="group-program-dialog-title" onCancel={(event) => { event.preventDefault(); setActiveProgram(null); }} onClose={() => setActiveProgram(null)} onClick={(event) => { if (event.target === event.currentTarget) setActiveProgram(null); }}>
       <article className={s.programDialogContent}>
         <header className={s.programDialogHeader}>
-          <div><p>AYLIK GRUP BULUŞMASI</p><h2 id="group-program-dialog-title">{activeProgram.title}</h2></div>
+          <div><p>GRUP ÇALIŞMASI</p><h2 id="group-program-dialog-title">{activeProgram.title}</h2></div>
           <button type="button" aria-label="Bilgi penceresini kapat" onClick={() => setActiveProgram(null)}>×</button>
         </header>
         <div className={s.programDialogBody}>

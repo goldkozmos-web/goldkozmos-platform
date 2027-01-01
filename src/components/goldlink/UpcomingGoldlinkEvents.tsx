@@ -59,8 +59,8 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
   }, [application]);
 
   if (!next) return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
-    <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
-    <HomeGroupProgramCarousel />
+    <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Enerji Rezonansı Grup Çalışmaları</h2></header>
+    <HomeGroupProgramCarousel embedded preview />
     <div className={styles.homeCollectiveAll}>
       <Link href="/grup-calismalari">Tüm grup çalışmalarını incele <span aria-hidden="true">→</span></Link>
     </div>
@@ -110,8 +110,8 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
     finally { setBusy(false); }
   }
   return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
-    <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
-    <HomeGroupProgramCarousel />
+    <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Enerji Rezonansı Grup Çalışmaları</h2></header>
+    <HomeGroupProgramCarousel embedded preview />
     <div className={styles.homeCollectiveAll}>
       <Link href="/grup-calismalari">Tüm grup çalışmalarını incele <span aria-hidden="true">→</span></Link>
     </div>

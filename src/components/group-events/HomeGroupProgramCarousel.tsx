@@ -9,7 +9,18 @@ import s from "./HomeGroupProgramCarousel.module.css";
 
 const now = () => Date.now();
 
-export default function HomeGroupProgramCarousel() {
+const eventTitleAliases: Record<string, string> = {
+  "Karma ve Nazar Arınması": "Karmalarından Arın",
+  "Mekân Enerji Arınması": "Mekân Enerjisi Arınması",
+  "Dişil Eril Dengesi": "Dişil–Eril Enerji Dengeleme",
+  "Enerji Okuma": "Enerji Okuması",
+};
+
+function matchesProgram(title: string, eventTitle: string) {
+  return title === eventTitle || eventTitleAliases[title] === eventTitle;
+}
+
+export default function HomeGroupProgramCarousel({ embedded = false, preview = false }: { embedded?: boolean; preview?: boolean }) {
   const [activeProgram, setActiveProgram] = useState<(typeof recurringGroupPrograms)[number] | null>(null);
   const [currentTime, setCurrentTime] = useState(now);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -37,7 +48,7 @@ export default function HomeGroupProgramCarousel() {
     .filter((event) => Date.parse(event.startsAt) > currentTime)
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
   const activeItems = recurringGroupPrograms.flatMap((program) => {
-    const event = upcomingEvents.find((item) => item.title === program.title);
+    const event = upcomingEvents.find((item) => matchesProgram(program.title, item.title));
     return event ? [{ program, event }] : [];
   }).sort((a, b) => Date.parse(a.event.startsAt) - Date.parse(b.event.startsAt));
   const soonPrograms = recurringGroupPrograms.filter(
@@ -50,12 +61,12 @@ export default function HomeGroupProgramCarousel() {
   }
 
   return <>
-    <section className={s.programSections} aria-label="Aylık grup çalışmaları">
-      <header className={s.sectionHeading}>
+    <section className={s.programSections} aria-label="Enerji Rezonansı Grup Çalışmaları">
+      {!embedded && <header className={s.sectionHeading}>
         <p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p>
-        <h2>Yaklaşan grup çalışmaları</h2>
+        <h2>Enerji Rezonansı Grup Çalışmaları</h2>
         <span>Katılımı açık buluşmalar ve yakında başlayacak çalışmalar</span>
-      </header>
+      </header>}
 
       {activeItems.length > 0 ? <section className={s.activeSection} aria-labelledby="active-group-heading">
         <div className={s.subheading}>
@@ -69,7 +80,7 @@ export default function HomeGroupProgramCarousel() {
               <span className={s.openBadge}>Kayıt açık</span>
             </div>
             <div className={s.eventContent}>
-              <p className={s.eventEyebrow}>AYLIK GRUP ÇALIŞMASI</p>
+              <p className={s.eventEyebrow}>GRUP ÇALIŞMASI</p>
               <h3>{program.title}</h3>
               <p className={s.eventDescription}>{program.description}</p>
               <dl className={s.eventFacts}>
@@ -95,7 +106,7 @@ export default function HomeGroupProgramCarousel() {
           <span>Yeni tarihleri duyuracağız</span>
         </div>
         <div className={s.soonGrid}>
-          {soonPrograms.map((program) => <article className={s.soonCard} key={program.title}>
+          {(preview ? soonPrograms.slice(0, 3) : soonPrograms).map((program) => <article className={s.soonCard} key={program.title}>
             <Image src={program.image} alt={program.alt} width={76} height={76} sizes="76px" />
             <div className={s.soonCopy}>
               <span className={s.soonBadge}>YAKINDA AÇILACAK</span>
@@ -110,10 +121,10 @@ export default function HomeGroupProgramCarousel() {
 
     {activeProgram && createPortal(<dialog className={s.dialog} ref={dialogRef} aria-labelledby="home-group-program-title" onCancel={(event) => { event.preventDefault(); setActiveProgram(null); }} onClose={() => setActiveProgram(null)} onClick={(event) => { if (event.target === event.currentTarget) setActiveProgram(null); }}>
       <article className={s.dialogContent}>
-        <header className={s.dialogHeader}><Image className={s.dialogAvatar} src={activeProgram.image} alt={activeProgram.alt} width={72} height={72} sizes="72px" /><div className={s.dialogTitle}><p>AYLIK GRUP BULUŞMASI</p><h2 id="home-group-program-title">{activeProgram.title}</h2></div><button type="button" aria-label="Bilgi penceresini kapat" onClick={() => setActiveProgram(null)}>×</button></header>
+        <header className={s.dialogHeader}><Image className={s.dialogAvatar} src={activeProgram.image} alt={activeProgram.alt} width={72} height={72} sizes="72px" /><div className={s.dialogTitle}><p>GRUP ÇALIŞMASI</p><h2 id="home-group-program-title">{activeProgram.title}</h2></div><button type="button" aria-label="Bilgi penceresini kapat" onClick={() => setActiveProgram(null)}>×</button></header>
         <div className={s.dialogBody}><p>{activeProgram.intro}</p><p>{activeProgram.approach}</p><h3>Çalışmanın içeriği</h3><ul>{activeProgram.content.map((item) => <li key={item}>{item}</li>)}</ul><h3>Çalışmanın amacı</h3><ul>{activeProgram.purpose.map((item) => <li key={item}>{item}</li>)}</ul></div>
         {(() => {
-          const event = upcomingEvents.find((item) => item.title === activeProgram.title);
+          const event = upcomingEvents.find((item) => matchesProgram(activeProgram.title, item.title));
           return event?.shopierUrl
             ? <a className={s.dialogJoin} href={event.shopierUrl} target="_blank" rel="noopener noreferrer" data-shopier-context="group">Shopier’den katıl <span aria-hidden="true">↗</span></a>
             : <div className={s.dialogStatus}>{event ? "Shopier ödeme bağlantısı yakında eklenecek." : "Yeni buluşma tarihi yakında duyurulacak."}</div>;

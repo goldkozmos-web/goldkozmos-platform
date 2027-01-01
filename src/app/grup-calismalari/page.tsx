@@ -5,7 +5,7 @@ import HomeGroupProgramCarousel from "../../components/group-events/HomeGroupPro
 import { pageMetadata } from "../../lib/seo";
 import s from "./page.module.css";
 
-export const metadata = pageMetadata("/grup-calismalari", "Online Grup Çalışmaları", "GoldKozmos’un yaklaşan ve yakında açılacak online grup çalışmalarını keşfet. Etkinlik tarihlerini, içerikleri ve katılım seçeneklerini incele.");
+export const metadata = pageMetadata("/grup-calismalari", "Enerji Rezonansı Grup Çalışmaları", "GoldKozmos’un yaklaşan ve yakında açılacak online grup çalışmalarını keşfet. Etkinlik tarihlerini, içerikleri ve katılım seçeneklerini incele.");
 
 export default function GroupWorkPage() {
   return <main className={`homeV3Page ${s.page}`} id="top">
@@ -13,10 +13,10 @@ export default function GroupWorkPage() {
     <header className={s.hero}>
       <Link className={s.back} href="/">← Ana sayfaya dön</Link>
       <p>GOLDKOZMOS® · ONLINE BULUŞMALAR</p>
-      <h1>Grup çalışmaları</h1>
+      <h1>Enerji Rezonansı Grup Çalışmaları</h1>
       <div>Yaklaşan buluşmaları ve yakında açılacak çalışmaları keşfet. Her karttan çalışma içeriğini ve varsa kayıt bağlantısını inceleyebilirsin.</div>
     </header>
-    <HomeGroupProgramCarousel />
+    <HomeGroupProgramCarousel embedded />
     <FooterSection />
   </main>;
 }
