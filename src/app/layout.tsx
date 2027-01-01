@@ -34,12 +34,12 @@ export const metadata: Metadata = {
 
   title: {
     default:
-      "Goldkozmos® | Kozmik Enerji ve Kişisel Gelişim",
+      "Goldkozmos® | Spiritüel Danışmanlık ve Kişisel Gelişim",
     template: "%s | Goldkozmos®",
   },
 
   description:
-    "Özge Batıgün ile online kozmik enerji ve kişisel gelişim çalışmaları. Çakra dengeleme ve birebir seansları incele, çalışma satın al veya randevu talebi oluştur.",
+    "Özge Batıgün ile aşk, bolluk, özdeğer ve ruhsal şifa odaklı online spiritüel çalışmalar, tarot ve numeroloji seçeneklerini keşfet.",
 
   robots: {
     index: true,
@@ -61,10 +61,10 @@ export const metadata: Metadata = {
     siteName: "Goldkozmos",
 
     title:
-      "Goldkozmos® | Kozmik Enerji ve Kişisel Gelişim",
+      "Goldkozmos® | Spiritüel Danışmanlık ve Kişisel Gelişim",
 
     description:
-      "Online kozmik enerji ve kişisel gelişim çalışmaları, birebir seanslar ve farkındalık içerikleri.",
+      "Aşk, bolluk, özdeğer, ruhsal şifa, spiritüel danışmanlık, tarot ve numeroloji alanlarında online çalışmalar.",
 
     images: [
       {
@@ -80,10 +80,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
 
     title:
-      "Goldkozmos® | Kozmik Enerji ve Kişisel Gelişim",
+      "Goldkozmos® | Spiritüel Danışmanlık ve Kişisel Gelişim",
 
     description:
-      "Kozmik enerji ve kişisel gelişim: online çalışmalar, seanslar ve dijital içerikler.",
+      "Spiritüel danışmanlık, kişisel gelişim, tarot ve numeroloji için online çalışmalar ve dijital içerikler.",
 
     images: ["/opengraph-image"],
   },
@@ -142,7 +142,7 @@ const organizationJsonLd = {
   },
 
   description:
-    "Özge Batıgün tarafından kurulan Goldkozmos: kozmik enerji, online birebir çalışmalar ve kişisel gelişim içerikleri.",
+    "Özge Batıgün tarafından kurulan Goldkozmos: spiritüel danışmanlık, aşk, bolluk, özdeğer, ruhsal şifa, tarot ve numeroloji odaklı çalışmalar.",
 };
 
 export default function RootLayout({

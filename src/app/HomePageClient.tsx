@@ -9,6 +9,7 @@ import DailyActionCard from "../components/daily/DailyActionCard";
 import DailyMessageExperience from "../components/daily/DailyMessageExperience";
 import HomeNewContentPopup from "../components/home/HomeNewContentPopup";
 import HomeResonanceCarousel from "../components/home/HomeResonanceCarousel";
+import HomeDiscoveryAreas from "../components/home/HomeDiscoveryAreas";
 import HomeGoldBookPreview from "../components/HomeGoldBookPreview";
 import "../styles/home-hero-actions.css";
 import "../styles/home-connect.css";
@@ -2342,16 +2343,16 @@ return (
               </p>
 
               <h1>
-                <span className="homeHeroLoveTitle">Aşkın her hâlinde,</span>
+                <span className="homeHeroLoveTitle">Hayatının her alanında,</span>
                 <span> kendine dönüş.</span>
               </h1>
 
               <p className="homeV3HeroLead">
-                Aşk Rezonansı’nı keşfet. Önce kendinle bağ kur.
+                Aşk ve ilişkilerden bolluk ve özdeğere, ruhsal şifadan tarot ve numerolojiye uzanan spiritüel danışmanlık alanlarını keşfet.
               </p>
 
               <div className="energyDiscoveryActions homeEnergyActions">
-                <a href="/calismalar#birebir-calismalar">Aşk Rezonansı’nı incele <span aria-hidden="true">→</span></a>
+                <a href="#kesif-alanlari">Çalışma alanlarını keşfet <span aria-hidden="true">→</span></a>
                 <a href="/hakkimda">Hakkımda <span aria-hidden="true">↗</span></a>
               </div>
               <a className="homeEnergyGuide" href="/kozmik-enerji">Yaklaşımımızı tanı <span aria-hidden="true">→</span></a>
@@ -2399,6 +2400,7 @@ return (
         </div>
       </section>
 
+      <HomeDiscoveryAreas />
       <DailyMessageExperience />
       {upcomingEvents}
       <HomeResonanceCarousel />
