@@ -37,3 +37,35 @@
   .grid, .detailHeader { grid-template-columns: 1fr; }
   .detailImage { width: min(100%, 340px); }
 }
+
+/* Swipeable resonance cards */
+.track {
+  --card-width: min(74vw, 690px);
+  display: flex;
+  align-items: stretch;
+  gap: clamp(14px, 2vw, 24px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 12px calc((100% - var(--card-width)) / 2) 22px;
+  box-sizing: border-box;
+}
+.track::-webkit-scrollbar { display: none; }
+.track > .card { flex: 0 0 var(--card-width); min-width: 0; scroll-snap-align: center; }
+.track .image { aspect-ratio: 1.55; }
+.carouselControls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; }
+.carouselControls > button {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  border: 1px solid #c7a675; border-radius: 50%; background: #fffaf0;
+  color: #62411f; cursor: pointer; font-size: 20px;
+}
+.carouselControls > button:disabled { opacity: .4; cursor: default; }
+.dots { display: flex; align-items: center; gap: 4px; }
+.dots button { display: grid; place-items: center; width: 28px; height: 36px; border: 0; background: transparent; cursor: pointer; }
+.dots button::after { content: ""; width: 9px; height: 9px; border-radius: 10px; background: #bda784; }
+.dots button[aria-current="true"]::after { width: 23px; background: #a57432; }
+.track:focus-visible, .carouselControls button:focus-visible { outline: 2px solid #976526; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .track { --card-width: min(86vw, 540px); gap: 14px; }
+}
