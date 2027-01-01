@@ -4,19 +4,22 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import s from "./home-resonance-feature.module.css";
+import { onlineResonance } from "../../data/onlineResonance";
 
-type WorkId = "ask" | "tarot" | "numeroloji" | "sarkac";
+type WorkId = "kendilik" | "ask" | "iliski" | "tarot" | "numeroloji" | "sarkac";
 type WorkSection = { title: string; body?: string; points?: string[] };
 type PriceOption = { name: string; price: string; regularPrice?: string; note?: string; message: string; href?: string };
 type WorkDetail = { title: string; image: string; alt: string; eyebrow: string; intro?: string; sections: WorkSection[]; prices: PriceOption[]; note?: string };
 
 const workDetails: Record<WorkId, WorkDetail> = {
+  kendilik: onlineResonance.kendilik,
+  iliski: onlineResonance.iliski,
   ask: {
     title: "Aşk Rezonansı",
-    image: "/images/work-art/cinematic-v1/ask-rezonansi.webp",
+    image: onlineResonance.ask.image,
     alt: "Kalp alanında sıcak ışıkla aydınlanan kadın",
     eyebrow: "BİREBİR KOZMİK ENERJİ ÇALIŞMASI · AŞK VE İLİŞKİLER",
-    intro: "",
+    intro: "Ana çalışma olan Kendilik Rezonansı bu programa dahildir. Görüşmeler WhatsApp üzerinden görüntülü gerçekleşir.",
     sections: [
       { title: "Bu çalışmada neleri ele alıyoruz?", body: "Önce seni ve yaşadığın ilişki deneyimini dinlerim. Bugün en çok hangi konunun ağır geldiğini birlikte netleştirir, çalışmanın odağını buna göre belirleriz. Görüşme boyunca seni zorlayan örüntüleri konuşur; ardından seçtiğimiz niyet doğrultusunda kozmik enerji çalışmasına geçeriz.", points: [
         "Ayrılık sonrası yas ve geçmiş bağlar: özlem, öfke, kırgınlık ve tamamlanmamışlık hissi",
@@ -25,10 +28,8 @@ const workDetails: Record<WorkId, WorkDetail> = {
         "Dişil-eril denge ve kalp alanı: alma-verme, kabul etme ve duygusal açıklık",
       ] },
     ],
-    prices: [
-      { name: "5 Günlük Yoğun Çalışma", price: "9.900 TL", note: "5 gün × 80 dakika · toplam 400 dakika", message: "Aşk Rezonansı 5 Günlük Yoğun Çalışma, 5 gün x 80 dakika, 9.900 TL", href: "https://www.shopier.com/goldkozmos/51495859" },
-    ],
-    note: "Çalışma süreci 5 ile 12 gün arasında değişebilir. Bu süre kişiden kişiye farklılık gösterir; her görüşmede odağı ihtiyacına göre birlikte belirleriz.",
+    prices: onlineResonance.ask.prices,
+    note: "Yoğun program beş gün sürer, her gün 80 dakikadır. Kendilik Rezonansı programa dahildir. Görüşmelerde ekran kaydı alınmaz.",
   },
   tarot: {
     title: "Aşk Tarotu",
@@ -87,9 +88,11 @@ const workDetails: Record<WorkId, WorkDetail> = {
   },
 };
 
-const carouselWorks: WorkId[] = ["ask", "tarot", "numeroloji", "sarkac"];
+const carouselWorks: WorkId[] = ["kendilik", "ask", "iliski", "tarot", "numeroloji", "sarkac"];
 const homeWorkChoices: Record<WorkId, { meta: string; description: string; price: string; format: string }> = {
-  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası yas ve aklından çıkmayan bağlardan mevcut ilişkide değer görmeme, duyulmama ve güven ihtiyacına kadar; tekrar eden yakınlaşma ve uzaklaşma döngülerini hikâyene göre ele alırız.", price: "9.900 TL", format: "5 gün · WhatsApp üzerinden görüntülü" },
+  kendilik: { meta: onlineResonance.kendilik.eyebrow, description: onlineResonance.kendilik.intro, price: "1.800 TL’den başlayan", format: onlineResonance.kendilik.format },
+  iliski: { meta: onlineResonance.iliski.eyebrow, description: onlineResonance.iliski.intro, price: "2.800 TL’den başlayan", format: onlineResonance.iliski.format },
+  ask: { meta: "BİREBİR ÇALIŞMA · 5 GÜN × 80 DK · WHATSAPP ÜZERİNDEN GÖRÜNTÜLÜ", description: "Ayrılık sonrası yas ve aklından çıkmayan bağlardan mevcut ilişkide değer görmeme, duyulmama ve güven ihtiyacına kadar; tekrar eden yakınlaşma ve uzaklaşma döngülerini hikâyene göre ele alırız.", price: "7.500 TL", format: "5 gün · WhatsApp üzerinden görüntülü" },
   tarot: { meta: "KİŞİYE ÖZEL YORUM · ONLINE SESLİ / GÖRÜNTÜLÜ", description: "İlişkinin bugünkü dinamiğini, karşılıklı duyguları ve iletişimi merak ediyorsan sorularını birlikte açarız. Ayrılık, yeniden yakınlaşma veya yeni bir ilişkiye dair konular tarot sembolleri üzerinden yorumlanır.", price: "250 TL’den başlayan", format: "Online · sesli veya görüntülü" },
   numeroloji: { meta: "İSİM VE DOĞUM TARİHİ · DİJİTAL ANALİZ", description: "İsim ve doğum tarihinden hazırlanan aşk haritasında ilişki ihtiyaçlarını, iletişim biçimini ve yakınlık beklentilerini keşfet. Tekrar eden ilişki temalarını ve partnerinle sayısal uyum başlıklarını incele.", price: "700 TL", format: "Kişiye özel dijital analiz" },
   sarkac: { meta: "ONLINE BİREBİR · 30 DAKİKA", description: "Gül kuvars sarkaç eşliğinde aşk alanındaki niyetlerini, beklentilerini ve tereddütlerini ele alırız. İlişki enerjine odaklanıp kalp alanında denge ve farkındalık üzerine çalışırız.", price: "1.000 TL", format: "Online birebir · 30 dakika" },
@@ -133,8 +136,9 @@ export default function HomeResonanceCarousel() {
   return (
     <section className={s.section} id="birebir-calismalar" aria-labelledby="home-love-title">
       <header className={s.catalogHeading}>
-        <p className={s.eyebrow}>AŞK VE İLİŞKİLER</p>
-        <h2 id="home-love-title">Aşk odaklı birebir çalışmalar</h2>
+        <p className={s.eyebrow}>ONLINE BİREBİR ÇALIŞMA ALANI</p>
+        <h2 id="home-love-title">Birebir online çalışmalar</h2>
+        <a href="/calismalar#rezonans-calismalari">Rezonans çalışmalarını keşfet →</a>
       </header>
       <div className={s.art} role="region" aria-label="Birebir çalışma kartlarını kaydırarak keşfet" onMouseEnter={() => setCarouselPaused(true)} onMouseLeave={() => setCarouselPaused(false)} onFocusCapture={() => setCarouselPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCarouselPaused(false); }} onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => { if (touchStartX.current === null) return; const delta = event.changedTouches[0].clientX - touchStartX.current; touchStartX.current = null; if (Math.abs(delta) > 38) { setFeaturedWorkIndex((current) => (current + (delta < 0 ? 1 : -1) + carouselWorks.length) % carouselWorks.length); ignoreClick.current = true; window.setTimeout(() => { ignoreClick.current = false; }, 450); } }}>
         {([-1, 0, 1] as const).map((offset) => {

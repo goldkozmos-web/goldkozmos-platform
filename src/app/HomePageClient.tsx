@@ -61,12 +61,12 @@ const faqs = [
   {
     question: "5 Günlük Yoğun Çalışma neleri kapsıyor?",
     answer:
-      "Aşk Rezonansı beş gün üst üste, her gün 80 dakikalık online birebir çalışma olarak ilerler. Toplam süre 400 dakikadır ve ücret 9.900 TL’dir. Her günün odağını birlikte belirleriz.",
+      "Aşk Rezonansı beş gün üst üste, her gün 80 dakikalık online birebir çalışma olarak ilerler. Toplam süre 400 dakikadır ve ücret 7.500 TL’dir. Her günün odağını birlikte belirleriz.",
   },
   {
     question: "Aşk Rezonansı neden 5 günlük?",
     answer:
-      "Tek bir görüşme, uzun süredir tekrar eden ilişki örüntülerini ve farklı ihtiyaçları ele almak için yeterli olmayabilir. Bu nedenle Aşk Rezonansı yalnızca beş günlük program olarak sunulur: art arda 5 gün, günde 80 dakika.",
+      "Tek bir görüşme, uzun süredir tekrar eden ilişki örüntülerini ve farklı ihtiyaçları ele almak için yeterli olmayabilir. Tanışma seansı 60 dakikadır. Yoğun program art arda 5 gün, günde 80 dakika olarak ilerler. Kendilik Rezonansı programa dahildir.",
   },
   {
     question: "Daha önce çalışma almış olmam gerekiyor mu?",

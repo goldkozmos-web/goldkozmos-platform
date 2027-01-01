@@ -1,28 +1,29 @@
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import HomeNavbar from "../../../../components/HomeNavbar";
 import FooterSection from "../../../../components/FooterSection";
 import LoveResonanceDetail from "../../../../components/resonance/LoveResonanceDetail";
+import OnlineResonanceDetail from "../../../../components/resonance/OnlineResonanceDetail";
+import { onlineResonance, onlineResonanceOrder, onlineResonanceSlug } from "../../../../data/onlineResonance";
 import { pageMetadata } from "../../../../lib/seo";
-import { resonanceSeo } from "../../resonance-seo";
 import s from "../../resonance.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
-export const dynamicParams = true;
-export function generateStaticParams() { return [{ slug: "ask-rezonansi" }]; }
-
+function findId(slug: string) { return onlineResonanceOrder.find(id => onlineResonanceSlug[id] === slug); }
+export function generateStaticParams() { return onlineResonanceOrder.map(id => ({ slug: onlineResonanceSlug[id] })); }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  if (slug !== "ask-rezonansi") return {};
-  const seo = resonanceSeo.ask;
-  return pageMetadata(`/calismalar/rezonans/${slug}`, seo.title, seo.description, "/images/calismalar-rezonans/v2/ask-rezonansi-kalp.webp");
+  const id = findId(slug);
+  if (!id) return {};
+  const item = onlineResonance[id];
+  return pageMetadata("/calismalar/rezonans/" + slug, item.title + " | Birebir Online Çalışma", item.intro, item.image);
 }
-
 export default async function ResonanceDetailPage({ params }: Props) {
   const { slug } = await params;
-  if (slug !== "ask-rezonansi") redirect("/calismalar#birebir-calismalar");
+  const id = findId(slug);
+  if (!id) notFound();
   return <main className={`homeV3Page ${s.page}`} id="top">
     <HomeNavbar />
-    <LoveResonanceDetail />
+    {id === "ask" ? <LoveResonanceDetail /> : <OnlineResonanceDetail item={onlineResonance[id]} />}
     <FooterSection />
   </main>;
 }

@@ -2,7 +2,7 @@ export type Session = { name: string; duration: string; price: string; regularPr
 export type Resonance = { id: string; name: string; audience: string; intro: string; topics: string[]; process: string; note: string; image: string; sessions: Session[] };
 
 const individual: Session[] = [
-  { name: "5 Günlük Yoğun Çalışma", duration: "5 gün × 80 dakika", price: "9.900 TL", detail: "Beş gün üst üste, her gün 80 dakikalık birebir çalışma. Toplam süre 400 dakikadır.", shopierUrl: "https://www.shopier.com/goldkozmos/51495859" },
+  { name: "5 Günlük Yoğun Çalışma", duration: "5 gün × 80 dakika", price: "7.500 TL", detail: "Beş gün üst üste, her gün 80 dakikalık birebir çalışma. Toplam süre 400 dakikadır.", shopierUrl: "https://www.shopier.com/goldkozmos/51495859" },
 ];
 
 export const resonances: Resonance[] = [{

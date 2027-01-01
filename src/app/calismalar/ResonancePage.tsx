@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import HomeNavbar from "../../components/HomeNavbar";
 import FooterSection from "../../components/FooterSection";
+import OnlineResonanceCatalog from "../../components/resonance/OnlineResonanceCatalog";
 import s from "./resonance-page.module.css";
 
 const offers = [
@@ -65,15 +66,17 @@ export default function ResonancePage() {
       <HomeNavbar />
       <section className={s.showcase} aria-labelledby="calismalar-title">
         <header className={s.header}>
-          <p className={s.eyebrow}>GOLDKOZMOS® · AŞK VE İLİŞKİLER</p>
-          <h1 id="calismalar-title">Aşkın içinde <em>kendine yaklaş.</em></h1>
+          <p className={s.eyebrow}>GOLDKOZMOS® · ONLINE BİREBİR</p>
+          <h1 id="calismalar-title">Birebir online <em>çalışmalar.</em></h1>
           <p className={s.lead}>
-            Aşk Rezonansı, Aşk Tarotu, Aşk Numerolojisi ve Aşk Sarkaç Uyumlaması. İlişkinde yaşadığın konuya uygun çalışmayı veya kişisel yorumu seç; tüm ayrıntıları kendi sayfasında incele.
+            Kendilik, aşk ve ilişki alanlarında kişiye özel rezonans çalışmalarını keşfet. Tarot, numeroloji ve sarkaç seçeneklerini de aşağıda inceleyebilirsin.
           </p>
         </header>
 
+        <OnlineResonanceCatalog />
+        <h2>Diğer çalışma ve yorumlar</h2>
         <div className={s.offers} role="region" aria-label="Çalışma kartları, yana kaydırarak keşfet" tabIndex={0}>
-          {offers.map((offer) => (
+          {offers.filter(offer => offer.number !== "01").map((offer) => (
             <article className={`${s.offer} ${s[offer.theme]}`} key={offer.number}>
               <Link className={s.art} href={offer.href} aria-label={`${offer.title} ayrıntılarını incele`}>
                 <Image src={offer.image} alt={offer.alt} fill sizes="(max-width: 700px) 100vw, 420px" />
