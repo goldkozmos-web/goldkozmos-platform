@@ -15,13 +15,16 @@ function deepenBrown(hex) {
   return "#" + dark + expanded.slice(6);
 }
 
-module.exports = {
+module.exports = () => ({
   postcssPlugin: "goldkozmos-deep-brown",
-  Declaration(decl) {
-    if (!/^background(?:-color|-image)?$/i.test(decl.prop)) return;
-    // Leave image URLs and embedded SVG data unchanged.
-    decl.value = decl.value.replace(/url\([^)]*\)|#[\da-f]{3,8}\b/gi, token =>
-      token[0] === "#" ? deepenBrown(token) : token
-    );
+  Once(root) {
+    root.walkDecls(decl => {
+      if (!/^background(?:-color|-image)?$/i.test(decl.prop)) return;
+      // Leave image URLs and embedded SVG data unchanged.
+      decl.value = decl.value.replace(/url\([^)]*\)|#[\da-f]{3,8}\b/gi, token =>
+        token[0] === "#" ? deepenBrown(token) : token
+      );
+    });
   },
-};
+});
+module.exports.postcss = true;
