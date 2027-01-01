@@ -1,5 +1,6 @@
 import { resonances } from "./calismalar/resonance-options";
 import { resonanceHref } from "./calismalar/resonance-seo";
+import { spiritualGuideIndex } from "../data/spiritualGuideIndex";
 import type { MetadataRoute } from "next";
 import { zodiacReadings } from "../data/zodiacReadings";
 
@@ -34,6 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
+    ...spiritualGuideIndex.map(guide => ({ url: `${baseUrl}/${guide.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
+    { url: `${baseUrl}/grup-calismalari`, changeFrequency: "weekly", priority: 0.8 },
     ...resonances.map(item=>({url:`${baseUrl}${resonanceHref(item.id)}`,lastModified:"2026-11-08",changeFrequency:"monthly" as const,priority:0.9})),
     { url: `${baseUrl}/testler/golge-yan`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/burclar`, changeFrequency: "monthly", priority: 0.7 },

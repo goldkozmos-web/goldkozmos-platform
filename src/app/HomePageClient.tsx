@@ -8,6 +8,7 @@ import HomeNavbar from "../components/HomeNavbar";
 import DailyActionCard from "../components/daily/DailyActionCard";
 import DailyMessageExperience from "../components/daily/DailyMessageExperience";
 import HomeNewContentPopup from "../components/home/HomeNewContentPopup";
+import SpiritualGuideLinks from "../components/seo/SpiritualGuideLinks";
 import HomeResonanceCarousel from "../components/home/HomeResonanceCarousel";
 import HomeGoldBookPreview from "../components/HomeGoldBookPreview";
 import "../styles/home-hero-actions.css";
@@ -2402,6 +2403,7 @@ return (
       <DailyMessageExperience />
       {upcomingEvents}
       <HomeResonanceCarousel />
+      <SpiritualGuideLinks />
             {/* GOLDBOOK */}
 
       <section

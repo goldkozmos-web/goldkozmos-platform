@@ -4,7 +4,7 @@ import HomePageClient from "./HomePageClient";
 import { groupEventOffers } from "../data/groupEvents";
 import { bankRegistrationEnabled, groupWhatsAppRegistrationEnabled, selectionRegistrationEnabled } from "../lib/group-events/server";
 
-export const metadata = pageMetadata("/", "Spiritüel Danışmanlık ve Kişisel Gelişim", "Goldkozmos’ta Özge Batıgün ile aşk ve ilişkiler, bolluk, özdeğer, ruhsal şifa odaklı spiritüel çalışmalar, tarot ve numeroloji seçeneklerini keşfet.");
+export const metadata = pageMetadata("/", "Spiritüel Danışmanlık, Ruhsal Şifa ve Enerji Çalışmaları", "GoldKozmos’ta Özge Batıgün ile online spiritüel danışmanlık, ruhsal denge, çakra, karma, nazar ve dişil-eril enerji çalışmalarını, tarot ve numeroloji rehberlerini keşfet.");
 
 export default function HomePage() {
   const manualCheckout = process.env.GROUP_EVENT_CHECKOUT_MODE !== "online";

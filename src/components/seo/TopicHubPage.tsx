@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SpiritualGuideLinks from "./SpiritualGuideLinks";
 import ChakraLifeGuide from "./ChakraLifeGuide";
 import Link from "next/link";
 import HomeNavbar from "../../components/HomeNavbar";
@@ -27,6 +28,7 @@ function CleansingSymbol({ index }: { index: number }) {
 }
 
 type HubProps = {
+  article?: boolean;
   url: string;
   eyebrow: string;
   title: string;
@@ -52,7 +54,7 @@ export function TopicHubPage(props: HubProps) {
   const cardFolder = isRenewal ? 'renewal-cards' : 'cleansing-cards';
   const cardNames = isRenewal ? ['alan','beden','kozmos','yazi','pratik','birebir'] : ['nazar','mekan','karma','atalar','cakra','arinma'];
   const schema = [
-    { "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${props.url}#page`, url: props.url, name: props.title, description: props.description, inLanguage: "tr-TR" },
+    { "@context": "https://schema.org", "@type": props.article ? "Article" : "CollectionPage", ...(props.article ? { headline: props.title, author: { "@type": "Organization", name: "GoldKozmos", url: "https://goldkozmos.com/" }, publisher: { "@id": "https://goldkozmos.com/#organization" } } : {}), "@id": `${props.url}#page`, url: props.url, name: props.title, description: props.description, inLanguage: "tr-TR" },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://goldkozmos.com/" }, { "@type": "ListItem", position: 2, name: props.title, item: props.url }] },
     ...(props.faqs?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: props.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }] : []),
   ];
@@ -70,6 +72,7 @@ export function TopicHubPage(props: HubProps) {
       <section className="topicHubSection topicHubGuide"><p className="topicHubEyebrow">YAKLAŞIMIMIZ</p><h2>{props.guideTitle}</h2>{props.guide.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>
       {props.faqs?.length ? <section className="topicHubSection topicHubFaq" id="sik-sorulanlar"><p className="topicHubEyebrow">KISA YANITLAR</p><h2>Sık sorulanlar</h2>{props.faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section> : null}
       <section className="topicHubCta"><div><p className="topicHubEyebrow">KENDİNE BİR ALAN AÇ</p><h2>{props.ctaTitle}</h2><p>{props.ctaDescription}</p></div><Link href={props.ctaHref}>{props.ctaLabel} <span aria-hidden="true">↗</span></Link></section>
+      <SpiritualGuideLinks exclude={new URL(props.url).pathname.slice(1)} />
       <EnergyDiscoveryLinks />
     </div>
     <FooterSection />
