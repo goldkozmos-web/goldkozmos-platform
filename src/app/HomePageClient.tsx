@@ -2378,7 +2378,7 @@ return (
                     sizes="(max-width: 700px) 88vw, 460px"
                     loading="eager"
                     fetchPriority="high"
-                    src="/images/ozge-batigun-home-portrait.webp"
+                    src="/images/ozge-batigun-home-portrait-v3.webp"
                     alt="Özge Batıgün"
                   />
 
