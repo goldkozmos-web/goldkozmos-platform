@@ -39,65 +39,53 @@ const books = [
 
 const faqs = [
   {
-    question: "Aşk Rezonansı nedir?",
-    answer:
-      "Aşkın ve ilişkilerin içinde yaşadığın deneyimlerden yola çıkarak kendine dönmene alan açan online birebir kozmik enerji çalışmasıdır.",
+    "question": "GoldKozmos’ta hangi çalışmalar var?",
+    "answer": "Online birebir rezonans çalışmaları, grup buluşmaları, tarot bakımı, numeroloji analizi, sarkaç uyumlaması ve spiritüel farkındalık rehberlerini keşfedebilirsin. Her çalışmanın kapsamı ve güncel ücreti kendi sayfasında yer alır."
   },
   {
-    question: "Aşk Rezonansı kimler için?",
-    answer:
-      "Sevilmek için sürekli veren taraf oluyorsan; kendi ihtiyaçlarını ve sınırlarını geri plana atıyor, hayır dediğinde suçluluk duyuyor ya da değerini partnerinin ilgisiyle ölçüyorsan bu çalışma sana hitap edebilir. Benzer ilişki döngülerini tekrarlamak, yakınlık isterken incinme korkusuyla geri çekilmek ve ayrılık sonrası yası taşımakta zorlanmak da burada ele aldığımız konular arasında.",
+    "question": "Spiritüel danışmanlık nasıl ilerler?",
+    "answer": "Önce hangi konuda destek aradığını ve beklentilerini konuşuruz. Seçtiğin çalışmaya göre niyetini ve odaklanmak istediğin alanları birlikte belirleriz."
   },
   {
-    question: "Çalışmada hangi konulara odaklanıyoruz?",
-    answer:
-      "Ayrılık sonrası yas ve geçmiş ilişkilerden taşınan kırgınlıklar; özdeğer ve sınırlar; güven ve tekrarlayan ilişki döngüleri; sevgiyi alma-verme dengesi ve dişil-eril enerji. Bu başlıkları senin ihtiyacına göre birlikte ele alırız.",
+    "question": "Kendilik Rezonansı neden ana çalışmadır?",
+    "answer": "Kendilik Rezonansı özdeğer, özgüven, sınırlar ve kendinle kurduğun ilişkiye odaklanır. Aşk ve bolluk çalışmalarının yoğun programlarına da dahildir."
   },
   {
-    question: "Aşk Rezonansı için bir ilişki içinde olmam gerekiyor mu?",
-    answer:
-      "Hayır. Bekârken, bir ilişki içindeyken ya da ayrılık sonrasında katılabilirsin. Çalışmanın odağı partnerinin durumundan çok senin aşk ve ilişki deneyiminde yaşadığın konu ve ihtiyacındır.",
+    "question": "Aşk ve İlişki Rezonansı arasında ne fark var?",
+    "answer": "Aşk Rezonansı kişinin kendi ilişki deneyimine odaklanır. İlişki Rezonansı çiftlerin birlikte katıldığı, ilişki alanını ve enerji uyumunu ele alan bir çalışmadır."
   },
   {
-    question: "5 Günlük Yoğun Çalışma neleri kapsıyor?",
-    answer:
-      "Aşk Rezonansı beş gün üst üste, her gün 80 dakikalık online birebir çalışma olarak ilerler. Toplam süre 400 dakikadır ve ücret 7.500 TL’dir. Her günün odağını birlikte belirleriz.",
+    "question": "Bolluk ve özdeğer konularını ele alabilir miyim?",
+    "answer": "Evet. Bolluk, hak ediş ve alma-verme temalarını bolluk çalışmalarıyla, özdeğer ve sınır konularını Kendilik Rezonansı ile ele alabilirsin."
   },
   {
-    question: "Aşk Rezonansı neden 5 günlük?",
-    answer:
-      "Tek bir görüşme, uzun süredir tekrar eden ilişki örüntülerini ve farklı ihtiyaçları ele almak için yeterli olmayabilir. Tanışma seansı 60 dakikadır. Yoğun program art arda 5 gün, günde 80 dakika olarak ilerler. Kendilik Rezonansı programa dahildir.",
+    "question": "Çakra, karma ve nazar konuları nasıl ele alınır?",
+    "answer": "Bu kavramları spiritüel gelenekler ve kişisel farkındalık çerçevesinde inceliyoruz. İlgili rehberlerden çalışma kapsamını ve yaklaşımı öğrenebilirsin."
   },
   {
-    question: "Daha önce çalışma almış olmam gerekiyor mu?",
-    answer:
-      "Hayır. Aşk Rezonansı’na ilk kez katılanlar da başvurabilir; daha önce seans almış olma şartı yoktur.",
+    "question": "Tarot, numeroloji ve sarkaç seçeneklerini nasıl seçebilirim?",
+    "answer": "Tarot sembolik kart yorumuna, numeroloji isim ve doğum tarihinden yapılan sayı analizine, sarkaç uyumlaması ise niyet odaklı spiritüel uygulamaya dayanır. Ayrıntılar ilgili sayfalarda bulunur."
   },
   {
-    question: "Randevuyu nasıl oluşturabilirim?",
-    answer:
-      "İstediğin seçeneğin WhatsApp randevu düğmesine dokun. Mesajda Aşk Rezonansı, seçtiğin çalışma ve ücreti hazır görünür; uygun gün ve saati Özge ile birlikte netleştirirsin.",
+    "question": "Çalışmalar online mı, gizlilik nasıl korunuyor?",
+    "answer": "Birebir rezonans görüşmeleri WhatsApp üzerinden görüntülü yapılır. Gizliliğe önem verilir ve ekran kaydı alınmaz. Grup buluşmalarının bağlantı ve katılım bilgileri ilgili etkinlikte belirtilir."
   },
   {
-    question: "Birebir çalışma online mı yapılıyor?",
-    answer:
-      "Evet. Aşk Rezonansı online ve birebir gerçekleşir. Randevu oluştururken uygun gün ve saat birlikte belirlenir; katılım ayrıntıları WhatsApp üzerinden paylaşılır.",
+    "question": "Tanışma seansı ve yoğun çalışma ne kadar sürer?",
+    "answer": "Birebir rezonans tanışma seansı 60 dakika, yoğun çalışma beş gün boyunca günde 80 dakikadır. Çift çalışmasına iki kişinin birlikte katılması gerekir. Güncel ücretleri çalışma sayfasından inceleyebilirsin."
   },
   {
-    question: "Kolektif grup çalışması ile Aşk Rezonansı arasındaki fark nedir?",
-    answer:
-      "Aşk Rezonansı, senin ilişki hikâyene ve ihtiyacına göre şekillenen birebir çalışmadır. Kolektif grup çalışmaları ise duyurulan tarihte, belirli bir ortak tema etrafında çevrim içi olarak birlikte yapılır. Yaklaşan grup çalışmasının konusu, tarihi ve kayıt bilgisi ana sayfadaki kartta yer alır.",
+    "question": "Grup çalışmaları ile birebir çalışmaların farkı nedir?",
+    "answer": "Birebir çalışmalar kişisel ihtiyacına göre planlanır. Grup çalışmaları duyurulan tarihte ortak bir tema etrafında gerçekleşir. Açık kayıtları Grup Çalışmaları sayfasında bulabilirsin."
   },
   {
-    question: "Ücretsiz rehberlere nasıl ulaşabilirim?",
-    answer:
-      "GoldLink’teki “İlişkide Kendini Gör” rehberi ve “Duygu Rehberi” ücretsizdir. İlgili kartı açıp kitapçığı indirebilirsin.",
+    "question": "Nasıl randevu alabilirim?",
+    "answer": "İlgilendiğin çalışmanın sayfasındaki randevu veya katılım düğmesini kullanabilirsin. Görüşme ve ödeme adımları seçtiğin çalışmaya göre belirtilir."
   },
   {
-    question: "GoldBook’ta Aşk Manifestosu kitabı var mı?",
-    answer:
-      "Evet. Aşk Manifestosu, ilişkiler, seçimler ve sevgiyle kurduğumuz bağ üzerine dijital bir GoldBook çalışmasıdır. Kitapların güncel içeriğini GoldBook sayfasında inceleyebilirsin.",
-  },
+    "question": "Spiritüel çalışmalar sağlık hizmetinin yerine geçer mi?",
+    "answer": "Hayır. Bu çalışmalar tıbbi veya psikolojik tanı ve tedavinin yerine geçmez. Sağlıkla ilgili bir ihtiyacın varsa uygun bir sağlık uzmanına başvur."
+  }
 ];
 
 const socials: {
@@ -2488,13 +2476,13 @@ return (
             </p>
 
             <h2>
-              Aşk Rezonansı,
+              Spiritüel çalışmalar,
               <span> aklındaki sorular.</span>
             </h2>
 
             <p>
-              Aşk Rezonansı, birebir seans seçenekleri ve yaklaşan grup
-              çalışmaları hakkında merak ettiklerin.
+              Birebir ve grup çalışmaları, ruhsal farkındalık, tarot, numeroloji
+              ve randevu süreci hakkında merak ettiklerin.
             </p>
 
             <button
@@ -2572,7 +2560,7 @@ return (
               <div>
                 <p>SIK SORULAN SORULAR</p>
                 <h3 id="homeV3FaqModalTitle">
-                  Aşk Rezonansı
+                  GoldKozmos çalışmaları
                   <span> hakkında.</span>
                 </h3>
               </div>
