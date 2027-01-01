@@ -135,3 +135,8 @@
 .homeCollective .novemberButton{min-height:48px;margin:0 2px;border-radius:12px;background:linear-gradient(110deg,#e9cc8e,#c39a53);color:#302014;box-shadow:none}
 .homeCollective .november:hover .novemberButton{background:#f0d9a8}
 @media(min-width:760px){.homeCollective{padding:25px max(25px,calc((100% - 890px)/2))}.homeCollective .november{grid-template-columns:minmax(260px,.95fr) minmax(0,1.05fr);align-items:center;column-gap:26px;padding:18px}.homeCollective .novemberArtwork{grid-column:1;grid-row:1/5;width:100%;height:270px;margin:0}.homeCollective .novemberLabel,.homeCollective .november h2,.homeCollective .november p,.homeCollective .novemberButton{grid-column:2}.homeCollective .novemberLabel{align-self:end}.homeCollective .november p{max-width:none}.homeCollective .novemberButton{align-self:start}}
+
+.homeCollectiveAll{display:flex;justify-content:center;padding:4px 20px 16px}
+.homeCollectiveAll a{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border:1px solid #a27c42;border-radius:999px;background:#302015;color:#f1d399;text-decoration:none;font:600 14px/1.4 Arial,sans-serif}
+.homeCollectiveAll a:hover{background:#49311e;border-color:#d5aa63}
+.homeCollectiveAll a:focus-visible{outline:2px solid #e4bf7a;outline-offset:4px}

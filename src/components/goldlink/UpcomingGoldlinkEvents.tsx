@@ -1,3 +1,4 @@
+import Link from "next/link";
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
@@ -60,6 +61,9 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
   if (!next) return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
     <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
     <HomeGroupProgramCarousel />
+    <div className={styles.homeCollectiveAll}>
+      <Link href="/grup-calismalari">Tüm grup çalışmalarını incele <span aria-hidden="true">→</span></Link>
+    </div>
   </section>;
 
   function openRegistration() {
@@ -108,6 +112,9 @@ export default function UpcomingGoldlinkEvents({ manualCheckout, whatsappEnabled
   return <section aria-label="Etkinlik takvimi: yaklaşan grup çalışmaları" className={`${styles.upcomingGroup} ${styles.homeCollective}`}>
     <header className={styles.homeCollectiveHeading}><p>GOLDKOZMOS · ETKİNLİK TAKVİMİ</p><h2>Yaklaşan grup çalışmaları</h2></header>
     <HomeGroupProgramCarousel />
+    <div className={styles.homeCollectiveAll}>
+      <Link href="/grup-calismalari">Tüm grup çalışmalarını incele <span aria-hidden="true">→</span></Link>
+    </div>
     <dialog ref={infoDialog} id="home-collective-info" className={styles.homeCollectiveDialog} aria-labelledby={registering ? "home-collective-registration-title" : "home-collective-title"} onCancel={event => { if (busy) event.preventDefault(); }} onClose={() => { setRegistering(false); opener.current?.focus({ preventScroll: true }); }}>
       <header className={styles.homeCollectiveDialogHeader}>
         <p>{registering ? "KOLEKTİF ÇALIŞMA · KAYIT" : "YAKLAŞAN KOLEKTİF ÇALIŞMA"}</p>

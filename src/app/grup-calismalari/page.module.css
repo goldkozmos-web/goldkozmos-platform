@@ -1,0 +1,7 @@
+.page{background:#21160f;color:#f4e7d1;min-height:100vh}
+.hero{width:min(900px,calc(100% - 40px));margin:auto;padding:clamp(26px,5vw,64px) 0 10px;text-align:center}
+.back{display:inline-block;color:#ddbc80;font:600 13px/1.5 Arial,sans-serif;text-decoration:none;margin-bottom:22px}
+.back:hover{text-decoration:underline}
+.hero p{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.16em;color:#dcbb7d;margin:0 0 12px}
+.hero h1{font:400 clamp(36px,6vw,64px)/1.1 Georgia,serif;color:#f5e5c8;margin:0 0 14px}
+.hero div{max-width:650px;margin:auto;color:#dfcdb4;font:400 16px/1.7 Arial,sans-serif}
