@@ -7,30 +7,30 @@ import "../../../styles/home.css";
 const shopierUrl = "https://www.shopier.com/goldkozmos/50313534";
 
 export const metadata: Metadata = {
-  title: { absolute: "Aşk Sarkaç Uyumlaması | Goldkozmos®" },
+  title: { absolute: "Sarkaç Uyumlaması | Goldkozmos®" },
   description:
-    "Aşk ve ilişki sorularıyla başlayan, kalp çakrasına odaklı sarkaç uyumlaması ve niyet çalışması.",
+    "Kendilik, bolluk, ilişkiler ve ruhsal denge alanlarında niyetine odaklanan 30 dakikalık kişisel sarkaç uyumlaması.",
   alternates: { canonical: "https://goldkozmos.com/calismalar/sarkac" },
   openGraph: {
     type: "website",
     locale: "tr_TR",
     url: "https://goldkozmos.com/calismalar/sarkac",
     siteName: "Goldkozmos",
-    title: "Aşk Sarkaç Uyumlaması | Goldkozmos®",
+    title: "Sarkaç Uyumlaması | Goldkozmos®",
     description:
-      "Aşk ve ilişki sorularıyla başlayan, kalp çakrasına odaklı sarkaç uyumlaması ve niyet çalışması.",
+      "Kendilik, bolluk, ilişkiler ve ruhsal denge alanlarında niyetine odaklanan 30 dakikalık kişisel sarkaç uyumlaması.",
     images: [
       {
         url: "/images/services/ask-sarkac-gold.webp",
         width: 1254,
         height: 1254,
-        alt: "Altın ışıklı aşk niyeti çemberinin üzerinde tutulan gül kuvars sarkaç",
+        alt: "Altın ışıkla aydınlanan bir çemberin üzerinde tutulan gül kuvars sarkaç",
       },
     ],
   },
 };
 
-export default function LovePendulumPage() {
+export default function PendulumPage() {
   return (
     <main className="homePage tarotReadPage pendulumReadPage" id="top">
       <Navbar />
@@ -39,33 +39,33 @@ export default function LovePendulumPage() {
         <div className="tarotReadHeroArt">
           <img
             src="/images/services/ask-sarkac-gold.webp"
-            alt="Altın ışıklı aşk niyeti çemberinin üzerinde tutulan gül kuvars sarkaç"
+            alt="Altın ışıkla aydınlanan bir çemberin üzerinde tutulan gül kuvars sarkaç"
           />
         </div>
         <div className="tarotReadHeroCopy">
-          <p>GOLDKOZMOS · AŞK VE İLİŞKİLER</p>
-          <h1>Aşk alanında <span>sarkaç uyumlaması.</span></h1>
-          <div>Aşk ve ilişki sorularınla başlayan, kalp çakrasına odaklanarak sarkacını aşk alanındaki niyetinle uyumladığımız çalışma.</div>
+          <p>GOLDKOZMOS · ENERJİ VE FARKINDALIK</p>
+          <h1>Niyetine özel <span>sarkaç uyumlaması.</span></h1>
+          <div>Kendilik, ilişkiler, bolluk veya ruhsal denge alanındaki niyetine göre şekillenen kişisel sarkaç çalışması.</div>
           <a href="#sarkac-detay">Çalışma ve ücreti gör <span aria-hidden="true">↓</span></a>
         </div>
       </header>
 
       <section className="tarotReadIntro" id="sarkac-detay" aria-labelledby="sarkac-baslik">
         <div className="tarotReadIntroInner">
-          <p className="tarotReadEyebrow">KALP ÇAKRASI ODAKLI · 30 DAKİKA</p>
-          <h2 id="sarkac-baslik">Aşk alanın için niyetini <span>sarkaçla uyumla.</span></h2>
+          <p className="tarotReadEyebrow">KİŞİSEL NİYET · 30 DAKİKA</p>
+          <h2 id="sarkac-baslik">Niyetini <span>sarkaçla uyumla.</span></h2>
           <p className="tarotReadLead">
-            Önce aşk ve ilişkine dair sorularını dinliyor, kalp çakrasına odaklanıyoruz. Ardından sarkacını aşk alanındaki ihtiyacına göre uyumluyoruz. Sen niyetini kurduğunda sarkaç kendi ekseninde dönmeye başlıyor; bu dönüş, ilişkinde biriken blokajların ve negatiflerin iptali çalışmasına eşlik ediyor.
+            Önce seni meşgul eden konuyu ve çalışma niyetini dinliyoruz. Kendilik ve özdeğer, ilişkiler, bolluk, sınırlar veya ruhsal denge gibi alanlardan ihtiyacına uygun bir odak belirliyoruz. Sarkaç eşliğinde niyetine ve içsel farkındalığına odaklanan spiritüel bir çalışma yürütüyoruz.
           </p>
           <div className="tarotReadQuestion">
             <h3>Çalışma nasıl ilerliyor?</h3>
             <ul>
-              <li>Aşk ve ilişkinle ilgili sorularını konuşur, odaklanacağın ihtiyacı belirleriz</li>
-              <li>Kalp çakrasına odaklanarak sarkacını aşk alanın için uyumlarız</li>
-              <li>Sen, aşk alanında bırakmak istediğin konuya yönelik niyetini kendi sözlerinle ifade edersin</li>
-              <li>Niyetinle birlikte sarkaç kendi ekseninde dönmeye başlar ve iptal çalışması tamamlanır</li>
+              <li>Sorularını konuşur, çalışmak istediğin alanı ve ihtiyacını belirleriz</li>
+              <li>Seçtiğin alana uygun niyete odaklanarak sarkaçla uyumlama çalışmasını yürütürüz</li>
+              <li>Bırakmak veya güçlendirmek istediğin konuyu kendi sözlerinle ifade edersin</li>
+              <li>Niyetine eşlik eden duyumlarını gözlemler, çalışmayı birlikte tamamlarız</li>
             </ul>
-            <p className="tarotReadNote">Niyetine örnek: “İlişkimde biriken tüm blokajları iptal ediyorum. Sevgili sarkacım, ilişkimde biriken tüm negatifleri iptal et.”</p>
+            <p className="tarotReadNote">Niyetine örnek: “Kendimi sınırlayan eski inançları fark etmeye ve özdeğerimi destekleyen seçimlere alan açmaya niyet ediyorum.”</p>
           </div>
         </div>
       </section>
@@ -73,9 +73,9 @@ export default function LovePendulumPage() {
       <section className="tarotReadPrices numerologyReadPrices" aria-labelledby="sarkac-ucret">
         <div className="tarotReadPricesInner numerologyReadPriceInner">
           <header>
-            <p className="tarotReadEyebrow">AŞK SARKAÇ UYUMLAMASI</p>
+            <p className="tarotReadEyebrow">SARKAÇ UYUMLAMASI</p>
             <h2 id="sarkac-ucret">Tek seans. <span>Sabit ücret.</span></h2>
-            <p>Aşk ve ilişkiler odağında, niyetine göre şekillenen 30 dakikalık uygulama.</p>
+            <p>Seçtiğin çalışma alanına ve niyetine göre şekillenen 30 dakikalık kişisel uygulama.</p>
           </header>
           <article className="numerologySinglePrice">
             <div>
