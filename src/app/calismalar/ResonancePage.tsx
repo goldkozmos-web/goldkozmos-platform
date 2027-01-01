@@ -21,41 +21,41 @@ const offers = [
   },
   {
     number: "02",
-    title: "Aşk Tarotu",
+    title: "Tarot Bakımı",
     label: "KİŞİYE ÖZEL SEMBOLİK YORUM",
     image: "/images/services/tarot-yazisiz-altin.webp",
     alt: "Ay ve yıldız sembollü tarot kartlarını tutan eller, altın ışıklı bir fonda",
     description:
-      "Aklındaki aşk veya ilişki konusunu tarot sembolleri üzerinden inceleyen, kişisel ve sesli farkındalık yorumu.",
-    details: ["Aşk ve ilişki odağında açılım", "Duygular ve ilişki dinamikleri", "Kişiye özel sesli yorum"],
-    href: "/calismalar/tarot",
-    action: "Aşk Tarotu’nu incele",
+      "Aklındaki soruları tarot kartlarının sembolik diliyle incele. Aşk, ilişkiler ve kişisel gündemine yönelik açılım seçeneklerini keşfet.",
+    details: ["Kişiye özel tarot açılımları", "Sesli ve görüntülü görüşme seçenekleri", "Semboller üzerinden farkındalık"],
+    href: "/tarot-bakimi",
+    action: "Tarot bakımlarını incele",
     theme: "tarot",
   },
   {
     number: "03",
-    title: "Aşk Numerolojisi",
+    title: "Numeroloji Analizi",
     label: "KİŞİYE ÖZEL DİJİTAL ANALİZ",
     image: "/images/services/numeroloji-yazisiz-altin.webp",
     alt: "Işıyan kalbin çevresinde 1’den 9’a uzanan numeroloji çarkı",
     description:
-      "İsim ve doğum tarihinden hazırlanan sayı haritan üzerinden ilişkideki ihtiyaçlarını, iletişim biçimini ve tekrar eden eğilimlerini keşfet.",
-    details: ["İsim ve doğum tarihine göre analiz", "Aşk ve ilişki deneyimine özel yorum", "Dijital olarak teslim edilir"],
+      "İsim ve doğum tarihinden hazırlanan kişisel sayı haritanı incele. Sunulan aşk numerolojisi analizi, ilişki eğilimlerine ve iletişim biçimine odaklanır.",
+    details: ["İsim ve doğum tarihine göre analiz", "Aşk ve ilişki odaklı kişisel yorum", "Dijital olarak teslim edilir"],
     href: "/calismalar/numeroloji",
-    action: "Aşk Numerolojisi’ni incele",
+    action: "Aşk numerolojisi analizini incele",
     theme: "numerology",
   },
   {
     number: "04",
-    title: "Aşk Sarkaç Uyumlaması",
+    title: "Sarkaç Uyumlaması",
     label: "30 DAKİKALIK ENERJİSEL UYUMLAMA",
     image: "/images/services/ask-sarkac-gold.webp",
     alt: "Altın ışıklı aşk niyeti çemberinin üzerinde tutulan gül kuvars sarkaç",
     description:
-      "Aşk ve ilişki sorularıyla başlayan, kalp çakrasına odaklı sarkaç uyumlaması ve niyet çalışması.",
+      "Sarkaç ile niyet ve enerji uyumlaması üzerine birebir çalışma. Mevcut Aşk Sarkaç Uyumlaması kalp ve ilişki alanına odaklanır.",
     details: ["Kalp çakrası odağı", "Aşk alanına niyet ve blokaj iptali", "30 dakika · 1.000 TL"],
     href: "/calismalar/sarkac",
-    action: "Aşk Sarkaç Uyumlaması’nı incele",
+    action: "Aşk sarkaç uyumlamasını incele",
     theme: "pendulum",
   },
 ];
@@ -74,7 +74,7 @@ export default function ResonancePage() {
         </header>
 
         <OnlineResonanceCatalog />
-        <h2>Diğer çalışma ve yorumlar</h2>
+        <h2>Tarot, numeroloji ve sarkaç</h2>
         <div className={s.offers} role="region" aria-label="Çalışma kartları, yana kaydırarak keşfet" tabIndex={0}>
           {offers.filter(offer => offer.number !== "01").map((offer) => (
             <article className={`${s.offer} ${s[offer.theme]}`} key={offer.number}>
