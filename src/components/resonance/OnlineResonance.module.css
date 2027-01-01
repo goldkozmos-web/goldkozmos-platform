@@ -38,25 +38,27 @@
   .detailImage { width: min(100%, 340px); }
 }
 
-/* Swipeable resonance cards */
+/* Left-aligned cards with a preview of the next card */
+.catalog { container-type: inline-size; }
 .track {
-  --card-width: min(74vw, 690px);
+  --slide-size: min(46cqw, 480px);
   display: flex;
   align-items: stretch;
-  gap: clamp(14px, 2vw, 24px);
+  gap: 18px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding: 12px calc((100% - var(--card-width)) / 2) 22px;
+  padding: 8px calc(100% - var(--slide-size)) 20px 0;
   box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
 }
 .track::-webkit-scrollbar { display: none; }
-.track > .card { flex: 0 0 var(--card-width); min-width: 0; scroll-snap-align: center; }
-.track .image { aspect-ratio: 1.55; }
+.track > .card { flex: 0 0 var(--slide-size); min-width: 0; scroll-snap-align: start; }
+.track .image { aspect-ratio: 4 / 3; }
 .carouselControls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; }
 .carouselControls > button {
-  display: grid; place-items: center; width: 42px; height: 42px;
+  display: grid; place-items: center; width: 46px; height: 46px;
   border: 1px solid #c7a675; border-radius: 50%; background: #fffaf0;
   color: #62411f; cursor: pointer; font-size: 20px;
 }
@@ -67,5 +69,5 @@
 .dots button[aria-current="true"]::after { width: 23px; background: #a57432; }
 .track:focus-visible, .carouselControls button:focus-visible { outline: 2px solid #976526; outline-offset: 2px; }
 @media (max-width: 700px) {
-  .track { --card-width: min(86vw, 540px); gap: 14px; }
+  .track { --slide-size: min(76cqw, 340px); gap: 16px; }
 }

@@ -15,19 +15,19 @@ export default function OnlineResonanceCatalog() {
     const next = track?.children[index] as HTMLElement | undefined;
     if (!track || !next) return;
     const offset = next.getBoundingClientRect().left - track.getBoundingClientRect().left;
-    track.scrollBy({ left: offset - (track.clientWidth - next.clientWidth) / 2,
+    track.scrollBy({ left: offset,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
   function updateActive() {
     const track = trackRef.current;
     if (!track) return;
-    const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+    const start = track.getBoundingClientRect().left;
     let nearest = 0;
     let distance = Infinity;
     Array.from(track.children).forEach((child, index) => {
       const rect = child.getBoundingClientRect();
-      const delta = Math.abs(rect.left + rect.width / 2 - center);
+      const delta = Math.abs(rect.left - start);
       if (delta < distance) { distance = delta; nearest = index; }
     });
     setActiveIndex(nearest);
