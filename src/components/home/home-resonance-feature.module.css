@@ -439,3 +439,31 @@
 @media(prefers-reduced-motion:reduce) {
   .section .art .artCard {transition:none}
 }
+
+/* Keep previews within their own frames and soften the featured card shadow. */
+.section .art {
+  position:relative;isolation:isolate;padding:16px 0 8px;overflow:hidden;
+}
+.section .art .artCardCenter {
+  position:relative;transform:none;
+  box-shadow:0 6px 16px #38241929,0 1px 3px #38241924;
+}
+.section .art .artCardLeft,.section .art .artCardRight {
+  position:absolute;top:46%;height:auto;width:22%;max-width:235px;
+  aspect-ratio:2/3;transform:translateY(-50%);opacity:1;
+  box-shadow:0 3px 8px #38241921;border-radius:16px;
+}
+.section .art .artCardLeft {left:5%;right:auto}
+.section .art .artCardRight {right:5%;left:auto}
+.section .art .artCardLeft .artCardVisual,.section .art .artCardRight .artCardVisual {
+  flex:none;width:100%;height:100%;aspect-ratio:auto;
+}
+.section .art .artControls {padding-top:16px}
+@media(max-width:600px) {
+  .section .art {padding-top:12px}
+  .section .art .artCardLeft,.section .art .artCardRight {
+    width:17%;max-width:none;top:43%;border-radius:11px;
+  }
+  .section .art .artCardLeft {left:1%}
+  .section .art .artCardRight {right:1%}
+}
