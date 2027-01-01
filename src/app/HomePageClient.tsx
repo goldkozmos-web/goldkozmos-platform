@@ -9,7 +9,6 @@ import DailyActionCard from "../components/daily/DailyActionCard";
 import DailyMessageExperience from "../components/daily/DailyMessageExperience";
 import HomeNewContentPopup from "../components/home/HomeNewContentPopup";
 import HomeResonanceCarousel from "../components/home/HomeResonanceCarousel";
-import HomeDiscoveryAreas from "../components/home/HomeDiscoveryAreas";
 import HomeGoldBookPreview from "../components/HomeGoldBookPreview";
 import "../styles/home-hero-actions.css";
 import "../styles/home-connect.css";
@@ -2352,7 +2351,7 @@ return (
               </p>
 
               <div className="energyDiscoveryActions homeEnergyActions">
-                <a href="#kesif-alanlari">Çalışma alanlarını keşfet <span aria-hidden="true">→</span></a>
+                <a href="/calismalar">Çalışma alanlarını keşfet <span aria-hidden="true">→</span></a>
                 <a href="/hakkimda">Hakkımda <span aria-hidden="true">↗</span></a>
               </div>
               <a className="homeEnergyGuide" href="/kozmik-enerji">Yaklaşımımızı tanı <span aria-hidden="true">→</span></a>
@@ -2400,7 +2399,6 @@ return (
         </div>
       </section>
 
-      <HomeDiscoveryAreas />
       <DailyMessageExperience />
       {upcomingEvents}
       <HomeResonanceCarousel />
