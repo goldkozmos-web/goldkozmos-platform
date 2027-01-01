@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import HomeNavbar from "../../../../components/HomeNavbar";
 import FooterSection from "../../../../components/FooterSection";
-import LoveResonanceDetail from "../../../../components/resonance/LoveResonanceDetail";
 import OnlineResonanceDetail from "../../../../components/resonance/OnlineResonanceDetail";
 import { onlineResonance, onlineResonanceOrder, onlineResonanceSlug } from "../../../../data/onlineResonance";
 import { pageMetadata } from "../../../../lib/seo";
@@ -23,7 +22,7 @@ export default async function ResonanceDetailPage({ params }: Props) {
   if (!id) notFound();
   return <main className={`homeV3Page ${s.page}`} id="top">
     <HomeNavbar />
-    {id === "ask" ? <LoveResonanceDetail /> : <OnlineResonanceDetail item={onlineResonance[id]} />}
+    <OnlineResonanceDetail item={onlineResonance[id]} />
     <FooterSection />
   </main>;
 }

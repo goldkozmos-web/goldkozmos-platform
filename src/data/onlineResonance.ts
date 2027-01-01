@@ -36,13 +36,16 @@ export const onlineResonance: Record<"kendilik" | "ask" | "iliski", OnlineResona
     intro: "Ayrılık sonrası yas, güven, özdeğer ve tekrar eden ilişki döngülerini hikâyene göre ele alırız. Ana çalışma olan Kendilik Rezonansı bu programa dahildir.",
     sections: [
       { title: "Bu çalışmada neleri ele alıyoruz?", body: "Önce seni ve ilişki deneyimini dinler, çalışmanın odağını ihtiyacına göre belirleriz.", points: ["Ayrılık sonrası yas, bırakamadığın kişiler ve aklına tekrar gelen bağlar", "Aldatılma sonrası güven sorunları, kıskançlık ve kontrol ihtiyacı", "Mevcut ilişkide değer görmeme, sevilmeme veya duyulmama hissi", "Yakınlaşma ve uzaklaşma döngüleri, sınırlar ve dişil-eril denge"] },
+      { title: "Ayrılık şifası ve geçmiş bağlar", body: "Bitmiş bir ilişkinin ardından kalan özlem, kırgınlık ve yarım kalmışlık hissine alan açarız. Geçmiş deneyimlerin bugünkü seçimlerini nasıl etkilediğini birlikte fark ederiz." },
+      { title: "Kalbini aşka açmak", body: "Kendini korumak için geliştirdiğin tepkileri, ihtiyaçlarını ve sınırlarını tanımana eşlik ederiz. Sevmeye ve sevgi alışverişine daha açık yaklaşmanın yollarını araştırırız." },
+      { title: "Dişil-eril denge ve sevgi alışverişi", body: "Kozmik enerji çalışmasıyla alma-verme, duygusal açıklık ve ilişkide denge temalarına odaklanırız. İhtiyaçlarını ifade etme, sağlıklı sınırlar kurma ve karşılıklı bir bağ sürdürme yollarını ele alırız." },
       { title: "Çalışma süreci", body: "Beş günlük yoğun programda her gün 80 dakika WhatsApp üzerinden görüntülü görüşürüz. Toplam süre 400 dakikadır." },
     ],
     prices: [
       { name: "Tanışma seansı", price: "1.800 TL", note: "60 dakika · WhatsApp görüntülü", message: "Aşk Rezonansı tanışma seansı, 60 dk, 1.800 TL" },
       { name: "5 Günlük Yoğun Çalışma", price: "7.500 TL", note: "5 gün × 80 dakika · toplam 400 dakika", message: "Aşk Rezonansı 5 günlük yoğun çalışma, 7.500 TL" },
     ],
-    note: "Görüşmelerde gizliliğe önem verilir ve ekran kaydı alınmaz. Spiritüel farkındalık çalışmasıdır ve sağlık hizmetinin yerine geçmez.",
+    note: "Görüşmelerde gizliliğe önem verilir ve ekran kaydı alınmaz. Partner, evlilik veya kalıcı ilişki garantisi verilmez. Spiritüel farkındalık çalışmasıdır ve tıbbi ya da psikolojik tedavinin yerine geçmez.",
     format: "5 gün · WhatsApp görüntülü",
   },
   iliski: {
