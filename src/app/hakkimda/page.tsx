@@ -33,7 +33,7 @@ export default function HakkimdaPage() {
       <HomeNavbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([
         { "@context": "https://schema.org", "@type": "AboutPage", "@id": "https://goldkozmos.com/hakkimda#page", url: "https://goldkozmos.com/hakkimda", name: "Özge Batıgün ve Goldkozmos", inLanguage: "tr-TR", mainEntity: { "@id": "https://goldkozmos.com/hakkimda#ozge-batigun" } },
-        { "@context": "https://schema.org", "@type": "Person", "@id": "https://goldkozmos.com/hakkimda#ozge-batigun", name: "Özge Batıgün", url: "https://goldkozmos.com/hakkimda", image: "https://goldkozmos.com/images/services/ozge-batigun-hakkimda.webp", jobTitle: "Goldkozmos kurucusu", worksFor: { "@id": "https://goldkozmos.com/#organization" } },
+        { "@context": "https://schema.org", "@type": "Person", "@id": "https://goldkozmos.com/hakkimda#ozge-batigun", name: "Özge Batıgün", url: "https://goldkozmos.com/hakkimda", image: "https://goldkozmos.com/images/ozge-batigun-home-portrait-v3.webp", jobTitle: "Goldkozmos kurucusu", worksFor: { "@id": "https://goldkozmos.com/#organization" } },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://goldkozmos.com/" }, { "@type": "ListItem", position: 2, name: "Hakkımda", item: "https://goldkozmos.com/hakkimda" }] },
       ]) }} />
       <section className="aboutEditorialHero" aria-labelledby="about-title">
@@ -46,7 +46,7 @@ export default function HakkimdaPage() {
             <a className="aboutEditorialStoryLink" href="#hikayem">Hikâyemi tanı <span aria-hidden="true">↓</span></a>
           </div>
           <figure className="aboutEditorialPortrait">
-            <Image src="/images/services/ozge-batigun-hakkimda.webp" alt="Goldkozmos kurucusu Özge Batıgün" fill priority sizes="(max-width: 760px) 90vw, 480px" />
+            <Image src="/images/ozge-batigun-home-portrait-v3.webp" alt="Goldkozmos kurucusu Özge Batıgün" fill priority sizes="(max-width: 760px) 90vw, 480px" />
             <figcaption><span>GOLDKOZMOS® REZONANS EKOLÜ</span><strong>Kendi Kozmosunu Bul.</strong></figcaption>
           </figure>
         </div>
