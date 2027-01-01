@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
+    { url: `${baseUrl}/paylasim-cemberi`, changeFrequency: "weekly", priority: 0.7 },
     ...spiritualGuideIndex.map(guide => ({ url: `${baseUrl}/${guide.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${baseUrl}/grup-calismalari`, changeFrequency: "weekly", priority: 0.8 },
     ...resonances.map(item=>({url:`${baseUrl}${resonanceHref(item.id)}`,lastModified:"2026-11-08",changeFrequency:"monthly" as const,priority:0.9})),
