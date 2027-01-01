@@ -42,7 +42,7 @@ export default function ArchetypeClient() {
     });
     await supabase.rpc("record_user_activity", {
       p_kind: "archetype",
-      p_title: "Aşk ve ilişki arketip testi tamamlandı",
+      p_title: "Arketip testi tamamlandı",
       p_href: "/arketip-testi",
       p_payload: {},
     });
@@ -53,13 +53,13 @@ export default function ArchetypeClient() {
     <main className="homeV3Page gkRouteIn" id="top">
       <HomeNavbar />
       <div className="homeSoftCard" style={{ marginTop: 28 }}>
-        <p className="dailyEyebrow">AŞK VE İLİŞKİ · ÜCRETSİZ TEST</p>
+        <p className="dailyEyebrow">SPİRİTÜEL FARKINDALIK · ÜCRETSİZ TEST</p>
         <h1 style={{ fontFamily: "Georgia, serif", fontWeight: 400 }}>
-          Aşkta ve İlişkide Arketipin
+          Arketiplerin
         </h1>
         <p>
-          Yakınlık kurma, güven, sınır koyma ve ayrılık karşısındaki eğilimlerini düşünerek yanıtla.
-          24 sorunun sonunda ilişkilerinde öne çıkan üç arketipini göreceksin.
+          Değerlerini, kararlarını, sınırlarını ve günlük yaşamda tekrar eden eğilimlerini düşünerek yanıtla.
+          24 sorunun sonunda sende öne çıkan üç arketipi keşfet.
         </p>
       </div>
 
@@ -68,7 +68,7 @@ export default function ArchetypeClient() {
           <p className="dailyEyebrow">
             {index + 1} / {ARCHETYPE_QUESTIONS.length}
           </p>
-          <p>Yanıtlarını aşk ve ilişki deneyimlerini düşünerek seç.</p>
+          <p>Yanıtlarını kendi yaşam deneyimlerini düşünerek seç.</p>
           <h2>{question.text}</h2>
           <div className="gkWorkGrid" style={{ marginTop: 14 }}>
             {question.options.map((option) => (
@@ -90,7 +90,7 @@ export default function ArchetypeClient() {
 
       {done ? (
         <div className="homeSoftCard">
-          <p className="dailyEyebrow">İLİŞKİLERDE ÖNE ÇIKAN ARKETİPLERİN</p>
+          <p className="dailyEyebrow">SENDE ÖNE ÇIKAN ARKETİPLER</p>
           {top.map((item, rank) => (
             <article key={item.id} className="gkWorkCard" style={{ marginTop: 12 }}>
               <span className="gkSoon">
@@ -101,7 +101,7 @@ export default function ArchetypeClient() {
               <p>Güçlü taraf: {item.strength}</p>
               <p>Gölge: {item.shadow}</p>
               <p>İhtiyaç: {item.needs}</p>
-              <p>İlişkilerde: {item.relations}</p>
+              <p>Günlük yaşamda: {item.relations}</p>
               <p>Gelişim: {item.growth}</p>
             </article>
           ))}

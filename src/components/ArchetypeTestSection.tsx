@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const archetypeClues = [
-  "Yakınlık kurarken öne çıkan eğilimin",
-  "İlişkide sınır ve güven yaklaşımın",
-  "Aşk hayatında güçlü yanların ve zorlandığın döngüler",
-  "Bağ kurarken ihtiyaç duyduğun alan",
+  "Yaşamında öne çıkan eğilimin",
+  "Sınır ve güven yaklaşımın",
+  "Güçlü yanların ve zorlandığın döngüler",
+  "Kendini ifade ederken ihtiyaç duyduğun alan",
 ];
 
 export default function ArchetypeTestSection() {
@@ -13,17 +13,17 @@ export default function ArchetypeTestSection() {
       <div className="archetypeTestContainer">
         <div className="archetypeTestCard">
           <div className="archetypeTestCopy">
-            <p className="sectionEyebrow">ÜCRETSİZ · AŞK VE İLİŞKİ ARKETİP TESTİ</p>
+            <p className="sectionEyebrow">ÜCRETSİZ · ARKETİP TESTİ</p>
 
             <h2>
-              Aşkta ve ilişkide
-              <span> nasıl bağ kuruyorsun?</span>
+              Hangi arketipler
+              <span> sende öne çıkıyor?</span>
             </h2>
 
             <p className="archetypeTestLead">
-              Yakınlık, iletişim, sınırlar ve ayrılık karşısındaki eğilimlerini
-              arketiplerin sembolik diliyle gör. Sonuç, ilişkilerde kendini
-              hangi rolde bulduğunu düşünmek için kısa bir başlangıç sunar.
+              Değerlerini, kararlarını, sınırlarını ve yaşamda üstlendiğin rolleri
+              arketiplerin sembolik diliyle keşfet. Sonuç, kendini farklı
+              bir açıdan gözlemlemene yardımcı olur.
             </p>
 
             <div className="archetypeTestClues">
@@ -38,13 +38,13 @@ export default function ArchetypeTestSection() {
             <div className="archetypeTestActions">
               <Link
                 className="archetypeTestPrimary"
-                href="/sana-uygun-calismayi-bul"
+                href="/arketip-testi"
               >
                 Teste Başla
                 <span aria-hidden="true">→</span>
               </Link>
 
-              <p>Ücretsiz · Kısa · İlişkisel farkındalık odaklı</p>
+              <p>Ücretsiz · Öz farkındalık odaklı</p>
             </div>
           </div>
 
@@ -61,7 +61,7 @@ export default function ArchetypeTestSection() {
 
             <span className="archetypeWord archetypeWordOne">SEÇİM</span>
             <span className="archetypeWord archetypeWordTwo">SINIR</span>
-            <span className="archetypeWord archetypeWordThree">İLİŞKİ</span>
+            <span className="archetypeWord archetypeWordThree">DENGE</span>
             <span className="archetypeWord archetypeWordFour">DEĞER</span>
           </div>
         </div>

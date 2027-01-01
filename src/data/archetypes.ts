@@ -6,7 +6,7 @@ export const ARCHETYPES = [
     strength: "Temiz niyet ve yenilenme kapasitesi.",
     shadow: "Naiflik, sınır koymakta zorlanma.",
     needs: "Güvenli alan ve dürüst bilgi.",
-    relations: "Bağlarda iyilik varsayar; hayal kırıklığı ağır gelebilir.",
+    relations: "Yeni deneyimlere açık ve güvenle yaklaşır; sınırlarını hatırlamak ona iyi gelir.",
     growth: "Gerçeği görmek masumiyeti bozmaz; olgunlaştırır.",
   },
   {
@@ -16,7 +16,7 @@ export const ARCHETYPES = [
     strength: "Yeni yollar açmak.",
     shadow: "Köklenememek, kaçış.",
     needs: "Nefes ve seçim hakkı.",
-    relations: "Yakınlıkla birlikte alan ister.",
+    relations: "Yeni ortamlarda alan ve hareket özgürlüğü arar.",
     growth: "Kalmak da bir keşiftir.",
   },
   {
@@ -26,7 +26,7 @@ export const ARCHETYPES = [
     strength: "Örüntüyü görmek.",
     shadow: "Hayatı analizde dondurmak.",
     needs: "Sessizlik ve doğru soru.",
-    relations: "Duyguyu geç anlar, sonra derin bağlanır.",
+    relations: "Kararlarını anlamlandırmak için gözlem ve düşünmeye zaman ayırır.",
     growth: "Bilgiyi bedende kullan.",
   },
   {
@@ -36,7 +36,7 @@ export const ARCHETYPES = [
     strength: "Zor olanı üstlenmek.",
     shadow: "Savaşmadan duramamak.",
     needs: "Anlamlı bir meydan okuma.",
-    relations: "Korur; bazen fazla taşır.",
+    relations: "Zor görevleri üstlenir; yükünü paylaşmayı hatırlaması yararlı olabilir.",
     growth: "Zafer değil, ölçü.",
   },
   {
@@ -46,7 +46,7 @@ export const ARCHETYPES = [
     strength: "Sahte düzeni bozmak.",
     shadow: "Karşıtlık için karşıtlık.",
     needs: "Özgür ifade.",
-    relations: "Kurala sıkışınca uzaklaşır.",
+    relations: "Kendi değerleriyle uyuşmayan kuralları sorgular.",
     growth: "Yıkmak kadar kurmak.",
   },
   {
@@ -56,7 +56,7 @@ export const ARCHETYPES = [
     strength: "Olasılığı görünür kılmak.",
     shadow: "Manipülasyon veya abartı.",
     needs: "Anlamlı bir sahne, dürüst niyet.",
-    relations: "İlham verir, bazen fazla yükler.",
+    relations: "Niyetleri ve yeni olasılıkları görünür kılmaya eğilimlidir.",
     growth: "Küçük gerçek değişim.",
   },
   {
@@ -66,18 +66,18 @@ export const ARCHETYPES = [
     strength: "Yanında durmak.",
     shadow: "Kendini silmek.",
     needs: "Topluluk ve sıradan ritüel.",
-    relations: "Uyum için fazla ödün verebilir.",
+    relations: "Topluluk içinde eşitlik ve aidiyete önem verir.",
     growth: "Aidiyet, kendini iptal etmez.",
   },
   {
     id: "asik",
-    name: "Aşık",
+    name: "Bağ Kurucu",
     traits: "Bağ, güzellik, seçim.",
     strength: "Yakınlık ve zevk.",
     shadow: "Onay ve kaybetme korkusu.",
-    needs: "Sevilmek ve seçilmek.",
-    relations: "Yoğun bağ; sınır zorlanır.",
-    growth: "Kendini de seç.",
+    needs: "Anlamlı bağlar ve değerleriyle uyum.",
+    relations: "İnsanlarla ve değer verdiği uğraşlarla derin bağ kurar.",
+    growth: "Bağ kurarken kendi ihtiyaçlarına da yer aç.",
   },
   {
     id: "soytari",
@@ -86,7 +86,7 @@ export const ARCHETYPES = [
     strength: "Ağırlığı çözmek.",
     shadow: "Ciddiyeti kaçırmak.",
     needs: "Nefes ve mizah.",
-    relations: "Hafifletir, bazen kaçar.",
+    relations: "Mizahla gerginliği hafifletir; gerektiğinde ciddiyete de alan açabilir.",
     growth: "Oyun, sorumluluğu silmez.",
   },
   {
@@ -96,7 +96,7 @@ export const ARCHETYPES = [
     strength: "Başkasını tutmak.",
     shadow: "Tükenmek, kurtarıcılık.",
     needs: "Karşılıklı bakım.",
-    relations: "Verir; almak zor gelir.",
+    relations: "Başkalarının ihtiyaçlarını gözetir; kendi ihtiyaçlarını da önemseyebilir.",
     growth: "Kendine de bak.",
   },
   {
@@ -106,7 +106,7 @@ export const ARCHETYPES = [
     strength: "Yoktan form çıkarmak.",
     shadow: "Hiç bitmeyen taslak.",
     needs: "Zaman ve malzemeye dokunmak.",
-    relations: "İlham ortaklığı arar.",
+    relations: "Fikirleri somut bir ifadeye dönüştürmekten beslenir.",
     growth: "Bitirmek de yaratımdır.",
   },
   {
@@ -116,7 +116,7 @@ export const ARCHETYPES = [
     strength: "Alan tutmak.",
     shadow: "Kontrol ve katılık.",
     needs: "Net rol ve saygı.",
-    relations: "Korur, bazen yönetir.",
+    relations: "Düzen ve sorumluluk üstlenir; esnekliğe de yer açabilir.",
     growth: "Güç, yumuşaklıkla durur.",
   },
 ] as const;
@@ -130,149 +130,149 @@ export type ArchetypeQuestion = {
 };
 
 export const ARCHETYPE_QUESTIONS: ArchetypeQuestion[] = [
-  { id: "q1", text: "İlişkinde zor bir an yaşadığında ilk tepkin ne olur?", options: [
-    { id: "a", label: "Güvenli birinin yanında sakinleşirim.", archetype: "masum" },
-    { id: "b", label: "Dışarı çıkar, hava değişsin isterim.", archetype: "kasesif" },
+  { id: "q1", text: "Zor bir gün geçirdiğinde ilk tepkin ne olur?", options: [
+    { id: "a", label: "Güvendiğim bir ortamda sakinleşirim.", archetype: "masum" },
+    { id: "b", label: "Ortam değiştirip hareket ederim.", archetype: "kasesif" },
     { id: "c", label: "Olanı anlamaya çalışırım.", archetype: "bilge" },
-    { id: "d", label: "Hemen bir işe girişirim.", archetype: "kahraman" },
+    { id: "d", label: "Hemen çözüm için harekete geçerim.", archetype: "kahraman" },
   ]},
-  { id: "q2", text: "Bir ilişkide en çok neye ihtiyaç duyarsın?", options: [
-    { id: "a", label: "Seçildiğini hissetmek.", archetype: "asik" },
-    { id: "b", label: "Alan ve özgürlük.", archetype: "kasesif" },
-    { id: "c", label: "Dürüst bakım.", archetype: "bakici" },
-    { id: "d", label: "Net roller ve düzen.", archetype: "hukumdar" },
+  { id: "q2", text: "Yaşamında en çok neye ihtiyaç duyarsın?", options: [
+    { id: "a", label: "Değer verdiğim şeylerle bağ kurmaya.", archetype: "asik" },
+    { id: "b", label: "Alan ve özgürlüğe.", archetype: "kasesif" },
+    { id: "c", label: "Karşılıklı desteğe.", archetype: "bakici" },
+    { id: "d", label: "Net roller ve düzene.", archetype: "hukumdar" },
   ]},
-  { id: "q3", text: "Partnerinle önemli bir konuda karar verirken hangisi ağır basar?", options: [
-    { id: "a", label: "Doğru olanı yapmak.", archetype: "kahraman" },
-    { id: "b", label: "İçime yatıp yatmadığı.", archetype: "sihirbaz" },
-    { id: "c", label: "Kimsenin dışarıda kalmaması.", archetype: "siradan" },
-    { id: "d", label: "Sonucu tartmak.", archetype: "bilge" },
+  { id: "q3", text: "Önemli bir karar verirken hangisi ağır basar?", options: [
+    { id: "a", label: "Cesaretle doğru olanı yapmak.", archetype: "kahraman" },
+    { id: "b", label: "Yeni olasılıkları görmek.", archetype: "sihirbaz" },
+    { id: "c", label: "Herkesi gözetmek.", archetype: "siradan" },
+    { id: "d", label: "Sonuçları tartmak.", archetype: "bilge" },
   ]},
-  { id: "q4", text: "Sınır koyman gerektiğinde…", options: [
-    { id: "a", label: "Geç koyar, sonra patlarım.", archetype: "bakici" },
-    { id: "b", label: "Net çizerim.", archetype: "hukumdar" },
-    { id: "c", label: "Kaçarak sınırlarım.", archetype: "asi" },
-    { id: "d", label: "Şaka ile savuştururum.", archetype: "soytari" },
+  { id: "q4", text: "Sınır koyman gerektiğinde nasıl davranırsın?", options: [
+    { id: "a", label: "Geç kalana kadar idare ederim.", archetype: "bakici" },
+    { id: "b", label: "Sınırımı açıkça söylerim.", archetype: "hukumdar" },
+    { id: "c", label: "Kalıplaşmış beklentiyi reddederim.", archetype: "asi" },
+    { id: "d", label: "Mizahla ortamı yumuşatırım.", archetype: "soytari" },
   ]},
-  { id: "q5", text: "İlişkide sevgini göstermenin sana en yakın yolu hangisi?", options: [
-    { id: "a", label: "Bir şeyin biçim alması.", archetype: "yaratici" },
-    { id: "b", label: "Birini iyileştirmek.", archetype: "bakici" },
-    { id: "c", label: "Düzeni kurmak.", archetype: "hukumdar" },
-    { id: "d", label: "Oyalanmak ve keşfetmek.", archetype: "soytari" },
+  { id: "q5", text: "Kendini ifade ederken sana en yakın yol hangisi?", options: [
+    { id: "a", label: "Bir fikre biçim vermek.", archetype: "yaratici" },
+    { id: "b", label: "Birine destek olmak.", archetype: "bakici" },
+    { id: "c", label: "Düzen kurmak.", archetype: "hukumdar" },
+    { id: "d", label: "Mizah ve oyunla anlatmak.", archetype: "soytari" },
   ]},
-  { id: "q6", text: "Yeni bir ilişkiye başlarken nasıl ilerlersin?", options: [
-    { id: "a", label: "Atılırım, sonra bakarım.", archetype: "kahraman" },
-    { id: "b", label: "Eski kuralı kırarım.", archetype: "asi" },
-    { id: "c", label: "Güvenli yolu seçerim.", archetype: "masum" },
-    { id: "d", label: "Olasılıkları çeviririm.", archetype: "sihirbaz" },
+  { id: "q6", text: "Yeni bir işe veya deneyime başlarken nasıl ilerlersin?", options: [
+    { id: "a", label: "Cesaretle başlarım.", archetype: "kahraman" },
+    { id: "b", label: "Eski yöntemi sorgularım.", archetype: "asi" },
+    { id: "c", label: "Güvenli bir yol seçerim.", archetype: "masum" },
+    { id: "d", label: "Olasılıkları yeniden şekillendiririm.", archetype: "sihirbaz" },
   ]},
-  { id: "q7", text: "Aidiyet sende nasıl durur?", options: [
-    { id: "a", label: "Bir gruba ait olmak huzur.", archetype: "siradan" },
-    { id: "b", label: "Ait olmak sıkışma gibi gelir.", archetype: "kasesif" },
-    { id: "c", label: "Seçtiğim kişiye aitlik.", archetype: "asik" },
-    { id: "d", label: "Topluluğu ben tutarım.", archetype: "hukumdar" },
+  { id: "q7", text: "Aidiyet senin için nasıl bir anlam taşır?", options: [
+    { id: "a", label: "Bir topluluğun parçası olmak.", archetype: "siradan" },
+    { id: "b", label: "Özgürlüğümü koruyarak katılmak.", archetype: "kasesif" },
+    { id: "c", label: "Değer verdiğim insanlarla bağ kurmak.", archetype: "asik" },
+    { id: "d", label: "Topluluğun düzenini üstlenmek.", archetype: "hukumdar" },
   ]},
-  { id: "q8", text: "Bir ilişkide özgürlük senin için neye benzer?", options: [
-    { id: "a", label: "Yola çıkabilmek.", archetype: "kasesif" },
+  { id: "q8", text: "Özgürlük senin için neye benzer?", options: [
+    { id: "a", label: "Yeni yerler ve deneyimler keşfetmek.", archetype: "kasesif" },
     { id: "b", label: "Kendi gerçeğimi söylemek.", archetype: "asi" },
-    { id: "c", label: "Oynamak, ciddiyetten çıkmak.", archetype: "soytari" },
-    { id: "d", label: "Kendi işimi kurmak.", archetype: "yaratici" },
+    { id: "c", label: "Oyun ve esnekliğe alan açmak.", archetype: "soytari" },
+    { id: "d", label: "Kendi üretim yolumu kurmak.", archetype: "yaratici" },
   ]},
-  { id: "q9", text: "İlişkide sorumluluk paylaşımında nasıl davranırsın?", options: [
-    { id: "a", label: "Alır, taşırım.", archetype: "hukumdar" },
-    { id: "b", label: "Kahramanca yüklenirim.", archetype: "kahraman" },
-    { id: "c", label: "Başkasının yükünü de alırım.", archetype: "bakici" },
-    { id: "d", label: "Önce anlamak isterim.", archetype: "bilge" },
+  { id: "q9", text: "Ortak bir görevde sorumluluk nasıl alırsın?", options: [
+    { id: "a", label: "Planı ve düzeni üstlenirim.", archetype: "hukumdar" },
+    { id: "b", label: "Zor kısmı yapmaya girişirim.", archetype: "kahraman" },
+    { id: "c", label: "İhtiyacı olanlara destek olurum.", archetype: "bakici" },
+    { id: "d", label: "Önce durumu anlamaya çalışırım.", archetype: "bilge" },
   ]},
-  { id: "q10", text: "Partnerinin yeni bir yaklaşımı karşısında ilk tepkin ne olur?", options: [
+  { id: "q10", text: "Yeni bir yaklaşım karşısında ne yaparsın?", options: [
     { id: "a", label: "Hemen denerim.", archetype: "yaratici" },
-    { id: "b", label: "Niyetle şekil veririm.", archetype: "sihirbaz" },
-    { id: "c", label: "Güvenli mi diye bakarım.", archetype: "masum" },
-    { id: "d", label: "Herkes uyum sağlar mı diye bakarım.", archetype: "siradan" },
+    { id: "b", label: "Niyetimi belirleyip şekillendiririm.", archetype: "sihirbaz" },
+    { id: "c", label: "Güvenli olup olmadığına bakarım.", archetype: "masum" },
+    { id: "d", label: "Herkesin uyumunu gözetirim.", archetype: "siradan" },
   ]},
-  { id: "q11", text: "Çatışmada hangisi sana daha yakın?", options: [
-    { id: "a", label: "Doğruyu yüksek sesle söylerim.", archetype: "asi" },
+  { id: "q11", text: "Bir anlaşmazlıkta hangisi sana daha yakın?", options: [
+    { id: "a", label: "Düşüncemi açıkça söylerim.", archetype: "asi" },
     { id: "b", label: "Ortamı yumuşatırım.", archetype: "soytari" },
-    { id: "c", label: "Bağı korumaya çalışırım.", archetype: "asik" },
+    { id: "c", label: "Ortak bağı korumaya çalışırım.", archetype: "asik" },
     { id: "d", label: "Mesafe alıp düşünürüm.", archetype: "bilge" },
   ]},
-  { id: "q12", text: "Bir ilişkide kendini en çok hangi rolde bulursun?", options: [
-    { id: "a", label: "Yeni bir yerde.", archetype: "kasesif" },
-    { id: "b", label: "Birine bakarken.", archetype: "bakici" },
-    { id: "c", label: "Bir işi bitirirken.", archetype: "yaratici" },
-    { id: "d", label: "İnançla dururken.", archetype: "masum" },
+  { id: "q12", text: "Günlük yaşamda kendini en çok hangi rolde bulursun?", options: [
+    { id: "a", label: "Yeni yollar keşfederken.", archetype: "kasesif" },
+    { id: "b", label: "Birine destek olurken.", archetype: "bakici" },
+    { id: "c", label: "Bir şey üretirken.", archetype: "yaratici" },
+    { id: "d", label: "Umutla ilerlerken.", archetype: "masum" },
   ]},
-  { id: "q13", text: "İlişkide onay ihtiyacın en çok nasıl görünür?", options: [
-    { id: "a", label: "Sevilmek isterim.", archetype: "asik" },
-    { id: "b", label: "Beğenilen iş çıkarmak isterim.", archetype: "yaratici" },
-    { id: "c", label: "Liderliğimin görülmesini isterim.", archetype: "hukumdar" },
-    { id: "d", label: "Fark edilmesem de olur.", archetype: "bilge" },
+  { id: "q13", text: "Emeğinin görülmesini nasıl istersin?", options: [
+    { id: "a", label: "Yaptığım şeyin anlamı fark edilsin.", archetype: "asik" },
+    { id: "b", label: "Ürettiğim iş beğenilsin.", archetype: "yaratici" },
+    { id: "c", label: "Yön verme becerim görülsün.", archetype: "hukumdar" },
+    { id: "d", label: "Anlaşılmak için zamana ihtiyacım var.", archetype: "bilge" },
   ]},
-  { id: "q14", text: "Partnerine hayır demek sende nasıl durur?", options: [
-    { id: "a", label: "Zor; kırılmasınlar.", archetype: "bakici" },
-    { id: "b", label: "Kolay; alanım net.", archetype: "hukumdar" },
-    { id: "c", label: "Kaçarım, hayır demem.", archetype: "kasesif" },
-    { id: "d", label: "Şaka ile geçerim.", archetype: "soytari" },
+  { id: "q14", text: "Bir isteğe hayır demen gerektiğinde ne hissedersin?", options: [
+    { id: "a", label: "Karşımdaki üzülmesin isterim.", archetype: "bakici" },
+    { id: "b", label: "Sınırımı rahatça söylerim.", archetype: "hukumdar" },
+    { id: "c", label: "Uzaklaşıp alan açarım.", archetype: "kasesif" },
+    { id: "d", label: "Mizahla ifade ederim.", archetype: "soytari" },
   ]},
-  { id: "q15", text: "Bir ilişkinin sana iyi geldiğini nasıl anlarsın?", options: [
-    { id: "a", label: "Bir eşiği aşmak.", archetype: "kahraman" },
-    { id: "b", label: "Bir şeyi dönüştürmek.", archetype: "sihirbaz" },
-    { id: "c", label: "Birlikte olmak.", archetype: "siradan" },
-    { id: "d", label: "Özgün kalmak.", archetype: "asi" },
+  { id: "q15", text: "Bir deneyimin sana iyi geldiğini nasıl anlarsın?", options: [
+    { id: "a", label: "Bir zorluğu aşarım.", archetype: "kahraman" },
+    { id: "b", label: "Yeni bir bakış kazanırım.", archetype: "sihirbaz" },
+    { id: "c", label: "Paylaşım ve aidiyet hissederim.", archetype: "siradan" },
+    { id: "d", label: "Özgün kalabildiğimi görürüm.", archetype: "asi" },
   ]},
-  { id: "q16", text: "Sevildiğinden emin olamadığında hangi tepkin öne çıkar?", options: [
-    { id: "a", label: "Kontrol edemeyince.", archetype: "hukumdar" },
-    { id: "b", label: "Sevilmediğimi sandığımda.", archetype: "asik" },
-    { id: "c", label: "Sıkılınca her şeyi bırakınca.", archetype: "soytari" },
-    { id: "d", label: "Naif güvenim bozulunca.", archetype: "masum" },
+  { id: "q16", text: "Kendinden şüphe ettiğinde hangi tepkin öne çıkar?", options: [
+    { id: "a", label: "Düzeni yeniden kurarım.", archetype: "hukumdar" },
+    { id: "b", label: "Değer verdiğim şeylerle bağımı hatırlarım.", archetype: "asik" },
+    { id: "c", label: "Biraz hafiflemeye çalışırım.", archetype: "soytari" },
+    { id: "d", label: "Neye güvendiğimi gözden geçiririm.", archetype: "masum" },
   ]},
-  { id: "q17", text: "İlişki çevrende doğal rolün hangisi?", options: [
-    { id: "a", label: "Tutucu / düzenleyici.", archetype: "hukumdar" },
-    { id: "b", label: "Bakım veren.", archetype: "bakici" },
-    { id: "c", label: "Fikir ve anlam taşıyan.", archetype: "bilge" },
-    { id: "d", label: "Enerjiyi çeviren.", archetype: "sihirbaz" },
+  { id: "q17", text: "Bir toplulukta doğal rolün hangisi?", options: [
+    { id: "a", label: "Düzenleyici.", archetype: "hukumdar" },
+    { id: "b", label: "Destek veren.", archetype: "bakici" },
+    { id: "c", label: "Anlamı ve örüntüyü gören.", archetype: "bilge" },
+    { id: "d", label: "Dönüşüme ilham veren.", archetype: "sihirbaz" },
   ]},
-  { id: "q18", text: "İlişkide sıkışmış hissettiğinde ilk tepkin ne olur?", options: [
-    { id: "a", label: "Yola çıkmak.", archetype: "kasesif" },
-    { id: "b", label: "İsyan.", archetype: "asi" },
-    { id: "c", label: "Daha çok çalışmak.", archetype: "kahraman" },
-    { id: "d", label: "İçeri kapanıp okumak.", archetype: "bilge" },
+  { id: "q18", text: "Sıkışmış hissettiğinde ilk tepkin ne olur?", options: [
+    { id: "a", label: "Yeni bir yol ararım.", archetype: "kasesif" },
+    { id: "b", label: "Kısıtlayıcı kuralları sorgularım.", archetype: "asi" },
+    { id: "c", label: "Daha çok çaba gösteririm.", archetype: "kahraman" },
+    { id: "d", label: "Sessizce düşünüp araştırırım.", archetype: "bilge" },
   ]},
-  { id: "q19", text: "Romantizm ve güzellik ilişkide sende neyi güçlendirir?", options: [
-    { id: "a", label: "Bağ kurar.", archetype: "asik" },
-    { id: "b", label: "Biçim verir.", archetype: "yaratici" },
-    { id: "c", label: "Hayatı hafifletir.", archetype: "soytari" },
-    { id: "d", label: "Umut tutar.", archetype: "masum" },
+  { id: "q19", text: "Güzellik ve estetik sende neyi güçlendirir?", options: [
+    { id: "a", label: "Değer verdiğim şeylerle bağı.", archetype: "asik" },
+    { id: "b", label: "Üretme ve biçim verme isteğini.", archetype: "yaratici" },
+    { id: "c", label: "Hayata hafifçe bakmayı.", archetype: "soytari" },
+    { id: "d", label: "Umut ve güven duygusunu.", archetype: "masum" },
   ]},
-  { id: "q20", text: "İlişkide değişimin nasıl gerçekleşmesini istersin?", options: [
-    { id: "a", label: "Yumuşak ve niyetli.", archetype: "sihirbaz" },
-    { id: "b", label: "Keskin ve dürüst.", archetype: "asi" },
-    { id: "c", label: "Hep birlikte.", archetype: "siradan" },
-    { id: "d", label: "Cesaretle.", archetype: "kahraman" },
+  { id: "q20", text: "Değişim nasıl gerçekleşsin istersin?", options: [
+    { id: "a", label: "Niyetle ve aşamalı olarak.", archetype: "sihirbaz" },
+    { id: "b", label: "Dürüst ve köklü biçimde.", archetype: "asi" },
+    { id: "c", label: "Birlikte ve dayanışmayla.", archetype: "siradan" },
+    { id: "d", label: "Cesaretle adım atarak.", archetype: "kahraman" },
   ]},
-  { id: "q21", text: "İlişkide zorlandığında kendine en çok hangi sözü söylersin?", options: [
-    { id: "a", label: "Halletmen lazım.", archetype: "kahraman" },
-    { id: "b", label: "Anlamadın henüz.", archetype: "bilge" },
-    { id: "c", label: "Sen de hak ediyorsun.", archetype: "bakici" },
-    { id: "d", label: "Başka bir şey dene.", archetype: "yaratici" },
+  { id: "q21", text: "Zorlandığında kendine hangi sözü söylersin?", options: [
+    { id: "a", label: "Bir adım daha at.", archetype: "kahraman" },
+    { id: "b", label: "Önce anlamaya çalış.", archetype: "bilge" },
+    { id: "c", label: "Kendine de destek ol.", archetype: "bakici" },
+    { id: "d", label: "Başka bir yol dene.", archetype: "yaratici" },
   ]},
-  { id: "q22", text: "İlişkide duygularını ne kadar görünür kılarsın?", options: [
-    { id: "a", label: "Sahne alırım.", archetype: "sihirbaz" },
-    { id: "b", label: "Arada dururum.", archetype: "siradan" },
-    { id: "c", label: "Öne çıkar, yön veririm.", archetype: "hukumdar" },
-    { id: "d", label: "Kenardan izlerim.", archetype: "kasesif" },
+  { id: "q22", text: "Düşünce ve duygularını nasıl ifade edersin?", options: [
+    { id: "a", label: "İlham verici bir şekilde.", archetype: "sihirbaz" },
+    { id: "b", label: "Ortamı gözeterek.", archetype: "siradan" },
+    { id: "c", label: "Açıkça yön vererek.", archetype: "hukumdar" },
+    { id: "d", label: "Önce gözlemleyerek.", archetype: "kasesif" },
   ]},
-  { id: "q23", text: "Bağ kopunca ilk refleksin?", options: [
-    { id: "a", label: "Onarmak isterim.", archetype: "asik" },
-    { id: "b", label: "Bakımı artırırım.", archetype: "bakici" },
-    { id: "c", label: "Gülerek geçerim.", archetype: "soytari" },
-    { id: "d", label: "Kuralı ben bozarım.", archetype: "asi" },
+  { id: "q23", text: "Bir planın bozulduğunda ilk yaklaşımın ne olur?", options: [
+    { id: "a", label: "Bağlı olduğum amacı hatırlarım.", archetype: "asik" },
+    { id: "b", label: "Etkilenen kişileri gözetirim.", archetype: "bakici" },
+    { id: "c", label: "Duruma mizahla yaklaşırım.", archetype: "soytari" },
+    { id: "d", label: "Eski kuralı sorgularım.", archetype: "asi" },
   ]},
-  { id: "q24", text: "İdeal bir ilişkide günün nasıl biter?", options: [
+  { id: "q24", text: "İdeal bir günün nasıl biter?", options: [
     { id: "a", label: "Bir şey üretmiş olarak.", archetype: "yaratici" },
-    { id: "b", label: "Birine iyi gelmiş olarak.", archetype: "bakici" },
-    { id: "c", label: "Özgür ve hafif.", archetype: "kasesif" },
-    { id: "d", label: "Düzen içinde.", archetype: "hukumdar" },
+    { id: "b", label: "Birine destek olmuş olarak.", archetype: "bakici" },
+    { id: "c", label: "Özgür ve hafif hissederek.", archetype: "kasesif" },
+    { id: "d", label: "Düzenimi kurmuş olarak.", archetype: "hukumdar" },
   ]},
 ];
 

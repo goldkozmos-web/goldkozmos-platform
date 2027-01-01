@@ -13,7 +13,7 @@ const GOLD_CHIPS = [
 ] as const;
 
 const BROWN_CHIPS = [
-  { href: "/arketip-testi", label: "Aşk Arketipi" },
+  { href: "/arketip-testi", label: "Arketip" },
   { href: "/guides/duygu-rehberi.pdf", label: "Duygu Rehberin" },
   { href: "/profilim?open=journal", label: "Notlarım" },
   { href: "/ruya-tabirleri", label: "Rüya Tabirleri" },
@@ -59,7 +59,7 @@ const SHORTCUT_ARTWORK: Record<string, string> = {
   GoldBook: "/images/platform/goldbook-premium.webp",
   GoldMind: "/images/platform/goldmind-premium.webp",
   GoldRitüel: "/images/home/shortcuts/goldrituel.webp",
-  "Aşk Arketipi": "/images/home/shortcuts/premium-v4/ask-arketipi.webp",
+  "Arketip": "/images/online-rezonans-v1/kendilik.webp",
   "Duygu Rehberin": "/images/home/shortcuts/premium-v4/duygu-rehberin.webp",
   "Notlarım": "/images/home/shortcuts/premium-v4/notlarim.webp",
   "Rüya Tabirleri": "/images/home/shortcuts/premium-v4/ruya-tabirleri.webp",
