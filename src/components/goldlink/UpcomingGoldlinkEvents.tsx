@@ -1,5 +1,5 @@
-import Link from "next/link";
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { groupEventSelection, groupEventPrice, groupEvents, formatGroupEventDate, formatGroupEventTime, formatGroupEventDuration, groupEventAmountKurus, formatGroupPrice } from "../../data/groupEvents";
