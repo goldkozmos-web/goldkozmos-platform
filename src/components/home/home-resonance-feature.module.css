@@ -373,13 +373,13 @@
 /* Deep espresso palette and layered, readable featured cards. */
 .section {
   width:100%; max-width:none; box-sizing:border-box;
-  background:radial-gradient(ellipse at 50% 40%,#352319 0%,#21150f 48%,#160e0a 100%);
-  color:#f4e7d0; padding:clamp(30px,5vw,64px) 0 clamp(32px,5vw,58px);
+  background:#fbf7ef;
+  color:#39261d; padding:clamp(30px,5vw,64px) 0 clamp(32px,5vw,58px);
   border-top:1px solid #6b4d30; border-bottom:1px solid #543b28;
 }
 .catalogHeading {margin:0 auto 18px;padding:0 0 8px;text-align:center}
-.catalogHeading .eyebrow {color:#d1a86a;letter-spacing:.18em;margin:0 0 9px}
-.catalogHeading h2 {color:#f5e5c9;letter-spacing:-.035em}
+.catalogHeading .eyebrow {color:#986329;letter-spacing:.18em;margin:0 0 9px}
+.catalogHeading h2 {color:#38231e;letter-spacing:-.035em}
 .catalogHeading>a {
   display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding:9px 15px;
   color:#e8c585;border:1px solid #705235;border-radius:999px;

@@ -16,10 +16,3 @@
   }
 }
 
-/* Deeper brown surfaces in the homepage's dark sections. */
-.homeV3Page .homeV3LibraryHub {
-  background-color:#1b100b!important;
-  background-image:radial-gradient(ellipse at 50% 0%,#302015 0%,#1b100b 65%)!important;
-}
-.homeV3Page .homeV3LibraryHeading h2 {color:#f1dfbd}
-.homeV3Page .homeV3LibraryHeading .homeV3LibraryAll {color:#e2bc79}
